@@ -1,0 +1,34 @@
+[project]
+name = "benchmark-forensics"
+version = "0.1.0"
+description = "NLP framework for detecting shortcut learning via validated linguistic interventions"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.3",
+  "transformers>=4.46,<4.57",
+  "huggingface_hub>=0.24,<1.0",
+  "pandas>=2.0",
+  "pyarrow",
+  "spacy>=3.7",
+  "lemminflect>=0.2.3",
+  "sentence-transformers>=3.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "fastapi>=0.110",
+  "uvicorn[standard]",
+  "python-multipart",
+  "sqlalchemy>=2.0",
+  "pydantic>=2.5",
+  "pyyaml",
+  "tqdm",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+include = ["research*", "backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

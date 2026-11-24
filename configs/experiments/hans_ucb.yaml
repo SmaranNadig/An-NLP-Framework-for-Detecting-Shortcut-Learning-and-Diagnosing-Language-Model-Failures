@@ -1,0 +1,15 @@
+# MVP experiment: HANS, two NLI models, all five interventions, UCB selection.
+name: hans-ucb-mvp
+dataset: hans
+models: [bert-small-mnli, distilbert-mnli]
+interventions: [role_reversal, negation, distractor, entity_substitution, passivization]
+policy: ucb
+n_samples: 300
+budget: 300
+per_sample_budget: 2
+seed: 0
+validation: full
+lambda_cost: 0.0
+mu_redundancy: 0.5
+ucb_c: 0.5
+failure_def: checklist   # invariance: prediction changed; directional/MFT: pred != validated label

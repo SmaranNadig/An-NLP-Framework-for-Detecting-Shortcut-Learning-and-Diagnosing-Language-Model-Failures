@@ -1,0 +1,158 @@
+{
+  "hans": {
+    "bert-tiny-mnli": {
+      "accuracy": 0.5,
+      "ci95": [
+        0.4747,
+        0.5253
+      ],
+      "n": 1500,
+      "lexical_overlap/entailment": 1.0,
+      "lexical_overlap/non_entailment": 0.0,
+      "subsequence/entailment": 1.0,
+      "subsequence/non_entailment": 0.0,
+      "constituent/entailment": 1.0,
+      "constituent/non_entailment": 0.0
+    },
+    "bert-mini-mnli": {
+      "accuracy": 0.5,
+      "ci95": [
+        0.4747,
+        0.5253
+      ],
+      "n": 1500,
+      "lexical_overlap/entailment": 1.0,
+      "lexical_overlap/non_entailment": 0.0,
+      "subsequence/entailment": 1.0,
+      "subsequence/non_entailment": 0.0,
+      "constituent/entailment": 1.0,
+      "constituent/non_entailment": 0.0
+    },
+    "bert-small-mnli": {
+      "accuracy": 0.5066666666666667,
+      "ci95": [
+        0.4814,
+        0.5319
+      ],
+      "n": 1500,
+      "lexical_overlap/entailment": 0.984,
+      "lexical_overlap/non_entailment": 0.02,
+      "subsequence/entailment": 0.972,
+      "subsequence/non_entailment": 0.06,
+      "constituent/entailment": 0.968,
+      "constituent/non_entailment": 0.036
+    },
+    "bert-medium-mnli": {
+      "accuracy": 0.51,
+      "ci95": [
+        0.4847,
+        0.5352
+      ],
+      "n": 1500,
+      "lexical_overlap/entailment": 0.988,
+      "lexical_overlap/non_entailment": 0.008,
+      "subsequence/entailment": 1.0,
+      "subsequence/non_entailment": 0.048,
+      "constituent/entailment": 0.996,
+      "constituent/non_entailment": 0.02
+    },
+    "distilbert-mnli": {
+      "accuracy": 0.524,
+      "ci95": [
+        0.4987,
+        0.5492
+      ],
+      "n": 1500,
+      "lexical_overlap/entailment": 0.916,
+      "lexical_overlap/non_entailment": 0.084,
+      "subsequence/entailment": 1.0,
+      "subsequence/non_entailment": 0.02,
+      "constituent/entailment": 0.996,
+      "constituent/non_entailment": 0.128
+    }
+  },
+  "mnli": {
+    "bert-tiny-mnli": {
+      "accuracy": 0.6,
+      "ci95": [
+        0.575,
+        0.6245
+      ],
+      "n": 1500
+    },
+    "bert-mini-mnli": {
+      "accuracy": 0.684,
+      "ci95": [
+        0.66,
+        0.707
+      ],
+      "n": 1500
+    },
+    "bert-small-mnli": {
+      "accuracy": 0.7366666666666667,
+      "ci95": [
+        0.7138,
+        0.7583
+      ],
+      "n": 1500
+    },
+    "bert-medium-mnli": {
+      "accuracy": 0.76,
+      "ci95": [
+        0.7377,
+        0.7809
+      ],
+      "n": 1500
+    },
+    "distilbert-mnli": {
+      "accuracy": 0.8286666666666667,
+      "ci95": [
+        0.8088,
+        0.8469
+      ],
+      "n": 1500
+    }
+  },
+  "anli_r1": {
+    "bert-tiny-mnli": {
+      "accuracy": 0.273,
+      "ci95": [
+        0.2463,
+        0.3014
+      ],
+      "n": 1000
+    },
+    "bert-mini-mnli": {
+      "accuracy": 0.24,
+      "ci95": [
+        0.2146,
+        0.2674
+      ],
+      "n": 1000
+    },
+    "bert-small-mnli": {
+      "accuracy": 0.226,
+      "ci95": [
+        0.2012,
+        0.2529
+      ],
+      "n": 1000
+    },
+    "bert-medium-mnli": {
+      "accuracy": 0.226,
+      "ci95": [
+        0.2012,
+        0.2529
+      ],
+      "n": 1000
+    },
+    "distilbert-mnli": {
+      "accuracy": 0.247,
+      "ci95": [
+        0.2213,
+        0.2747
+      ],
+      "n": 1000
+    }
+  }
+}

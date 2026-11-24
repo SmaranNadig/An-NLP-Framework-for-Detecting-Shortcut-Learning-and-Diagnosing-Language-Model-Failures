@@ -1,0 +1,34 @@
+{
+  "prajjwal1/bert-tiny-mnli": {
+    "revision": "3488cd7cf0799da403ee9544ca7310c4dfcce634",
+    "weights": "pytorch_model.bin"
+  },
+  "prajjwal1/bert-mini-mnli": {
+    "revision": "2793a188a2d6f995f9e6a5f73d9dd8b7a3a3aaa6",
+    "weights": "pytorch_model.bin"
+  },
+  "sentence-transformers/all-MiniLM-L6-v2": {
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights": "model.safetensors"
+  },
+  "cross-encoder/nli-distilroberta-base": {
+    "revision": "b14d131f9d32668a5e6a982729b57ff6ed5dfcbd",
+    "weights": "model.safetensors"
+  },
+  "distilgpt2": {
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "weights": "model.safetensors"
+  },
+  "prajjwal1/bert-small-mnli": {
+    "revision": "6aae77bde3e3b87fa9e16a1aa52b56fb07bbd83e",
+    "weights": "pytorch_model.bin"
+  },
+  "prajjwal1/bert-medium-mnli": {
+    "revision": "82e4a3118f63cba6e97875aa1b7e6a674a193063",
+    "weights": "pytorch_model.bin"
+  },
+  "typeform/distilbert-base-uncased-mnli": {
+    "revision": "cfa538a0fddbbd978fefe8966c1aeff7ad409c90",
+    "weights": "model.safetensors"
+  }
+}

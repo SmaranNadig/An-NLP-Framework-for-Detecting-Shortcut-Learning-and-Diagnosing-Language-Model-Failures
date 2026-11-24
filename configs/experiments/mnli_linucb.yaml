@@ -1,0 +1,12 @@
+# Natural-text experiment: MNLI dev-matched, contextual bandit.
+name: mnli-linucb
+dataset: mnli
+models: [bert-mini-mnli, bert-medium-mnli]
+interventions: [role_reversal, negation, distractor, entity_substitution, passivization]
+policy: linucb
+n_samples: 500
+budget: 400
+per_sample_budget: 2
+seed: 0
+validation: full
+linucb_alpha: 0.5

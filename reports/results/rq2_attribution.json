@@ -1,0 +1,293 @@
+{
+  "n_failures": 6585,
+  "truth_distribution": {
+    "lexical_overlap_shortcut": 5027,
+    "negation_failure": 0,
+    "syntactic_role_failure": 0,
+    "irrelevant_context_sensitivity": 456,
+    "paraphrase_inconsistency": 1102,
+    "entity_failure": 0
+  },
+  "flip_only": {
+    "macro_f1": 0.1978278532980641,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.2500885582713425,
+        "precision": 0.14913392479932405,
+        "recall": 0.7741228070175439,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.34339500162284975,
+        "precision": 0.2673067205659424,
+        "recall": 0.48003629764065336,
+        "support": 1102
+      }
+    }
+  },
+  "rules": {
+    "macro_f1": 0.4339487246965181,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.708362614195362,
+        "precision": 0.8612930788949017,
+        "recall": 0.6015516212452755,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.2500885582713425,
+        "precision": 0.14913392479932405,
+        "recall": 0.7741228070175439,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.34339500162284975,
+        "precision": 0.2673067205659424,
+        "recall": 0.48003629764065336,
+        "support": 1102
+      }
+    }
+  },
+  "logreg": {
+    "macro_f1": 0.6486743581087572,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.8214168400306581,
+        "precision": 0.9135411592791037,
+        "recall": 0.7461706783369803,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.6963873943120676,
+        "precision": 0.5360946745562131,
+        "recall": 0.993421052631579,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.4282188399835459,
+        "precision": 0.2768617021276596,
+        "recall": 0.9446460980036298,
+        "support": 1102
+      }
+    }
+  },
+  "logreg_intervention_only": {
+    "macro_f1": 0.38612724217053307,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.4957418198117436,
+        "precision": 0.9957983193277311,
+        "recall": 0.3300179033220609,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.26855123674911663,
+        "precision": 0.15510204081632653,
+        "recall": 1.0,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.39408866995073893,
+        "precision": 0.28213166144200624,
+        "recall": 0.6533575317604355,
+        "support": 1102
+      }
+    }
+  },
+  "ablation_no_structural": {
+    "macro_f1": 0.442274195359405,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.5472877023572849,
+        "precision": 0.9563275434243176,
+        "recall": 0.38333001790332205,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.38,
+        "precision": 0.2345679012345679,
+        "recall": 1.0,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.3995348837209302,
+        "precision": 0.2686053783614759,
+        "recall": 0.779491833030853,
+        "support": 1102
+      }
+    }
+  },
+  "ablation_no_confidence": {
+    "macro_f1": 0.6246337487199677,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.749326776724037,
+        "precision": 0.910643141718839,
+        "recall": 0.6365625621643127,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.6989992301770592,
+        "precision": 0.538552787663108,
+        "recall": 0.9956140350877193,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.42557523925880675,
+        "precision": 0.2743502231556839,
+        "recall": 0.9482758620689655,
+        "support": 1102
+      }
+    }
+  },
+  "ablation_no_intervention_type": {
+    "macro_f1": 0.6570850356360439,
+    "per_class": {
+      "lexical_overlap_shortcut": {
+        "f1": 0.8605251829530779,
+        "precision": 0.9373974208675264,
+        "recall": 0.7953053511040382,
+        "support": 5027
+      },
+      "irrelevant_context_sensitivity": {
+        "f1": 0.696319018404908,
+        "precision": 0.535377358490566,
+        "recall": 0.9956140350877193,
+        "support": 456
+      },
+      "paraphrase_inconsistency": {
+        "f1": 0.41441090555014604,
+        "precision": 0.26382345648400696,
+        "recall": 0.9655172413793104,
+        "support": 1102
+      }
+    }
+  },
+  "logreg_coefficients": {
+    "lexical_overlap_shortcut": {
+      "iv_role_reversal": 3.486,
+      "iv_negation": -1.735,
+      "iv_distractor": -0.618,
+      "iv_entity_substitution": 1.844,
+      "iv_passivization": -2.154,
+      "invariance_test": -0.928,
+      "orig_correct": 0.126,
+      "pred_flip": 4.069,
+      "pred_entailment": -1.571,
+      "conf_drop": -5.352,
+      "overlap_after": 0.551,
+      "overlap_delta": 2.317,
+      "displacement_after": 2.695,
+      "negation_delta": -1.737,
+      "length_delta": -6.966,
+      "bigram_overlap_after": -3.847,
+      "validation_conf": 0.009,
+      "other_models_fail_rate": 0.0
+    },
+    "irrelevant_context_sensitivity": {
+      "iv_role_reversal": -1.827,
+      "iv_negation": 1.442,
+      "iv_distractor": 1.385,
+      "iv_entity_substitution": -0.148,
+      "iv_passivization": -1.457,
+      "invariance_test": -0.219,
+      "orig_correct": -0.464,
+      "pred_flip": -3.4,
+      "pred_entailment": -4.22,
+      "conf_drop": 1.462,
+      "overlap_after": 2.999,
+      "overlap_delta": 3.836,
+      "displacement_after": -0.879,
+      "negation_delta": 1.444,
+      "length_delta": 8.581,
+      "bigram_overlap_after": 1.395,
+      "validation_conf": -0.127,
+      "other_models_fail_rate": 0.0
+    },
+    "paraphrase_inconsistency": {
+      "iv_role_reversal": -3.67,
+      "iv_negation": 2.039,
+      "iv_distractor": 0.505,
+      "iv_entity_substitution": -1.818,
+      "iv_passivization": 2.448,
+      "invariance_test": 1.134,
+      "orig_correct": -0.118,
+      "pred_flip": -3.315,
+      "pred_entailment": 4.158,
+      "conf_drop": 5.749,
+      "overlap_after": -2.031,
+      "overlap_delta": -3.224,
+      "displacement_after": -3.204,
+      "negation_delta": 2.04,
+      "length_delta": -2.68,
+      "bigram_overlap_after": 3.636,
+      "validation_conf": -0.017,
+      "other_models_fail_rate": 0.0
+    }
+  },
+  "model_level": {
+    "synthetic-lexical_overlap": {
+      "true": "lexical_overlap_shortcut",
+      "top_rule_category": "lexical_overlap_shortcut",
+      "counts": {
+        "paraphrase_inconsistency": 727,
+        "lexical_overlap_shortcut": 1240,
+        "syntactic_role_failure": 548,
+        "irrelevant_context_sensitivity": 519,
+        "entity_failure": 6,
+        "negation_failure": 191
+      },
+      "n_failures": 1991,
+      "planted_branch_share": 1.0,
+      "true_top": "lexical_overlap_shortcut"
+    },
+    "synthetic-negation_cue": {
+      "true": "negation_failure",
+      "top_rule_category": "irrelevant_context_sensitivity",
+      "counts": {
+        "lexical_overlap_shortcut": 548,
+        "syntactic_role_failure": 548,
+        "irrelevant_context_sensitivity": 616,
+        "entity_failure": 5
+      },
+      "n_failures": 1169,
+      "planted_branch_share": 0.0,
+      "true_top": "lexical_overlap_shortcut"
+    },
+    "synthetic-length_context": {
+      "true": "irrelevant_context_sensitivity",
+      "top_rule_category": "lexical_overlap_shortcut",
+      "counts": {
+        "irrelevant_context_sensitivity": 857,
+        "paraphrase_inconsistency": 723,
+        "lexical_overlap_shortcut": 1236,
+        "syntactic_role_failure": 546,
+        "entity_failure": 6,
+        "negation_failure": 191
+      },
+      "n_failures": 2323,
+      "planted_branch_share": 0.19629789065863107,
+      "true_top": "lexical_overlap_shortcut"
+    },
+    "synthetic-bag_of_bigrams": {
+      "true": "paraphrase_inconsistency",
+      "top_rule_category": "paraphrase_inconsistency",
+      "counts": {
+        "paraphrase_inconsistency": 529,
+        "lexical_overlap_shortcut": 487,
+        "irrelevant_context_sensitivity": 375,
+        "syntactic_role_failure": 7,
+        "negation_failure": 191
+      },
+      "n_failures": 1102,
+      "planted_branch_share": 1.0,
+      "true_top": "paraphrase_inconsistency"
+    }
+  }
+}

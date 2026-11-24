@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+data/generated/
+data/cache/
+experiments/runs/
+reports/exports/
+*.db
+*.sqlite
+node_modules/
+frontend/dist/
+.env
