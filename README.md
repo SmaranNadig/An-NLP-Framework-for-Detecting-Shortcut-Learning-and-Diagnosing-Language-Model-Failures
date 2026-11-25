@@ -85,5 +85,5 @@ label-map probe results, validator configuration, seed and full config. Model ou
 by model revision + tokenizer + max length + label map + exact input, so reruns are exact and cheap.
 
 Results: `reports/RESULTS.md` (generated tables and figures) and `reports/DISCUSSION.md`
-(what the numbers say in NLP terms). Method details: `docs/METHODOLOGY.md`. Build log and
+(what the numbers say in Natural Language Processing terms). Method details: `docs/METHODOLOGY.md`. Build log and
 design decisions: `docs/CHECKLIST.md`.
