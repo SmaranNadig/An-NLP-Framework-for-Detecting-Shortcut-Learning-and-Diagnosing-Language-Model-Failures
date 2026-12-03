@@ -55,6 +55,8 @@ export const api = {
   annotate: (body: any) => j("/api/annotations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
   annotations: (id?: string) => j<any>(`/api/annotations${id ? `?experiment_id=${id}` : ""}`),
   studies: () => j<Record<string, any>>("/api/studies"),
+  robustness: (validation = "full", failureDef = "checklist") =>
+    j<any>(`/api/robustness?validation=${encodeURIComponent(validation)}&failure_def=${encodeURIComponent(failureDef)}`),
 };
 
 export const pct = (x: number | null | undefined, d = 1) => (x === null || x === undefined ? "—" : `${(x * 100).toFixed(d)}%`);

@@ -157,6 +157,8 @@ def create_experiment(body: ExperimentIn):
 
 @app.get("/api/experiments")
 def list_experiments():
+    # Pick up runs finished from the CLI while the server was already running.
+    workers.register_existing_runs()
     with SessionLocal() as db:
         return [_summary(e) for e in db.scalars(select(Experiment).order_by(Experiment.created.desc()))]
 
@@ -339,6 +341,63 @@ def list_annotations(experiment_id: str | None = None):
             quality[st] = {"n": len(rs), "valid": k, "ci95": wilson(k, len(rs))}
         return {"items": [{c.name: getattr(a, c.name) for c in Annotation.__table__.columns} for a in anns],
                 "quality": quality}
+
+
+def robustness_matrix(runs_dir: Path, validation: str = "full", failure_def: str = "checklist") -> dict:
+    """Pool every completed run's per-intervention failure counts by (dataset, model, intervention).
+
+    Only runs with the same validation mode and failure definition are pooled, since "failure"
+    means different things across those settings.
+    """
+    from research.evaluation.stats import wilson
+
+    cells: dict = {}
+    acc: dict = {}
+    used: dict = {}
+    if not runs_dir.exists():
+        return {"validation": validation, "failure_def": failure_def, "datasets": {}}
+    for d in sorted(runs_dir.iterdir()):
+        st, cfg, met = d / "status.json", d / "config.json", d / "metrics.json"
+        if not (st.exists() and cfg.exists() and met.exists()):
+            continue
+        if json.loads(st.read_text()).get("status") != "completed":
+            continue
+        c = json.loads(cfg.read_text())
+        if c.get("validation", "full") != validation or c.get("failure_def", "checklist") != failure_def:
+            continue
+        ds = c.get("dataset")
+        used.setdefault(ds, []).append({"id": d.name, "name": c.get("name", d.name), "policy": c.get("policy")})
+        for model, mm in json.loads(met.read_text()).get("models", {}).items():
+            a = acc.setdefault(ds, {}).setdefault(model, {"ok": 0, "n": 0, "tok": 0, "tn": 0})
+            for key, kk, nn in (("original_accuracy", "ok", "n"), ("transformed_accuracy", "tok", "tn")):
+                r = mm.get(key) or {}
+                a[kk] += r.get("k") or 0
+                a[nn] += r.get("n") or 0
+            for iv, v in (mm.get("by_intervention") or {}).items():
+                f = v.get("failure") or {}
+                cell = cells.setdefault(ds, {}).setdefault(model, {}).setdefault(iv, {"k": 0, "n": 0, "runs": 0})
+                cell["k"] += f.get("k") or 0
+                cell["n"] += f.get("n") or 0
+                cell["runs"] += 1
+    out = {}
+    for ds, models in cells.items():
+        rows = {}
+        for model, ivs in models.items():
+            a = acc[ds][model]
+            rows[model] = {
+                "interventions": {iv: {**c, "rate": c["k"] / c["n"] if c["n"] else None, "ci95": list(wilson(c["k"], c["n"]))}
+                                  for iv, c in ivs.items()},
+                "original_accuracy": a["ok"] / a["n"] if a["n"] else None,
+                "transformed_accuracy": a["tok"] / a["tn"] if a["tn"] else None,
+            }
+        out[ds] = {"runs": used[ds], "models": rows}
+    return {"validation": validation, "failure_def": failure_def, "datasets": out}
+
+
+@app.get("/api/robustness")
+def robustness(validation: str = "full", failure_def: str = "checklist"):
+    workers.register_existing_runs()
+    return robustness_matrix(RUNS, validation, failure_def)
 
 
 @app.get("/api/studies")

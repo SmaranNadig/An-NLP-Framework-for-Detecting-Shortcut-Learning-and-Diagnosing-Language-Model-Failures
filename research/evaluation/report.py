@@ -172,15 +172,17 @@ def write_report() -> str:
         L += ["## 6. RQ3 — predictive validity", "",
               "Diagnostic failure rates measured on MNLI-derived interventions, correlated (Spearman, across models) with "
               "error on independently constructed held-out sets (HANS heuristics, ANLI R1). Baseline predictor: MNLI error alone.", "",
-              "| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | ρ (accuracy-only) | n models |",
-              "|---|---|---|---|---|"]
+              "| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | ρ (accuracy-only) | partial ρ, accuracy held fixed | n models |",
+              "|---|---|---|---|---|---|"]
         for k, v in r3["tests"].items():
             d, acc = v["diagnostic"], v["accuracy_only_baseline"]
             rho = "—" if d["rho"] is None else f"{d['rho']:.2f}"
             arho = "—" if acc["rho"] is None else f"{acc['rho']:.2f}"
             if d["n"] == 0:
                 rho = "not estimable"
-            L.append(f"| {k} | {rho} | {_ci(d['ci95'])} | {arho} | {d['n']} |")
+            pc = v.get("diagnostic_controlling_accuracy") or {}
+            prho = "—" if pc.get("rho") is None else f"{pc['rho']:.2f} (p = {pc['p']:.2f})"
+            L.append(f"| {k} | {rho} | {_ci(d['ci95'])} | {arho} | {prho} | {d['n']} |")
         if any(v["diagnostic"]["n"] == 0 for v in r3["tests"].values()):
             L += ["", "*Not estimable* means the intervention produced no valid MNLI tests. Role reversal needs a single "
                   "active transitive clause with two animate, non-pronominal arguments; MNLI's long multi-clause "
@@ -193,7 +195,10 @@ def write_report() -> str:
         for m, v in r3["models"].items():
             L.append(f"| {m} | " + " | ".join(_pct(x) for x in v["scores"].values()) + " | " +
                      " | ".join(_pct(x) for x in v["heldout"].values()) + " |")
-        L += ["", "With this few models the confidence intervals are wide; these correlations are exploratory.", ""]
+        L += ["", "The partial ρ asks whether a diagnostic still tracks held-out error once plain MNLI accuracy is "
+              "known (Spearman on ranks, accuracy regressed out of both). A diagnostic that only restates accuracy "
+              "drops toward 0 here.",
+              "", "With this few models the confidence intervals are wide; these correlations are exploratory.", ""]
 
     out = REPORTS / "RESULTS.md"
     out.write_text("\n".join(L), encoding="utf-8")

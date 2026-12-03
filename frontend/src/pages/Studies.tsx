@@ -156,7 +156,7 @@ function RQ3({ r }: { r: any }) {
     <div className="panel">
       <h3>Predictive validity: {r.source} diagnostics → independent held-out error</h3>
       <Context q="Do our test scores predict errors on other datasets?"
-        take="Weakly. Only distractor sensitivity clearly predicts ANLI errors." />
+        take="Weakly. Distractor sensitivity tracks ANLI errors, but once plain accuracy is held fixed that link disappears (partial ρ)." />
       <div className="grid g3">
         {tests.filter(([, v]) => v.diagnostic.n > 0).map(([k, v]) => {
           const [score, target] = k.split("->");
@@ -165,13 +165,14 @@ function RQ3({ r }: { r: any }) {
             <div key={k}>
               <h4 style={{ fontSize: 17 }}>{score.replace(/_/g, " ")} → {target.replace(/_error$/, "").replace(/_/g, " ")}</h4>
               <ScatterPlot points={pts} xLabel={`${score} failure`} yLabel="held-out error" height={200} />
-              <p className="small mono">ρ = {v.diagnostic.rho?.toFixed(2)} {v.diagnostic.ci95?.[0] != null && `[${v.diagnostic.ci95[0].toFixed(2)}, ${v.diagnostic.ci95[1].toFixed(2)}]`} <span className="muted">· accuracy-only ρ = {v.accuracy_only_baseline.rho?.toFixed(2)}</span></p>
+              <p className="small mono">ρ = {v.diagnostic.rho?.toFixed(2)} {v.diagnostic.ci95?.[0] != null && `[${v.diagnostic.ci95[0].toFixed(2)}, ${v.diagnostic.ci95[1].toFixed(2)}]`} <span className="muted">· accuracy-only ρ = {v.accuracy_only_baseline.rho?.toFixed(2)}</span>
+                {v.diagnostic_controlling_accuracy?.rho != null && <><br /><span className="muted">partial ρ, accuracy held fixed = {v.diagnostic_controlling_accuracy.rho.toFixed(2)} (p = {v.diagnostic_controlling_accuracy.p.toFixed(2)})</span></>}</p>
             </div>
           );
         })}
       </div>
       {tests.filter(([, v]) => v.diagnostic.n === 0).map(([k]) => <p key={k} className="small muted"><b className="mono">{k}</b> — not enough tests to measure.</p>)}
-      <Fig n="9">One dot per model. ρ near ±1 = strong link.</Fig>
+      <Fig n="9">One dot per model. ρ near ±1 = strong link. The partial ρ asks whether the score adds anything beyond plain MNLI accuracy.</Fig>
     </div>
   );
 }

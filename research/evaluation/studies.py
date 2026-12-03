@@ -27,7 +27,7 @@ from ..models.synthetic import SHORTCUT_CATEGORY
 from ..pipeline import CandidateStore, ExperimentConfig, run_baseline, run_policy
 from ..utils import REPORTS
 from ..validation import Validator
-from .stats import bootstrap_ci, paired_bootstrap, spearman_ci, wilson
+from .stats import bootstrap_ci, paired_bootstrap, partial_spearman, spearman_ci, wilson
 
 OUT = REPORTS / "results"
 REAL_MODELS = ["bert-tiny-mnli", "bert-mini-mnli", "bert-small-mnli", "bert-medium-mnli", "distilbert-mnli"]
@@ -278,19 +278,41 @@ PREDICTS = {  # diagnostic score -> held-out target it should predict
 }
 
 
+def validity_tests(rows: dict, models: list[str]) -> dict:
+    """RQ3 tests from per-model rows ({"scores": ..., "heldout": ...}).
+
+    For each diagnostic -> held-out pair: the diagnostic's Spearman rho, the accuracy-only baseline's
+    rho, and the diagnostic's partial rho controlling for accuracy (does it add anything beyond accuracy?).
+    """
+    tests = {}
+    for score, target in PREDICTS.items():
+        ok = [m for m in models if rows[m]["scores"].get(score) is not None
+              and rows[m]["heldout"].get(target) is not None]
+        xs = [rows[m]["scores"][score] for m in ok]
+        ys = [rows[m]["heldout"][target] for m in ok]
+        errs = [1 - rows[m]["scores"]["accuracy"] for m in ok]
+        tests[f"{score}->{target}"] = {
+            "diagnostic": spearman_ci(xs, ys),
+            "accuracy_only_baseline": spearman_ci(errs, ys),
+            "diagnostic_controlling_accuracy": partial_spearman(xs, ys, errs),
+        }
+    return tests
+
+
+def refresh_validity(dataset: str = "mnli") -> dict:
+    """Recompute the RQ3 tests from a saved result file without rerunning any model."""
+    p = OUT / f"rq3_predictive_validity_{dataset}.json"
+    res = json.loads(p.read_text())
+    res["tests"] = validity_tests(res["models"], list(res["models"]))
+    _save(f"rq3_predictive_validity_{dataset}", res)
+    return res
+
+
 def predictive_validity(source: Workspace, models: list[str]) -> dict:
     hans = load_samples("hans")
     anli = load_samples("anli_r1")
     rows = {m: {"scores": susceptibility(source, m), "heldout": challenge_errors(m, hans, anli)} for m in models}
-    res = {"source": source.dataset, "models": rows, "tests": {}}
-    for score, target in PREDICTS.items():
-        xs = [rows[m]["scores"][score] for m in models]
-        ys = [rows[m]["heldout"][target] for m in models]
-        ok = [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
-        diag = spearman_ci([x for x, _ in ok], [y for _, y in ok])
-        acc = spearman_ci([1 - rows[m]["scores"]["accuracy"] for m in models], ys)
-        res["tests"][f"{score}->{target}"] = {"diagnostic": diag, "accuracy_only_baseline": acc}
-    # pooled: every (model, heldout target) cell, diagnostic score vs baseline accuracy
+    res = {"source": source.dataset, "models": rows, "tests": validity_tests(rows, models)}
     _save(f"rq3_predictive_validity_{source.dataset}", res)
     return res
 

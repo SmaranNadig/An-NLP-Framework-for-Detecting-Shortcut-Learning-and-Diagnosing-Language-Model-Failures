@@ -1,0 +1,11 @@
+name: 17-anli-all-ucb-incorrect
+dataset: anli_r1
+models: [bert-tiny-mnli, bert-mini-mnli, bert-small-mnli, bert-medium-mnli, distilbert-mnli, synthetic-lexical_overlap, synthetic-negation_cue, synthetic-length_context, synthetic-bag_of_bigrams]
+interventions: [role_reversal, negation, distractor, entity_substitution, passivization]
+policy: ucb
+n_samples: 500
+budget: 1000
+per_sample_budget: 2
+seed: 0
+validation: full
+failure_def: incorrect

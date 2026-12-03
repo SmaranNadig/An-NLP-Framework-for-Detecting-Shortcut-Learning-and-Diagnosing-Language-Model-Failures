@@ -143,12 +143,12 @@ Diversity of what was found (mean over seeds): families with ≥1 failure / shar
 
 Diagnostic failure rates measured on MNLI-derived interventions, correlated (Spearman, across models) with error on independently constructed held-out sets (HANS heuristics, ANLI R1). Baseline predictor: MNLI error alone.
 
-| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | ρ (accuracy-only) | n models |
-|---|---|---|---|---|
-| role_reversal->hans_lexical_overlap_nonent_error | 0.30 |  [-0.488, 0.875] | 0.24 | 9 |
-| negation->anli_error | -0.71 |  [-0.964, 0.079] | -0.86 | 9 |
-| distractor->anli_error | 0.74 |  [0.091, 0.996] | -0.86 | 9 |
-| passivization->hans_constituent_nonent_error | -0.24 |  [-0.819, 0.490] | 0.82 | 9 |
+| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | ρ (accuracy-only) | partial ρ, accuracy held fixed | n models |
+|---|---|---|---|---|---|
+| role_reversal->hans_lexical_overlap_nonent_error | 0.30 |  [-0.488, 0.875] | 0.24 | 0.71 (p = 0.05) | 9 |
+| negation->anli_error | -0.71 |  [-0.964, 0.079] | -0.86 | -0.47 (p = 0.24) | 9 |
+| distractor->anli_error | 0.74 |  [0.091, 0.996] | -0.86 | -0.26 (p = 0.53) | 9 |
+| passivization->hans_constituent_nonent_error | -0.24 |  [-0.819, 0.490] | 0.82 | 0.02 (p = 0.97) | 9 |
 
 | Model | role_reversal | negation | distractor | entity_substitution | passivization | accuracy | hans_lexical_overlap_nonent_error | hans_subsequence_nonent_error | hans_constituent_nonent_error | anli_error |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -161,5 +161,7 @@ Diagnostic failure rates measured on MNLI-derived interventions, correlated (Spe
 | synthetic-negation_cue | 100.0% | 0.0% | 12.0% | 0.0% | 0.0% | 51.6% | 100.0% | 100.0% | 100.0% | 73.5% |
 | synthetic-length_context | 60.0% | 100.0% | 1.1% | 1.0% | 2.9% | 34.0% | 100.0% | 100.0% | 100.0% | 66.7% |
 | synthetic-bag_of_bigrams | 0.0% | 100.0% | 0.3% | 0.0% | 2.9% | 33.5% | 9.2% | 100.0% | 100.0% | 66.8% |
+
+The partial ρ asks whether a diagnostic still tracks held-out error once plain MNLI accuracy is known (Spearman on ranks, accuracy regressed out of both). A diagnostic that only restates accuracy drops toward 0 here.
 
 With this few models the confidence intervals are wide; these correlations are exploratory.

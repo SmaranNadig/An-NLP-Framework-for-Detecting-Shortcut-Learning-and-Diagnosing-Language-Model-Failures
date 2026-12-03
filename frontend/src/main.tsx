@@ -6,6 +6,7 @@ import Experiments from "./pages/Experiments";
 import ExperimentView from "./pages/ExperimentView";
 import Compare from "./pages/Compare";
 import Studies from "./pages/Studies";
+import Robustness from "./pages/Robustness";
 
 function ThemeToggle() {
   // starts from the saved choice, else the OS setting; the button flips light <-> dark
@@ -34,6 +35,7 @@ function App() {
           <nav className="navs">
             <NavLink to="/" end>Experiments</NavLink>
             <NavLink to="/compare">Model comparison</NavLink>
+            <NavLink to="/robustness">Robustness matrix</NavLink>
             <NavLink to="/studies">Research findings</NavLink>
           </nav>
           <ThemeToggle />
@@ -44,6 +46,7 @@ function App() {
           <Route path="/" element={<Experiments />} />
           <Route path="/experiments/:id" element={<ExperimentView />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/robustness" element={<Robustness />} />
           <Route path="/studies" element={<Studies />} />
         </Routes>
       </main>
