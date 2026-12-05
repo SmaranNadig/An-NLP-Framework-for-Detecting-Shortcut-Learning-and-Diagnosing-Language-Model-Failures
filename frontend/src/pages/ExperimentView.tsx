@@ -198,7 +198,7 @@ function Case({ r, onClose }: { r: any; onClose: () => void }) {
         <span className="k">Original → expected label</span><span>{r.gold_label} → <b>{r.expected_label}</b></span>
         <span className="k">Model said (before → after)</span><span>{r.orig_pred_label} → <b className={r.failure ? "err" : ""}>{r.pred_label}</b> {r.failure && <span className="badge b-fail">failure</span>}{r.induced_failure && <span className="badge">induced</span>}</span>
         <span className="k">Confidence (before → after)</span><span className="small">{Object.entries(r.orig_probs || {}).map(([k, v]: any) => `${k} ${pct(v)} → ${pct(r.pred_probs?.[k])}`).join(" · ")}</span>
-        <span className="k">Validation</span><span><span className={`badge b-${r.validation?.state}`}>{r.validation?.state}</span> <span className="small muted">{Object.entries(r.validation?.checks || {}).filter(([, v]) => typeof v !== "boolean").map(([k, v]) => `${k}=${v}`).join(" · ")}</span></span>
+        <span className="k">Validation</span><span><span className={`badge b-${r.validation?.state}`}>{r.validation?.state}</span> <span className="small muted">{Object.entries(r.validation?.checks || {}).filter(([, v]) => typeof v !== "boolean").map(([k, v]: any) => `${k}=${v && typeof v === "object" ? Object.entries(v).map(([a, b]) => `${a.replace(/^judge-/, "")}:${b}`).join(", ") : v}`).join(" · ")}</span></span>
       </div>
       {r.diagnosis && (
         <div style={{ marginTop: 12 }}>
