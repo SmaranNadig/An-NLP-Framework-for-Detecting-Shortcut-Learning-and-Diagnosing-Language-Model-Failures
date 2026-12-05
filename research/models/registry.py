@@ -15,6 +15,7 @@ import json
 from ..utils import ROOT
 from .base import ModelAdapter, PredictionCache
 from .hf_nli import HFNLIModel
+from .llm_judge import LLMNLIJudge
 from .synthetic import SyntheticNLIModel
 
 # prajjwal1 checkpoints expose only LABEL_0..2. Their order was resolved by accuracy on
@@ -33,9 +34,40 @@ MODELS: dict[str, dict] = {
                          "family": "BERT", "params": "41M", "role": "target", "label_map": PRAJJWAL_MAP},
     "distilbert-mnli": {"kind": "hf", "task": "nli", "hub_id": "typeform/distilbert-base-uncased-mnli",
                         "family": "DistilBERT", "params": "66M", "role": "target"},
-    # Independent validator / NLI judge (different family; never a target).
+    # v2 ladder: modern encoders (DeBERTa-v3, He et al., 2021) and large models, so the
+    # RQ3 correlation runs over models that actually differ on HANS instead of all sitting
+    # at chance. `trained_on` lists held-out sets a checkpoint saw in training; RQ3 drops
+    # a model from any test whose held-out target it was trained on.
+    "deberta-v3-xsmall-nli": {"kind": "hf", "task": "nli", "hub_id": "cross-encoder/nli-deberta-v3-xsmall",
+                              "family": "DeBERTa-v3", "params": "22M", "role": "target", "trained_on": ["snli", "mnli"]},
+    "deberta-v3-small-nli": {"kind": "hf", "task": "nli", "hub_id": "cross-encoder/nli-deberta-v3-small",
+                             "family": "DeBERTa-v3", "params": "44M", "role": "target", "trained_on": ["snli", "mnli"]},
+    "deberta-v3-base-nli": {"kind": "hf", "task": "nli", "hub_id": "cross-encoder/nli-deberta-v3-base",
+                            "family": "DeBERTa-v3", "params": "86M", "role": "target", "trained_on": ["snli", "mnli"]},
+    "deberta-v3-base-mnli": {"kind": "hf", "task": "nli", "hub_id": "MoritzLaurer/DeBERTa-v3-base-mnli",
+                             "family": "DeBERTa-v3", "params": "86M", "role": "target", "trained_on": ["mnli"]},
+    "roberta-large-mnli": {"kind": "hf", "task": "nli", "hub_id": "FacebookAI/roberta-large-mnli",
+                           "family": "RoBERTa", "params": "355M", "role": "target", "trained_on": ["mnli"]},
+    "bart-large-mnli": {"kind": "hf", "task": "nli", "hub_id": "facebook/bart-large-mnli",
+                        "family": "BART", "params": "407M", "role": "target", "trained_on": ["mnli"]},
+    "deberta-v3-base-anli": {"kind": "hf", "task": "nli", "hub_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+                             "family": "DeBERTa-v3", "params": "86M", "role": "target",
+                             "trained_on": ["mnli", "fever", "anli"]},
+    # Independent validator / NLI judge (never a target). v1 single judge, kept for the
+    # `judges: legacy` ablation and backwards-compatible runs.
     "validator-distilroberta": {"kind": "hf", "task": "nli", "hub_id": "cross-encoder/nli-distilroberta-base",
                                 "family": "DistilRoBERTa", "params": "82M", "role": "validator"},
+    # v2 judge ensemble: two strong NLI models trained on adversarial / de-biased data
+    # (ANLI, WANLI, LingNLI) plus an instruction-tuned LLM that was never fine-tuned on
+    # MNLI, so the three do not share one training set's shortcuts.
+    "judge-deberta-v3-large": {"kind": "hf", "task": "nli",
+                               "hub_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+                               "family": "DeBERTa-v3", "params": "435M", "role": "validator"},
+    "judge-roberta-large-anli": {"kind": "hf", "task": "nli",
+                                 "hub_id": "ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+                                 "family": "RoBERTa", "params": "355M", "role": "validator"},
+    "judge-qwen2.5-1.5b": {"kind": "llm", "task": "nli", "hub_id": "Qwen/Qwen2.5-1.5B-Instruct",
+                           "family": "Qwen2.5 (instruction-tuned LLM)", "params": "1.5B", "role": "validator"},
     # Synthetic shortcut models (ground truth for attribution).
     "synthetic-lexical_overlap": {"kind": "synthetic", "task": "nli", "shortcut": "lexical_overlap",
                                   "family": "rule", "role": "synthetic"},
@@ -47,6 +79,8 @@ MODELS: dict[str, dict] = {
                                  "family": "rule", "role": "synthetic"},
 }
 VALIDATOR = "validator-distilroberta"
+JUDGE_SETS = {"ensemble": ["judge-deberta-v3-large", "judge-roberta-large-anli", "judge-qwen2.5-1.5b"],
+              "legacy": [VALIDATOR]}
 
 _INSTANCES: dict[str, ModelAdapter] = {}
 _CACHE: PredictionCache | None = None
@@ -74,6 +108,8 @@ def get_model(name: str, cache: bool = True) -> ModelAdapter:
     if spec["kind"] == "hf":
         rev = spec.get("revision") or locked_revision(spec["hub_id"])
         m: ModelAdapter = HFNLIModel(name, spec["hub_id"], rev, cache=c, label_map=spec.get("label_map"))
+    elif spec["kind"] == "llm":
+        m = LLMNLIJudge(name, spec["hub_id"], spec.get("revision") or locked_revision(spec["hub_id"]), cache=c)
     else:
         m = SyntheticNLIModel(spec["shortcut"], cache=c)
     _INSTANCES[name] = m

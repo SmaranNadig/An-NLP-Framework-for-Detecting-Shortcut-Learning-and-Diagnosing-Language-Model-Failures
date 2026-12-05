@@ -1,4 +1,6 @@
 import { Bar, BarChart, CartesianGrid, Cell, ErrorBar, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
+import { Fragment } from "react";
+import { Link } from "react-router-dom";
 import { ci, pct, Rate } from "./api";
 
 export const COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
@@ -43,6 +45,74 @@ export function Pipeline({ active }: { active?: string }) {
 /** Collapsible "how to read this" box. */
 export function Guide({ title = "How to read this page", children, open = false }: { title?: string; children: React.ReactNode; open?: boolean }) {
   return <details className="guide" open={open}><summary>{title}</summary><div className="guide-body">{children}</div></details>;
+}
+
+/** One-line question and one-line takeaway above a result. */
+export function Context({ q, take }: { q: string; take: React.ReactNode }) {
+  return (
+    <div className="context">
+      <div><span className="k">Question</span><p>{q}</p></div>
+      <div className="take"><span className="k">Answer</span><p>{take}</p></div>
+    </div>
+  );
+}
+
+/** Plain-language definitions used across pages. Hover a <Term> to see one. */
+export const GLOSSARY: Record<string, string> = {
+  "NLI": "Natural language inference: given a premise, decide if a hypothesis is entailed, contradicted, or neither (neutral).",
+  "entailment": "The premise guarantees the hypothesis is true.",
+  "non-entailment": "The premise does not guarantee the hypothesis (HANS merges neutral and contradiction into this).",
+  "premise / hypothesis": "The two sentences being compared. The model decides whether the premise supports the hypothesis.",
+  "shortcut": "A surface cue the model uses instead of meaning, e.g. 'every word of the hypothesis appears in the premise, so it must be true'.",
+  "HANS": "A test set built so that word-overlap shortcuts give the wrong answer (McCoy et al., 2019).",
+  "MNLI": "Multi-Genre NLI: the crowd-written dataset most of these models were trained on.",
+  "ANLI": "Adversarial NLI: pairs written by people specifically to fool strong models.",
+  "intervention": "A small, controlled edit to a sentence pair, with a rule for what the correct answer becomes.",
+  "invariance test": "The edit should not change the answer (e.g. renaming a person).",
+  "directional test": "The edit should change the answer in a known direction (e.g. adding 'not').",
+  "MFT": "Minimum-functionality test: a newly built pair with a known answer that checks one basic skill.",
+  "validated failure": "A wrong answer on an edit that passed every validity check. Failures on broken edits are not counted.",
+  "judge ensemble": "Three independent NLI models whose reliability-weighted vote double-checks that an edit's expected label is right.",
+  "query": "One call to the model being tested. Budgets are counted in queries.",
+  "discovery efficiency": "Unique validated failures found per target-model query. Higher means testing is cheaper.",
+  "bandit": "An algorithm that learns which edit types tend to expose failures and tries them more often.",
+  "oracle": "A cheating policy that already knows which edits fail. It is the best any policy could do.",
+  "95% CI": "Range that would contain the true value in 95% of repeated experiments. Wide ranges mean few data points.",
+  "macro-F1": "Accuracy-like score averaged equally over categories, so rare categories count as much as common ones. 1 is perfect.",
+  "Spearman ρ": "Rank correlation from −1 to 1. Near 1: models that fail our test more also fail the held-out set more.",
+  "partial ρ": "Correlation left after removing what plain MNLI accuracy already explains. Tests whether a diagnostic adds new information.",
+  "Holm correction": "Adjusts p-values because many tests were run at once, so chance hits are not reported as findings.",
+  "contrast consistency": "Share of sentence pairs where the model is right on the original and on every edited version.",
+  "ECE": "Expected calibration error: gap between how confident the model is and how often it is right. 0 is perfect.",
+  "Cohen's h": "Effect size for a change in accuracy. 0.2 small, 0.5 medium, 0.8 large.",
+  "occlusion": "Remove one word at a time and measure how much the model's confidence moves; big moves mark the words it relies on.",
+  "Integrated Gradients": "A white-box method that credits each input word with part of the model's decision.",
+};
+
+/** Inline jargon with a hover definition. */
+export function Term({ t, children }: { t: keyof typeof GLOSSARY | string; children?: React.ReactNode }) {
+  return <abbr className="term" title={GLOSSARY[t] ?? ""}>{children ?? t}</abbr>;
+}
+
+/** The full glossary, collapsible. */
+export function Glossary({ only, title = "Glossary" }: { only?: string[]; title?: string }) {
+  const keys = only ?? Object.keys(GLOSSARY);
+  return (
+    <Guide title={title}>
+      <dl className="terms">{keys.map(k => <Fragment key={k}><dt>{k}</dt><dd>{GLOSSARY[k]}</dd></Fragment>)}</dl>
+    </Guide>
+  );
+}
+
+/** Footer card pointing to the next page in the reading order. */
+export function NextStep({ to, label, why }: { to: string; label: string; why: string }) {
+  return (
+    <Link className="next" to={to}>
+      <span className="k">Next</span>
+      <span className="t">{label} →</span>
+      <span className="w">{why}</span>
+    </Link>
+  );
 }
 
 export function Stat({ label, value, sub, hot, hint }: { label: string; value: string; sub?: string; hot?: boolean; hint?: string }) {

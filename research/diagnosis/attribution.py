@@ -23,11 +23,14 @@ import numpy as np
 from .features import FAILURE_FEATURE_NAMES
 
 CATEGORIES = ["lexical_overlap_shortcut", "negation_failure", "syntactic_role_failure",
-              "irrelevant_context_sensitivity", "paraphrase_inconsistency", "entity_failure"]
+              "irrelevant_context_sensitivity", "paraphrase_inconsistency", "entity_failure",
+              # v2: the other two HANS heuristics and lexical-semantic (taxonomic) reasoning
+              "subsequence_shortcut", "constituent_shortcut", "lexical_semantics_failure"]
 
 FLIP_ONLY = {"role_reversal": "syntactic_role_failure", "negation": "negation_failure",
              "distractor": "irrelevant_context_sensitivity", "entity_substitution": "entity_failure",
-             "passivization": "paraphrase_inconsistency"}
+             "passivization": "paraphrase_inconsistency", "subsequence": "subsequence_shortcut",
+             "constituent": "constituent_shortcut", "hypernym": "lexical_semantics_failure"}
 
 
 def flip_only(att: dict, f: dict) -> list[str]:
@@ -76,6 +79,28 @@ def rules(att: dict, f: dict) -> tuple[list[str], list[str]]:
     elif iv == "entity_substitution":
         cats.append("entity_failure")
         ev.append("renaming an entity changed the prediction")
+    elif iv == "subsequence":
+        if ent:
+            cats.append("subsequence_shortcut")
+            ev.append("hypothesis is a contiguous substring of the premise and was judged entailed")
+            if f["overlap_after"] >= 0.9:
+                cats.append("lexical_overlap_shortcut")
+                ev.append(f"{f['overlap_after']:.0%} of hypothesis words occur in the premise")
+    elif iv == "constituent":
+        if ent:
+            cats.append("constituent_shortcut")
+            ev.append("the premise only *embeds* the claim under a non-veridical operator, "
+                      "yet the model treats it as asserted")
+            if f["overlap_after"] >= 0.9:  # the constituent heuristic is a special case of overlap
+                cats.append("lexical_overlap_shortcut")
+                ev.append(f"{f['overlap_after']:.0%} of hypothesis words occur in the premise")
+    elif iv == "hypernym":
+        cats.append("lexical_semantics_failure")
+        if ent and f["overlap_after"] >= 0.8:
+            cats.append("lexical_overlap_shortcut")
+            ev.append("general -> specific judged entailed: the model ignores the direction of the is-a link")
+        else:
+            ev.append("specific -> general not judged entailed: the hypernym relation was not used")
     if not cats:
         cats = ["unclassified"]
     return cats, ev

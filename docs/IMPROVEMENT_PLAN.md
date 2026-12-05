@@ -126,3 +126,33 @@ and then describes the three picked for implementation now.
 ## Next round (not in this change)
 11–12 (subsequence and constituent interventions), then 30–31 (fix the RQ2 misses), then 2–4 (RQ3 robustness
 checks), then 44 (CI).
+
+---
+
+## v2
+
+Second round, done after a literature review. The aim was to make the claims harder to argue with
+while keeping the dashboard as it is. The v1 study is archived in `reports/results_v1/` and
+`reports/RESULTS_v1.md`, so numbers already quoted elsewhere stay reproducible.
+
+### What changed and why
+
+| Weakness in v1 | v2 change | Source |
+|---|---|---|
+| All 5 real targets were small 2019 BERTs at chance on HANS, so RQ3 had no spread to explain | 7 more targets: DeBERTa-v3 xsmall/small/base (SNLI+MNLI), DeBERTa-v3-base (MNLI), DeBERTa-v3-base trained on ANLI, RoBERTa-large-MNLI, BART-large-MNLI. GPU inference in fp16 with LRU residency (`research/models/gpu.py`) | He et al. 2021; Liu et al. 2019; Lewis et al. 2020 |
+| Single DistilRoBERTa judge shared the targets' overlap shortcut (18/161 agreement on role reversal) | Three-judge ensemble: DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI), RoBERTa-large (SNLI/MNLI/FEVER/ANLI), Qwen2.5-1.5B-Instruct zero-shot. **Reliability-weighted vote**: each judge's weight is its log-odds accuracy on a held-aside calibration set (MNLI dev-mismatched + HANS pairs outside the processed subset), `configs/judge_weights.json`. Per-judge reliability and κ reported | Nie et al. 2020; Liu et al. 2022 (WANLI); Nitzan & Paroush 1982 |
+| Only one of the three HANS heuristics had its own intervention | `subsequence` and `constituent` families, plus `hypernym` (monotonicity, both directions) | McCoy et al. 2019; Geiger et al. 2020 |
+| RQ3 at n = 9 with asymptotic p-values and no multiple-testing control | Permutation p (exact for n ≤ 8), Holm correction, leave-one-model-out range, real-models-only table, exclusion of models trained on the held-out set | — |
+| Accuracy and failure rate only | Contrast consistency, ECE/Brier on original and transformed items, Cohen's h per family, confidence shift | Gardner et al. 2020; Guo et al. 2017 |
+| No measure of dataset artifacts | Hypothesis-only TF-IDF baseline (100k MNLI train), competency-problem z-test, hypothesis-only probe of every target | Poliak et al. 2018; Gururangan et al. 2018; Gardner et al. 2021 |
+| RQ2 recovered 2/4 planted shortcuts; diagnosis was purely behavioural | Occlusion (leave-one-word-out) evidence decides the cue categories; occlusion features in the classifier; Integrated Gradients study of failed vs passed tests | Li et al. 2016; Sundararajan et al. 2017 |
+| UCB ≈ fixed on MNLI, unexplained | Thompson sampling, sliding-window UCB, oracle regret, and a "room for selection" measure (valid tests per sample vs per-sample budget) | Chapelle & Li 2011; Garivier & Moulines 2011 |
+| Windows setup friction | Download script avoids the huggingface_hub symlink race (`max_workers=1` on Windows); `protobuf`/`sentencepiece` added; CUDA install documented | — |
+
+### Not done (next round)
+
+* Act on the diagnosis: fine-tune on validated counterfactuals or debias with a product of experts
+  (Clark et al. 2019; DISCO, Chen et al. 2023), then re-run the diagnosis.
+* A human annotation round (Cohen's κ) to estimate the precision of the judge ensemble.
+* LLM-generated counterfactuals as an extra family, validated by the ensemble. The literature reports
+  they are often not minimal, which is why the rule-based families were kept.

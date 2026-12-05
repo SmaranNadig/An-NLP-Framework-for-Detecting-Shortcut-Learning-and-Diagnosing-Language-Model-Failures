@@ -1,0 +1,221 @@
+{
+  "dataset": "mnli",
+  "n_items": 1000,
+  "n_accepted_tests": 2050,
+  "judges": {
+    "judge-deberta-v3-large": {
+      "original_accuracy": 0.915,
+      "agrees_with_rule_label": 0.7478048780487805,
+      "by_intervention": {
+        "negation": {
+          "agreement": 0.9578947368421052,
+          "n": 190
+        },
+        "distractor": {
+          "agreement": 0.8088978766430738,
+          "n": 989
+        },
+        "constituent": {
+          "agreement": 0.5847222222222223,
+          "n": 720
+        },
+        "entity_substitution": {
+          "agreement": 0.8877551020408163,
+          "n": 98
+        },
+        "passivization": {
+          "agreement": 0.7941176470588235,
+          "n": 34
+        },
+        "subsequence": {
+          "agreement": 0.6666666666666666,
+          "n": 3
+        },
+        "hypernym": {
+          "agreement": 0.8181818181818182,
+          "n": 11
+        },
+        "role_reversal": {
+          "agreement": 1.0,
+          "n": 5
+        }
+      }
+    },
+    "judge-roberta-large-anli": {
+      "original_accuracy": 0.9,
+      "agrees_with_rule_label": 0.5658536585365853,
+      "by_intervention": {
+        "negation": {
+          "agreement": 0.9263157894736842,
+          "n": 190
+        },
+        "distractor": {
+          "agreement": 0.7795753286147624,
+          "n": 989
+        },
+        "constituent": {
+          "agreement": 0.11805555555555555,
+          "n": 720
+        },
+        "entity_substitution": {
+          "agreement": 0.8673469387755102,
+          "n": 98
+        },
+        "passivization": {
+          "agreement": 0.9117647058823529,
+          "n": 34
+        },
+        "subsequence": {
+          "agreement": 0.0,
+          "n": 3
+        },
+        "hypernym": {
+          "agreement": 0.7272727272727273,
+          "n": 11
+        },
+        "role_reversal": {
+          "agreement": 0.8,
+          "n": 5
+        }
+      }
+    },
+    "judge-qwen2.5-1.5b": {
+      "original_accuracy": 0.76,
+      "agrees_with_rule_label": 0.4926829268292683,
+      "by_intervention": {
+        "negation": {
+          "agreement": 0.9736842105263158,
+          "n": 190
+        },
+        "distractor": {
+          "agreement": 0.6653185035389282,
+          "n": 989
+        },
+        "constituent": {
+          "agreement": 0.0875,
+          "n": 720
+        },
+        "entity_substitution": {
+          "agreement": 0.7040816326530612,
+          "n": 98
+        },
+        "passivization": {
+          "agreement": 0.7058823529411765,
+          "n": 34
+        },
+        "subsequence": {
+          "agreement": 0.0,
+          "n": 3
+        },
+        "hypernym": {
+          "agreement": 0.5454545454545454,
+          "n": 11
+        },
+        "role_reversal": {
+          "agreement": 1.0,
+          "n": 5
+        }
+      }
+    },
+    "validator-distilroberta": {
+      "original_accuracy": 0.83,
+      "agrees_with_rule_label": 0.47560975609756095,
+      "by_intervention": {
+        "negation": {
+          "agreement": 0.8736842105263158,
+          "n": 190
+        },
+        "distractor": {
+          "agreement": 0.6683518705763397,
+          "n": 989
+        },
+        "constituent": {
+          "agreement": 0.043055555555555555,
+          "n": 720
+        },
+        "entity_substitution": {
+          "agreement": 0.8061224489795918,
+          "n": 98
+        },
+        "passivization": {
+          "agreement": 0.8529411764705882,
+          "n": 34
+        },
+        "subsequence": {
+          "agreement": 0.0,
+          "n": 3
+        },
+        "hypernym": {
+          "agreement": 0.8181818181818182,
+          "n": 11
+        },
+        "role_reversal": {
+          "agreement": 0.0,
+          "n": 5
+        }
+      }
+    },
+    "ensemble_weighted_vote": {
+      "original_accuracy": 0.91,
+      "agrees_with_rule_label": 0.5839024390243902,
+      "by_intervention": {
+        "negation": {
+          "agreement": 0.9736842105263158,
+          "n": 190
+        },
+        "distractor": {
+          "agreement": 0.8109201213346815,
+          "n": 989
+        },
+        "constituent": {
+          "agreement": 0.11388888888888889,
+          "n": 720
+        },
+        "entity_substitution": {
+          "agreement": 0.8673469387755102,
+          "n": 98
+        },
+        "passivization": {
+          "agreement": 0.8823529411764706,
+          "n": 34
+        },
+        "subsequence": {
+          "agreement": 0.0,
+          "n": 3
+        },
+        "hypernym": {
+          "agreement": 0.7272727272727273,
+          "n": 11
+        },
+        "role_reversal": {
+          "agreement": 1.0,
+          "n": 5
+        }
+      }
+    },
+    "ensemble_plain_majority": {
+      "original_accuracy": 0.913,
+      "agrees_with_rule_label": 0.5858536585365853,
+      "by_intervention": {}
+    }
+  },
+  "pairwise_kappa": {
+    "judge-deberta-v3-large vs judge-roberta-large-anli": 0.7065648240457032,
+    "judge-deberta-v3-large vs judge-qwen2.5-1.5b": 0.4827176499915672,
+    "judge-roberta-large-anli vs judge-qwen2.5-1.5b": 0.6303983881486096
+  },
+  "weights": {
+    "judge-deberta-v3-large": {
+      "nli3": 3.342968876762363,
+      "nli2": 1.8489178830680035
+    },
+    "judge-roberta-large-anli": {
+      "nli3": 3.480709444589888,
+      "nli2": 1.1093075777848576
+    },
+    "judge-qwen2.5-1.5b": {
+      "nli3": 1.9014583864844796,
+      "nli2": 0.9444616088408513
+    }
+  }
+}

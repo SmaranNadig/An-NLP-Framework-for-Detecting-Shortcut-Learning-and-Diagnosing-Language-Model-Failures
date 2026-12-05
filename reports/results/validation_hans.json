@@ -1,9 +1,9 @@
 {
   "role_reversal": {
-    "accepted": 543,
-    "rejected": 58,
+    "accepted": 553,
     "not_applicable": 390,
-    "uncertain": 9
+    "rejected": 49,
+    "uncertain": 8
   },
   "negation": {
     "accepted": 496,
@@ -18,8 +18,21 @@
     "uncertain": 4
   },
   "passivization": {
-    "accepted": 784,
-    "not_applicable": 215,
+    "accepted": 785,
+    "not_applicable": 215
+  },
+  "subsequence": {
+    "not_applicable": 929,
+    "rejected": 27,
+    "accepted": 44
+  },
+  "constituent": {
+    "accepted": 998,
+    "rejected": 1,
     "uncertain": 1
+  },
+  "hypernym": {
+    "accepted": 423,
+    "not_applicable": 577
   }
 }

@@ -22,6 +22,12 @@ re-queries the model, and reports failures as *behavioural evidence* with uncert
 | **Mutual entailment as paraphrase test** | passivized hypothesis must entail and be entailed by the original |
 | **Behavioural testing** (CheckList, Ribeiro et al., 2020): invariance / directional / minimum-functionality | every intervention declares its test type |
 | **Stress tests** (Naik et al., 2018): tautology distractors (`and true is true`) | distractor family |
+| **Subsequence / constituent heuristics** (McCoy et al., 2019) | subsequence and constituent families (v2) |
+| **Veridicality** of embedding operators (*possible that*, *claimed that*) | constituent family label rule (v2) |
+| **Hyponymy / hypernymy and monotonicity** (MoNLI, Geiger et al., 2020) | hypernym family (v2) |
+| **Contrast sets** and contrast consistency (Gardner et al., 2020) | robustness metric (v2) |
+| **Annotation artifacts** (Gururangan et al., 2018; Poliak et al., 2018) and **competency problems** (Gardner et al., 2021) | artifact study, hypothesis-only probe (v2) |
+| **Feature attribution**: occlusion / erasure (Li et al., 2016), Integrated Gradients (Sundararajan et al., 2017) | RQ2 evidence, white-box saliency study (v2) |
 
 ## 2. Data
 
@@ -44,6 +50,9 @@ siblings never leak across folds. Official test labels are never used.
 | distractor | invariance | unrelated sentence after premise, or tautology conjoined to hypothesis | unchanged | every distractor shares a content lemma with the pair |
 | entity_substitution | invariance | rename one PERSON entity or occupation noun everywhere in P and H (plural + article aware) | unchanged | nothing shared by P and H |
 | passivization | invariance | `X V-ed Y` → `Y was V-en by X` (number agreement, adverbs, trailing adjuncts kept) | unchanged | not a simple active transitive, aux/particle/dative, non-passivizable verb (*have, cost, resemble…*) |
+| subsequence (v2) | MFT | from `N1 prep N2 V…` build H = `N2 V…`, a contiguous substring of P | non-entailment | no single nominal subject with a prepositional modifier ending in a noun, accompaniment prepositions (*with, alongside, among…*, which can share the predicate), inanimate noun, agreement change, negation/quantifier/modal |
+| constituent (v2) | directional (entailed pairs) / MFT | P′ = `It is possible that` / `Someone claimed that` / `It was rumored that` / `The reporter suspected that` + P; MFT: H′ = P | neutral (3-class) / non-entailment (binary) | multi-sentence or quoted premise, > 40 words |
+| hypernym (v2) | MFT | replace one noun by its hypernym from a hand-checked is-a lexicon (dog → animal, doctor → person); *upward*: P ⊨ P[general]; *reverse*: P[general] ⊭ P | entailment / non-entailment | negation, quantifier, modal or conditional (downward or non-monotone context), noun inside an embedded clause or compound |
 
 ## 4. Validation
 
@@ -73,6 +82,19 @@ A candidate only counts as a test, and its failure only counts as a validated fa
    role-reversal label rule on only 18 of 161 pairs. Vetoing on it would silently remove exactly
    the tests that expose the shortcut. The `strict` mode restores the veto as an ablation.
 
+**Judge ensemble (v2).** The single DistilRoBERTa judge is replaced by three judges from different
+families and training regimes: DeBERTa-v3-large trained on MNLI+FEVER+ANLI+LingNLI+WANLI, RoBERTa-large
+trained on SNLI+MNLI+FEVER+ANLI, and Qwen2.5-1.5B-Instruct used zero-shot (deterministic scoring of the
+next-token probabilities of *yes / maybe / no*). The ensemble verdict is a reliability-weighted vote:
+each judge's vote counts w = log((K−1)p/(1−p)), where p is its accuracy on a held-aside calibration set
+(500 MNLI validation-mismatched + 500 HANS pairs outside the processed subset; p clipped to [0.05, 0.95];
+weights in `configs/judge_weights.json`, rebuilt with `python -m research.cli calibrate-judges`). Ties go
+to the highest mean probability. A plain majority let the two weaker judges outvote DeBERTa-large. ANLI/WANLI training makes the first two much less prone to the
+lexical-overlap heuristic, and the LLM was never fine-tuned on MNLI, so the judges do not all share
+the targets' training set. A judge can never be a target. `judges: legacy` restores the v1 judge, and
+the study reports each judge's accuracy on gold items, its agreement with the rule label per family,
+and pairwise Cohen's κ (`reports/results/judges_*.json`).
+
 Uncertain candidates are kept for human review but never earn reward. The *strict*, *rules only*
 and *no validation* ablations measure how much each layer changes the failure counts.
 
@@ -101,6 +123,15 @@ the run stops at the global budget `B`.
   regression per arm on 15 context features (gold label, original prediction correctness and
   confidence, lexical/content overlap, subsequence, SVO presence, negation, lengths, failures
   so far on this sample). Context uses only information available *before* the test.
+* **Thompson sampling** (v2): Beta-Bernoulli posterior per arm, success = new unique validated failure;
+  the selection probability is estimated by Monte Carlo for the action log.
+* **Sliding-window UCB** (v2, Garivier & Moulines, 2011): UCB statistics over the last W = 200 pulls,
+  because failures in a family dry up as its unique failures are found (non-stationary rewards).
+* **Oracle** (study only): knows from the exhaustive run which families fail on each sample. Regret =
+  (oracle efficiency − policy efficiency) / oracle efficiency.
+* **Room for selection** (v2): per sample, the number of families that yield an accepted test. When
+  most samples offer ≤ k tests, every policy runs the same tests and cannot differ; this is reported
+  per dataset and explains the MNLI null result.
 * Policies are compared at **equal target-query budgets** (50% of the exhaustive count) over
   10 seeds; paired bootstrap over seeds gives a CI for the difference versus random.
   The exhaustive run is the CheckList-style "run every test" reference.
@@ -120,6 +151,17 @@ judge confidence, and cross-model failure rate on the same candidate.
 * *rules*: evidence-based multi-label rules (e.g. role-reversal failure with ≥90% overlap and an
   entailment prediction ⇒ `lexical_overlap_shortcut` + `syntactic_role_failure`).
 * *logistic regression*: one-vs-rest, balanced classes, 5-fold **GroupKFold by parent sample**.
+* *rules + occlusion* (v2): occlusion (leave-one-word-out) attribution toward the failing prediction,
+  reduced to the share of positive mass on overlapping words, new hypothesis words, premise-only
+  context and negation cues. The **cue** categories (lexical overlap, negation, irrelevant context)
+  are then decided by where the decision actually rested (a group needs ≥ 50% of the mass and the
+  largest single-word drop must be ≥ 0.05; thresholds fixed before evaluation); the **structural**
+  categories still come from the rules. Occlusion is model-agnostic, so it also runs on the synthetic
+  models; its features are added to logistic regression as well.
+* *white-box saliency* (v2): Integrated Gradients (32 steps, [PAD] baseline, special tokens kept) on
+  failed vs passed tests of each family for every neural target that accepts `inputs_embeds`
+  (BART's classification head does not). It asks whether the model leans *more* on overlapping
+  words exactly when it fails.
 
 Ground truth comes from **synthetic models whose decision procedure is known by construction**:
 full-overlap ⇒ entailment; negation word ⇒ contradiction; long premise ⇒ non-entailment;
@@ -133,11 +175,22 @@ as a contradiction cue instead of as an operator with scope. Every diagnosis car
 
 ## 7. Predictive validity (RQ3)
 
-For every target model (five BERT-family checkpoints of different sizes, plus the four synthetic
-models) we compute per-family failure rates on **MNLI-derived** tests and correlate them
+For every target model (v2: twelve neural checkpoints — the BERT tiny→medium ladder and DistilBERT,
+DeBERTa-v3 xsmall/small/base, RoBERTa-large-MNLI, BART-large-MNLI and an ANLI-trained DeBERTa-v3-base
+— plus the four synthetic models) we compute per-family failure rates on **MNLI-derived** tests and correlate them
 (Spearman, bootstrap CI) with error on **independently constructed** sets: HANS non-entailment
 subsets per heuristic and ANLI R1. The accuracy-only baseline uses MNLI error as the predictor,
 which tests whether diagnostics add information beyond the benchmark score (H3).
+
+v2 statistics: with n ≈ 12–16 models the asymptotic p-value is unreliable, so every test also reports
+a **permutation p-value** (20,000 permutations; exact enumeration for n ≤ 8), **Holm-adjusted**
+p-values across all tests, a **leave-one-model-out** ρ range (a correlation carried by one model shows
+up as a large swing), and the **partial ρ controlling for accuracy**. A model trained on the held-out
+set (the ANLI-trained DeBERTa) is **excluded** from tests whose target is ANLI error. Results are
+reported for all models and for real neural models only (the synthetic models are not neural and
+can dominate a rank correlation). The test list (diagnostic → held-out target) was fixed before the
+v2 run: subsequence → HANS subsequence, constituent → HANS constituent, hypernym → HANS lexical
+overlap, hypothesis-only agreement → ANLI, plus the four v1 tests.
 
 Role reversal is **barely applicable** to MNLI (5 valid tests from 1000 pairs): it needs one active
 transitive root clause with two animate, non-pronominal arguments, and MNLI's long multi-clause
@@ -155,6 +208,20 @@ failure discovery efficiency; attribution macro-F1 and per-class P/R/F1; Spearma
 (target queries, judge queries, generation attempts, wall-clock). Proportions carry Wilson 95%
 intervals.
 
+## 8b. v2 metrics
+
+* **Contrast consistency** (Gardner et al., 2020): share of parent items for which the model is right on
+  the original and on every accepted perturbation; also conditional on the original being right.
+* **Calibration**: expected calibration error (10 equal-width bins, top-label confidence in the item's
+  label space; for binary HANS items p(non-entailment) = p(neutral) + p(contradiction)) and Brier score,
+  on original and on transformed items.
+* **Effect sizes**: Cohen's h for each family's matched accuracy drop; Cohen's d_z for policy vs random.
+* **Confidence shift**: mean drop in the probability of the originally predicted label after the edit.
+* **Annotation artifacts**: a TF-IDF hypothesis-only classifier trained on 100k MNLI training pairs
+  (evaluated on MNLI dev and ANLI R1); the competency-problem z-test of every frequent hypothesis word
+  against the label prior (Bonferroni over words × labels); and a hypothesis-only probe of each trained
+  target (premise blanked).
+
 ## 9. Limitations
 
 * Behavioural failures do not reveal internal mechanisms, and nothing here detects training-data
@@ -164,6 +231,11 @@ intervals.
   reported per family.
 * Synthetic ground truth is clean by design; attribution on real models is harder and needs
   human-labelled cases.
-* Few target models means RQ3 correlations have wide intervals.
+* RQ3 now has twelve neural models, but they are not independent draws: several share an architecture
+  or training set. Intervals stay wide and the correlations remain exploratory.
+* The judges are stronger and more diverse, but still models; on HANS the rules are exact and the
+  judges' disagreement with them measures judge error, not rule error.
+* Attribution methods (occlusion, IG) are themselves approximations and can be unfaithful; they add
+  evidence, not proof of mechanism.
 * Similar adaptive-testing work may exist under other names; novelty is not claimed without a
   systematic literature review.

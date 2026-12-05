@@ -4,11 +4,15 @@
     "bert-tiny-mnli": {
       "scores": {
         "role_reversal": 1.0,
-        "negation": 0.16230366492146597,
-        "distractor": 0.24570273003033366,
+        "negation": 0.1631578947368421,
+        "distractor": 0.24671385237613752,
         "entity_substitution": 0.07142857142857142,
         "passivization": 0.0,
-        "accuracy": 0.594
+        "subsequence": 1.0,
+        "constituent": 0.9472222222222222,
+        "hypernym": 0.5454545454545454,
+        "accuracy": 0.595,
+        "hypothesis_only": 0.45546218487394957
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 1.0,
@@ -20,27 +24,35 @@
     "bert-mini-mnli": {
       "scores": {
         "role_reversal": 1.0,
-        "negation": 0.08376963350785341,
+        "negation": 0.07894736842105263,
         "distractor": 0.20525783619817997,
         "entity_substitution": 0.030612244897959183,
         "passivization": 0.14705882352941177,
-        "accuracy": 0.691
+        "subsequence": 1.0,
+        "constituent": 0.9277777777777778,
+        "hypernym": 0.45454545454545453,
+        "accuracy": 0.691,
+        "hypothesis_only": 0.4992764109985528
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 1.0,
         "hans_subsequence_nonent_error": 1.0,
         "hans_constituent_nonent_error": 1.0,
-        "anli_error": 0.76
+        "anli_error": 0.761
       }
     },
     "bert-small-mnli": {
       "scores": {
         "role_reversal": 1.0,
-        "negation": 0.14659685863874344,
-        "distractor": 0.24974721941354905,
-        "entity_substitution": 0.061224489795918366,
+        "negation": 0.14736842105263157,
+        "distractor": 0.25075834175935285,
+        "entity_substitution": 0.07142857142857142,
         "passivization": 0.11764705882352941,
-        "accuracy": 0.733
+        "subsequence": 1.0,
+        "constituent": 0.9513888888888888,
+        "hypernym": 0.2727272727272727,
+        "accuracy": 0.734,
+        "hypothesis_only": 0.42779291553133514
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 0.98,
@@ -52,11 +64,15 @@
     "bert-medium-mnli": {
       "scores": {
         "role_reversal": 1.0,
-        "negation": 0.10471204188481675,
+        "negation": 0.10526315789473684,
         "distractor": 0.23862487360970677,
         "entity_substitution": 0.04081632653061224,
         "passivization": 0.11764705882352941,
-        "accuracy": 0.757
+        "subsequence": 1.0,
+        "constituent": 0.9583333333333334,
+        "hypernym": 0.36363636363636365,
+        "accuracy": 0.758,
+        "hypothesis_only": 0.4182058047493404
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 0.992,
@@ -68,17 +84,161 @@
     "distilbert-mnli": {
       "scores": {
         "role_reversal": 1.0,
-        "negation": 0.12041884816753927,
-        "distractor": 0.268958543983822,
+        "negation": 0.11578947368421053,
+        "distractor": 0.2699696663296259,
         "entity_substitution": 0.07142857142857142,
         "passivization": 0.08823529411764706,
-        "accuracy": 0.822
+        "subsequence": 1.0,
+        "constituent": 0.9458333333333333,
+        "hypernym": 0.36363636363636365,
+        "accuracy": 0.822,
+        "hypothesis_only": 0.3564476885644769
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 0.916,
         "hans_subsequence_nonent_error": 0.98,
         "hans_constituent_nonent_error": 0.872,
         "anli_error": 0.753
+      }
+    },
+    "deberta-v3-xsmall-nli": {
+      "scores": {
+        "role_reversal": 0.2,
+        "negation": 0.07368421052631578,
+        "distractor": 0.1577350859453994,
+        "entity_substitution": 0.030612244897959183,
+        "passivization": 0.08823529411764706,
+        "subsequence": 1.0,
+        "constituent": 0.85,
+        "hypernym": 0.09090909090909091,
+        "accuracy": 0.881,
+        "hypothesis_only": 0.3927355278093076
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.052,
+        "hans_subsequence_nonent_error": 0.912,
+        "hans_constituent_nonent_error": 0.712,
+        "anli_error": 0.631
+      }
+    },
+    "deberta-v3-small-nli": {
+      "scores": {
+        "role_reversal": 0.4,
+        "negation": 0.07894736842105263,
+        "distractor": 0.21941354903943378,
+        "entity_substitution": 0.01020408163265306,
+        "passivization": 0.08823529411764706,
+        "subsequence": 1.0,
+        "constituent": 0.8972222222222223,
+        "hypernym": 0.09090909090909091,
+        "accuracy": 0.884,
+        "hypothesis_only": 0.38574660633484165
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.036,
+        "hans_subsequence_nonent_error": 0.912,
+        "hans_constituent_nonent_error": 0.752,
+        "anli_error": 0.665
+      }
+    },
+    "deberta-v3-base-nli": {
+      "scores": {
+        "role_reversal": 0.4,
+        "negation": 0.06842105263157895,
+        "distractor": 0.17795753286147623,
+        "entity_substitution": 0.04081632653061224,
+        "passivization": 0.058823529411764705,
+        "subsequence": 1.0,
+        "constituent": 0.8,
+        "hypernym": 0.09090909090909091,
+        "accuracy": 0.893,
+        "hypothesis_only": 0.40985442329227323
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.036,
+        "hans_subsequence_nonent_error": 0.64,
+        "hans_constituent_nonent_error": 0.576,
+        "anli_error": 0.55
+      }
+    },
+    "deberta-v3-base-mnli": {
+      "scores": {
+        "role_reversal": 0.2,
+        "negation": 0.06315789473684211,
+        "distractor": 0.1789686552072801,
+        "entity_substitution": 0.02040816326530612,
+        "passivization": 0.058823529411764705,
+        "subsequence": 1.0,
+        "constituent": 0.7555555555555555,
+        "hypernym": 0.45454545454545453,
+        "accuracy": 0.906,
+        "hypothesis_only": 0.4337748344370861
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.044,
+        "hans_subsequence_nonent_error": 0.752,
+        "hans_constituent_nonent_error": 0.508,
+        "anli_error": 0.543
+      }
+    },
+    "deberta-v3-base-anli": {
+      "scores": {
+        "role_reversal": 0.2,
+        "negation": 0.06842105263157895,
+        "distractor": 0.12740141557128412,
+        "entity_substitution": 0.02040816326530612,
+        "passivization": 0.029411764705882353,
+        "subsequence": 1.0,
+        "constituent": 0.825,
+        "hypernym": 0.36363636363636365,
+        "accuracy": 0.916,
+        "hypothesis_only": 0.3384279475982533
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.032,
+        "hans_subsequence_nonent_error": 0.704,
+        "hans_constituent_nonent_error": 0.564,
+        "anli_error": 0.263
+      }
+    },
+    "roberta-large-mnli": {
+      "scores": {
+        "role_reversal": 0.4,
+        "negation": 0.05263157894736842,
+        "distractor": 0.1820020222446916,
+        "entity_substitution": 0.01020408163265306,
+        "passivization": 0.029411764705882353,
+        "subsequence": 1.0,
+        "constituent": 0.9472222222222222,
+        "hypernym": 0.45454545454545453,
+        "accuracy": 0.925,
+        "hypothesis_only": 0.37405405405405406
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.076,
+        "hans_subsequence_nonent_error": 0.64,
+        "hans_constituent_nonent_error": 0.784,
+        "anli_error": 0.541
+      }
+    },
+    "bart-large-mnli": {
+      "scores": {
+        "role_reversal": 0.4,
+        "negation": 0.06842105263157895,
+        "distractor": 0.19514661274014156,
+        "entity_substitution": 0.030612244897959183,
+        "passivization": 0.029411764705882353,
+        "subsequence": 1.0,
+        "constituent": 0.8402777777777778,
+        "hypernym": 0.2727272727272727,
+        "accuracy": 0.912,
+        "hypothesis_only": 0.3706140350877193
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.1,
+        "hans_subsequence_nonent_error": 0.708,
+        "hans_constituent_nonent_error": 0.692,
+        "anli_error": 0.551
       }
     },
     "synthetic-lexical_overlap": {
@@ -88,7 +248,11 @@
         "distractor": 0.022244691607684528,
         "entity_substitution": 0.01020408163265306,
         "passivization": 0.14705882352941177,
-        "accuracy": 0.367
+        "subsequence": 1.0,
+        "constituent": 0.7,
+        "hypernym": 0.5454545454545454,
+        "accuracy": 0.367,
+        "hypothesis_only": 0.896457765667575
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 1.0,
@@ -104,7 +268,11 @@
         "distractor": 0.12032355915065723,
         "entity_substitution": 0.0,
         "passivization": 0.0,
-        "accuracy": 0.516
+        "subsequence": 1.0,
+        "constituent": 0.8361111111111111,
+        "hypernym": 0.6363636363636364,
+        "accuracy": 0.516,
+        "hypothesis_only": 0.6550387596899225
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 1.0,
@@ -120,7 +288,11 @@
         "distractor": 0.011122345803842264,
         "entity_substitution": 0.01020408163265306,
         "passivization": 0.029411764705882353,
-        "accuracy": 0.34
+        "subsequence": 0.6666666666666666,
+        "constituent": 0.19722222222222222,
+        "hypernym": 0.36363636363636365,
+        "accuracy": 0.34,
+        "hypothesis_only": 0.9676470588235294
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 1.0,
@@ -136,7 +308,11 @@
         "distractor": 0.003033367037411527,
         "entity_substitution": 0.0,
         "passivization": 0.029411764705882353,
-        "accuracy": 0.335
+        "subsequence": 1.0,
+        "constituent": 0.6666666666666666,
+        "hypernym": 0.45454545454545453,
+        "accuracy": 0.335,
+        "hypothesis_only": 0.982089552238806
       },
       "heldout": {
         "hans_lexical_overlap_nonent_error": 0.092,
@@ -148,119 +324,1142 @@
   },
   "tests": {
     "role_reversal->hans_lexical_overlap_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [],
       "diagnostic": {
-        "rho": 0.3,
-        "p": 0.43284532670948234,
-        "n": 9,
+        "rho": 0.7838785199050339,
+        "p": 0.00032625306885776664,
+        "n": 16,
         "ci95": [
-          -0.4880935300919764,
-          0.875
-        ]
+          0.4807618580038865,
+          0.9015869984623023
+        ],
+        "p_perm": 0.0006499675016249188,
+        "p_holm": 0.002610024550862133,
+        "p_perm_holm": 0.00519974001299935
       },
       "accuracy_only_baseline": {
-        "rho": 0.237346441585572,
-        "p": 0.5386087664353268,
-        "n": 9,
+        "rho": 0.739448675351728,
+        "p": 0.0010616445842495583,
+        "n": 16,
         "ci95": [
-          -0.6365013185936292,
-          0.931266147332835
+          0.3495267477293758,
+          0.9406550115514059
         ]
       },
       "diagnostic_controlling_accuracy": {
-        "rho": 0.7132707124575033,
-        "p": 0.046986145177440236,
-        "n": 9,
+        "rho": 0.7816773608775791,
+        "p": 0.0005769682310432556,
+        "n": 16,
         "ci95": [
-          0.387197826622406,
-          0.7926235508117552
-        ]
+          0.29717913123918316,
+          0.9335054589836507
+        ],
+        "p_holm": 0.004038777617302789
+      },
+      "leave_one_model_out": {
+        "min": 0.7542744314957647,
+        "max": 0.8211453319625305,
+        "most_influential": "synthetic-bag_of_bigrams",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.7674744523856436,
+          "bert-mini-mnli": 0.7674744523856436,
+          "bert-small-mnli": 0.7812302010895764,
+          "bert-medium-mnli": 0.7812302010895764,
+          "distilbert-mnli": 0.7812302010895764,
+          "deberta-v3-xsmall-nli": 0.7914843297131248,
+          "deberta-v3-small-nli": 0.796085104388289,
+          "deberta-v3-base-nli": 0.796085104388289,
+          "deberta-v3-base-mnli": 0.7914843297131248,
+          "deberta-v3-base-anli": 0.7682053788392093,
+          "roberta-large-mnli": 0.7736148015341177,
+          "bart-large-mnli": 0.7542744314957647,
+          "synthetic-lexical_overlap": 0.7674744523856436,
+          "synthetic-negation_cue": 0.7674744523856436,
+          "synthetic-length_context": 0.8039922135347809,
+          "synthetic-bag_of_bigrams": 0.8211453319625305
+        }
       }
     },
     "negation->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
       "diagnostic": {
-        "rho": -0.7149518771306053,
-        "p": 0.030398050913236798,
-        "n": 9,
+        "rho": 0.46361653805993275,
+        "p": 0.08174886580206601,
+        "n": 15,
         "ci95": [
-          -0.964274111134126,
-          0.07860336953666276
-        ]
+          -0.16684238040217067,
+          0.9020786807620024
+        ],
+        "p_perm": 0.08204589770511475,
+        "p_holm": 0.49049319481239606,
+        "p_perm_holm": 0.4922753862306885
       },
       "accuracy_only_baseline": {
-        "rho": -0.8619322310183947,
-        "p": 0.002805928967837708,
-        "n": 9,
+        "rho": 0.5880252571455965,
+        "p": 0.021137041758778695,
+        "n": 15,
         "ci95": [
-          -1.0,
-          -0.3858404022538973
+          -0.14372924662599906,
+          0.8842720327158008
         ]
       },
       "diagnostic_controlling_accuracy": {
-        "rho": -0.4704199328307364,
-        "p": 0.23945062087605104,
-        "n": 9,
+        "rho": 0.07510372427708698,
+        "p": 0.7985902758350346,
+        "n": 15,
         "ci95": [
-          -0.9384055044893714,
-          0.13587921853949755
-        ]
+          -0.2897246086289564,
+          0.6977881403491332
+        ],
+        "p_holm": 1.0
+      },
+      "leave_one_model_out": {
+        "min": 0.38317309436171565,
+        "max": 0.655602519832762,
+        "most_influential": "synthetic-negation_cue",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.5271398639195858,
+          "bert-mini-mnli": 0.4778807843519798,
+          "bert-small-mnli": 0.45797468923172613,
+          "bert-medium-mnli": 0.4668244416806483,
+          "distilbert-mnli": 0.4717680294742511,
+          "deberta-v3-xsmall-nli": 0.38317309436171565,
+          "deberta-v3-small-nli": 0.3982339869599832,
+          "deberta-v3-base-nli": 0.3849595207279837,
+          "deberta-v3-base-mnli": 0.38317309436171565,
+          "roberta-large-mnli": 0.38317309436171565,
+          "bart-large-mnli": 0.3849595207279837,
+          "synthetic-lexical_overlap": 0.5187650609030132,
+          "synthetic-negation_cue": 0.655602519832762,
+          "synthetic-length_context": 0.5187650609030132,
+          "synthetic-bag_of_bigrams": 0.5187650609030132
+        }
       }
     },
     "distractor->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
       "diagnostic": {
-        "rho": 0.7364081197050363,
-        "p": 0.023655352808501486,
-        "n": 9,
+        "rho": 0.41823073000629046,
+        "p": 0.12080597234759491,
+        "n": 15,
         "ci95": [
-          0.09085019678697923,
-          0.9956426807977283
-        ]
+          -0.16308827042522697,
+          0.7122389701323776
+        ],
+        "p_perm": 0.12579371031448427,
+        "p_holm": 0.6040298617379746,
+        "p_perm_holm": 0.6289685515724214
       },
       "accuracy_only_baseline": {
-        "rho": -0.8619322310183947,
-        "p": 0.002805928967837708,
-        "n": 9,
+        "rho": 0.5880252571455965,
+        "p": 0.021137041758778695,
+        "n": 15,
         "ci95": [
-          -1.0,
-          -0.3858404022538973
+          -0.14372924662599906,
+          0.8842720327158008
         ]
       },
       "diagnostic_controlling_accuracy": {
-        "rho": -0.2649931300002529,
-        "p": 0.5259080940528125,
-        "n": 9,
+        "rho": 0.8477466543838839,
+        "p": 0.00012847350434026973,
+        "n": 15,
         "ci95": [
-          -0.8439866555462886,
-          0.9999999999999999
-        ]
+          0.539013021828179,
+          0.9486696627501287
+        ],
+        "p_holm": 0.0010277880347221578
+      },
+      "leave_one_model_out": {
+        "min": 0.3010989010989011,
+        "max": 0.4994502472224331,
+        "most_influential": "bert-small-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.3520354165444462,
+          "bert-mini-mnli": 0.3454347524842379,
+          "bert-small-mnli": 0.3010989010989011,
+          "bert-medium-mnli": 0.3186813186813187,
+          "distilbert-mnli": 0.32343253895020996,
+          "deberta-v3-xsmall-nli": 0.46424670556798836,
+          "deberta-v3-small-nli": 0.4510453774475717,
+          "deberta-v3-base-nli": 0.4510453774475717,
+          "deberta-v3-base-mnli": 0.4510453774475717,
+          "roberta-large-mnli": 0.4510453774475717,
+          "bart-large-mnli": 0.4378440493271549,
+          "synthetic-lexical_overlap": 0.4598462628611828,
+          "synthetic-negation_cue": 0.4994502472224331,
+          "synthetic-length_context": 0.46424670556798836,
+          "synthetic-bag_of_bigrams": 0.46424670556798836
+        }
       }
     },
     "passivization->hans_constituent_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [],
       "diagnostic": {
-        "rho": -0.24169784835322825,
-        "p": 0.5309614254731945,
-        "n": 9,
+        "rho": 0.007710212525068212,
+        "p": 0.9773915863313893,
+        "n": 16,
         "ci95": [
-          -0.8194833851085354,
-          0.49000948608701794
-        ]
+          -0.5529136191521676,
+          0.6583965368917655
+        ],
+        "p_perm": 0.9792010399480026,
+        "p_holm": 1.0,
+        "p_perm_holm": 1.0
       },
       "accuracy_only_baseline": {
-        "rho": 0.8218224606706397,
-        "p": 0.006573427983343722,
-        "n": 9,
+        "rho": 0.889366939014253,
+        "p": 4.041323635391867e-06,
+        "n": 16,
         "ci95": [
-          0.554700196225229,
-          0.9578262852211513
+          0.6273525758414129,
+          0.9663153529579993
         ]
       },
       "diagnostic_controlling_accuracy": {
-        "rho": 0.016704968928414596,
-        "p": 0.9686840097983906,
-        "n": 9,
+        "rho": -0.088438237183493,
+        "p": 0.7539621165109185,
+        "n": 16,
         "ci95": [
-          -0.8747213640123446,
-          0.8708291005808375
+          -0.5759486882238987,
+          0.4970715838730313
+        ],
+        "p_holm": 1.0
+      },
+      "leave_one_model_out": {
+        "min": -0.11743027151427969,
+        "max": 0.16216561304352908,
+        "most_influential": "bert-tiny-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.16216561304352908,
+          "bert-mini-mnli": -0.11743027151427969,
+          "bert-small-mnli": -0.03780826423017843,
+          "bert-medium-mnli": -0.03780826423017843,
+          "distilbert-mnli": -0.030190022725813503,
+          "deberta-v3-xsmall-nli": -0.009434382101816718,
+          "deberta-v3-small-nli": -0.009434382101816718,
+          "deberta-v3-base-nli": 0.0018904132115089216,
+          "deberta-v3-base-mnli": 0.01323289248056245,
+          "deberta-v3-base-anli": -0.04499165271377248,
+          "roberta-large-mnli": 0.0074986087856287464,
+          "bart-large-mnli": -0.03374373953532935,
+          "synthetic-lexical_overlap": -0.11743027151427969,
+          "synthetic-negation_cue": 0.16216561304352908,
+          "synthetic-length_context": 0.11275435158832979,
+          "synthetic-bag_of_bigrams": 0.11275435158832979
+        }
+      }
+    },
+    "subsequence->hans_subsequence_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": -0.2880009216044237,
+        "p": 0.2793931025268563,
+        "n": 16,
+        "ci95": [
+          -0.5400476613092585,
+          -0.21621782783972848
+        ],
+        "p_perm": 0.5615719214039298,
+        "p_holm": 1.0,
+        "p_perm_holm": 1.0
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.9376305446876991,
+        "p": 8.339349044139668e-08,
+        "n": 16,
+        "ci95": [
+          0.8080630686219273,
+          0.9803701803730304
         ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.16482063278362283,
+        "p": 0.5571993411712092,
+        "n": 16,
+        "ci95": [
+          null,
+          null
+        ],
+        "p_holm": 1.0
+      },
+      "leave_one_model_out": {
+        "min": -0.3155552979170965,
+        "max": -0.28776865026294096,
+        "most_influential": "bert-tiny-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": -0.3155552979170965,
+          "bert-mini-mnli": -0.3155552979170965,
+          "bert-small-mnli": -0.2880436323135119,
+          "bert-medium-mnli": -0.2880436323135119,
+          "distilbert-mnli": -0.2880436323135119,
+          "deberta-v3-xsmall-nli": -0.28776865026294096,
+          "deberta-v3-small-nli": -0.28776865026294096,
+          "deberta-v3-base-nli": -0.28776865026294096,
+          "deberta-v3-base-mnli": -0.2880436323135119,
+          "deberta-v3-base-anli": -0.2880436323135119,
+          "roberta-large-mnli": -0.28776865026294096,
+          "bart-large-mnli": -0.2880436323135119,
+          "synthetic-lexical_overlap": -0.3155552979170965,
+          "synthetic-negation_cue": -0.3155552979170965,
+          "synthetic-length_context": null,
+          "synthetic-bag_of_bigrams": -0.3155552979170965
+        }
+      }
+    },
+    "constituent->hans_constituent_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.011333042539587342,
+        "p": 0.9667730604033588,
+        "n": 16,
+        "ci95": [
+          -0.4929374029605136,
+          0.6346676350854048
+        ],
+        "p_perm": 0.9656517174141293,
+        "p_holm": 1.0,
+        "p_perm_holm": 1.0
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.889366939014253,
+        "p": 4.041323635391867e-06,
+        "n": 16,
+        "ci95": [
+          0.6273525758414129,
+          0.9663153529579993
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.5568998502741467,
+        "p": 0.031049988889221766,
+        "n": 16,
+        "ci95": [
+          0.21628868186201838,
+          0.802482879977083
+        ],
+        "p_holm": 0.1862999333353306
+      },
+      "leave_one_model_out": {
+        "min": -0.0692222500934416,
+        "max": 0.17473039117588288,
+        "most_influential": "synthetic-lexical_overlap",
+        "per_left_out": {
+          "bert-tiny-mnli": -0.06182840223353118,
+          "bert-mini-mnli": -0.03276194834547804,
+          "bert-small-mnli": 0.008306670011212993,
+          "bert-medium-mnli": 0.008306670011212993,
+          "distilbert-mnli": -0.004614816672896107,
+          "deberta-v3-xsmall-nli": -0.034149643379431195,
+          "deberta-v3-small-nli": -0.034149643379431195,
+          "deberta-v3-base-nli": -0.06553039675512473,
+          "deberta-v3-base-mnli": -0.0692222500934416,
+          "deberta-v3-base-anli": -0.06553039675512473,
+          "roberta-large-mnli": 0.00553283335172488,
+          "bart-large-mnli": -0.034149643379431195,
+          "synthetic-lexical_overlap": 0.17473039117588288,
+          "synthetic-negation_cue": 0.054603247242463404,
+          "synthetic-length_context": 0.17473039117588288,
+          "synthetic-bag_of_bigrams": 0.17473039117588288
+        }
+      }
+    },
+    "hypernym->hans_lexical_overlap_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.5910172327589375,
+        "p": 0.015910995928892637,
+        "n": 16,
+        "ci95": [
+          0.13412292466958992,
+          0.8613200653688824
+        ],
+        "p_perm": 0.01904904754762262,
+        "p_holm": 0.11137697150224846,
+        "p_perm_holm": 0.13334333283335834
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.739448675351728,
+        "p": 0.0010616445842495583,
+        "n": 16,
+        "ci95": [
+          0.3495267477293758,
+          0.9406550115514059
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.44006407944652576,
+        "p": 0.10068662305744275,
+        "n": 16,
+        "ci95": [
+          0.009900649258690367,
+          0.8350542410879038
+        ],
+        "p_holm": 0.402746492229771
+      },
+      "leave_one_model_out": {
+        "min": 0.5240289458360916,
+        "max": 0.6672848092813054,
+        "most_influential": "deberta-v3-base-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.5240289458360916,
+          "bert-mini-mnli": 0.5647575791916404,
+          "bert-small-mnli": 0.6238404533262359,
+          "bert-medium-mnli": 0.6042634661825155,
+          "distilbert-mnli": 0.613531310755867,
+          "deberta-v3-xsmall-nli": 0.5631979989194549,
+          "deberta-v3-small-nli": 0.5292499641180266,
+          "deberta-v3-base-nli": 0.5292499641180266,
+          "deberta-v3-base-mnli": 0.6672848092813054,
+          "deberta-v3-base-anli": 0.639481275561251,
+          "roberta-large-mnli": 0.6339205688172402,
+          "bart-large-mnli": 0.6145294017840534,
+          "synthetic-lexical_overlap": 0.5240289458360916,
+          "synthetic-negation_cue": 0.5245193801463683,
+          "synthetic-length_context": 0.6437318097777885,
+          "synthetic-bag_of_bigrams": 0.6339205688172402
+        }
+      }
+    },
+    "hypothesis_only->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli",
+        "synthetic-lexical_overlap",
+        "synthetic-negation_cue",
+        "synthetic-length_context",
+        "synthetic-bag_of_bigrams"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
+      "diagnostic": {
+        "rho": 0.2698839326108968,
+        "p": 0.33065795165299117,
+        "n": 15,
+        "ci95": [
+          -0.2847236972867301,
+          0.6877350407167774
+        ],
+        "p_perm": 0.3264836758162092,
+        "p_holm": 1.0,
+        "p_perm_holm": 1.0
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.5880252571455965,
+        "p": 0.021137041758778695,
+        "n": 15,
+        "ci95": [
+          -0.14372924662599906,
+          0.8842720327158008
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": -0.5289804683431509,
+        "p": 0.05177747467278545,
+        "n": 15,
+        "ci95": [
+          -0.820911477854823,
+          0.1193972801864441
+        ],
+        "p_holm": 0.25888737336392725
+      },
+      "leave_one_model_out": {
+        "min": 0.16281638015180636,
+        "max": 0.4620464842145856,
+        "most_influential": "distilbert-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.27722789052875135,
+          "bert-mini-mnli": 0.24202434887430674,
+          "bert-small-mnli": 0.3010989010989011,
+          "bert-medium-mnli": 0.3010989010989011,
+          "distilbert-mnli": 0.4620464842145856,
+          "deberta-v3-xsmall-nli": 0.1936194790994454,
+          "deberta-v3-small-nli": 0.1936194790994454,
+          "deberta-v3-base-nli": 0.20682080721986212,
+          "deberta-v3-base-mnli": 0.3080309894763904,
+          "roberta-large-mnli": 0.16281638015180636,
+          "bart-large-mnli": 0.20242036451305656,
+          "synthetic-lexical_overlap": 0.2948296613559737,
+          "synthetic-negation_cue": 0.28602877594236253,
+          "synthetic-length_context": 0.29042921864916815,
+          "synthetic-bag_of_bigrams": 0.29042921864916815
+        }
+      }
+    }
+  },
+  "tests_real_models_only": {
+    "role_reversal->hans_lexical_overlap_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.8373144341636788,
+        "p": 0.0006783535967744196,
+        "n": 12,
+        "ci95": [
+          0.4798080616496367,
+          0.9503819266229828
+        ],
+        "p_perm": 0.0014499275036248187,
+        "p_holm": 0.004057103711714761,
+        "p_perm_holm": 0.007249637518124094
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.7649169893465294,
+        "p": 0.0037511694194951226,
+        "n": 12,
+        "ci95": [
+          0.2162097137476716,
+          0.9763327911796738
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.6142574827755594,
+        "p": 0.0443628278413649,
+        "n": 12,
+        "ci95": [
+          -0.2015095525852881,
+          0.925019222941508
+        ],
+        "p_holm": 0.2661769670481894
+      },
+      "leave_one_model_out": {
+        "min": 0.8108848540793832,
+        "max": 0.8778086039709792,
+        "most_influential": "deberta-v3-small-nli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.8108848540793832,
+          "bert-mini-mnli": 0.8108848540793832,
+          "bert-small-mnli": 0.8127425537743157,
+          "bert-medium-mnli": 0.8127425537743157,
+          "distilbert-mnli": 0.8127425537743157,
+          "deberta-v3-xsmall-nli": 0.8719952464990817,
+          "deberta-v3-small-nli": 0.8778086039709792,
+          "deberta-v3-base-nli": 0.8778086039709792,
+          "deberta-v3-base-mnli": 0.8719952464990817,
+          "deberta-v3-base-anli": 0.8128769247025338,
+          "roberta-large-mnli": 0.8211649813560639,
+          "bart-large-mnli": 0.8211649813560639
+        }
+      }
+    },
+    "negation->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
+      "diagnostic": {
+        "rho": 0.8604141520751495,
+        "p": 0.0006761839519524602,
+        "n": 11,
+        "ci95": [
+          0.384456502606044,
+          0.9976387216161592
+        ],
+        "p_perm": 0.0006999650017499125,
+        "p_holm": 0.004057103711714761,
+        "p_perm_holm": 0.004549772511374431
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8428267880196796,
+        "p": 0.0011230729173029007,
+        "n": 11,
+        "ci95": [
+          0.401822429906542,
+          0.9722222222222221
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.4488447352922028,
+        "p": 0.19319364894815036,
+        "n": 11,
+        "ci95": [
+          -0.17749239384397103,
+          0.9910033712993737
+        ],
+        "p_holm": 0.5231634319963889
+      },
+      "leave_one_model_out": {
+        "min": 0.8134594612376583,
+        "max": 0.9419004288014992,
+        "most_influential": "bert-tiny-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.9419004288014992,
+          "bert-mini-mnli": 0.9024390243902439,
+          "bert-small-mnli": 0.8719674296463189,
+          "bert-medium-mnli": 0.8963581269790831,
+          "distilbert-mnli": 0.9113192460482037,
+          "deberta-v3-xsmall-nli": 0.8134594612376583,
+          "deberta-v3-small-nli": 0.829268292682927,
+          "deberta-v3-base-nli": 0.8170731707317074,
+          "deberta-v3-base-mnli": 0.8134594612376583,
+          "roberta-large-mnli": 0.8134594612376583,
+          "bart-large-mnli": 0.8170731707317074
+        }
+      }
+    },
+    "distractor->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
+      "diagnostic": {
+        "rho": 0.7380429170766925,
+        "p": 0.009508175898964464,
+        "n": 11,
+        "ci95": [
+          0.30839324227174697,
+          0.9160847025094166
+        ],
+        "p_perm": 0.013099345032748363,
+        "p_holm": 0.03803270359585786,
+        "p_perm_holm": 0.05239738013099345
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8428267880196796,
+        "p": 0.0011230729173029007,
+        "n": 11,
+        "ci95": [
+          0.401822429906542,
+          0.9722222222222221
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.5396538362581851,
+        "p": 0.10739063896105842,
+        "n": 11,
+        "ci95": [
+          0.04501540445460153,
+          0.8952171632560152
+        ],
+        "p_holm": 0.4295625558442337
+      },
+      "leave_one_model_out": {
+        "min": 0.686933264358473,
+        "max": 0.772040040473682,
+        "most_influential": "deberta-v3-small-nli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.7294866524160775,
+          "bert-mini-mnli": 0.7598819296000807,
+          "bert-small-mnli": 0.6969696969696969,
+          "bert-medium-mnli": 0.7333333333333332,
+          "distilbert-mnli": 0.7598819296000807,
+          "deberta-v3-xsmall-nli": 0.772040040473682,
+          "deberta-v3-small-nli": 0.686933264358473,
+          "deberta-v3-base-nli": 0.735565707852878,
+          "deberta-v3-base-mnli": 0.735565707852878,
+          "roberta-large-mnli": 0.735565707852878,
+          "bart-large-mnli": 0.6990913752320743
+        }
+      }
+    },
+    "passivization->hans_constituent_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.39220733735384494,
+        "p": 0.207306966059094,
+        "n": 12,
+        "ci95": [
+          -0.3597694524000215,
+          0.9487137151390452
+        ],
+        "p_perm": 0.20013999300034999,
+        "p_holm": 0.414613932118188,
+        "p_perm_holm": 0.40027998600069997
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8021028062474065,
+        "p": 0.0016965328946357172,
+        "n": 12,
+        "ci95": [
+          0.3282418212874709,
+          0.981942066659097
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": -0.03685722747534896,
+        "p": 0.9143245154256954,
+        "n": 12,
+        "ci95": [
+          -0.3962756784890267,
+          0.8125167260041251
+        ],
+        "p_holm": 0.9143245154256954
+      },
+      "leave_one_model_out": {
+        "min": 0.2558831578595795,
+        "max": 0.7676494735787385,
+        "most_influential": "bert-tiny-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.7676494735787385,
+          "bert-mini-mnli": 0.2558831578595795,
+          "bert-small-mnli": 0.30702988537947445,
+          "bert-medium-mnli": 0.30702988537947445,
+          "distilbert-mnli": 0.32410533574144756,
+          "deberta-v3-xsmall-nli": 0.365776021765348,
+          "deberta-v3-small-nli": 0.365776021765348,
+          "deberta-v3-base-nli": 0.38611334070449066,
+          "deberta-v3-base-mnli": 0.4047212125456709,
+          "deberta-v3-base-anli": 0.365776021765348,
+          "roberta-large-mnli": 0.4676376987126602,
+          "bart-large-mnli": 0.38429632666485936
+        }
+      }
+    },
+    "subsequence->hans_subsequence_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "p": null,
+        "n": 12,
+        "constant": true,
+        "p_perm": null,
+        "p_holm": null,
+        "p_perm_holm": null
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.9138967094979737,
+        "p": 3.2209486821460954e-05,
+        "n": 12,
+        "ci95": [
+          0.6607187116380514,
+          0.9946284302621329
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "p": null,
+        "n": 12,
+        "p_holm": null
+      },
+      "leave_one_model_out": {
+        "min": null,
+        "max": null,
+        "most_influential": null,
+        "per_left_out": {
+          "bert-tiny-mnli": null,
+          "bert-mini-mnli": null,
+          "bert-small-mnli": null,
+          "bert-medium-mnli": null,
+          "distilbert-mnli": null,
+          "deberta-v3-xsmall-nli": null,
+          "deberta-v3-small-nli": null,
+          "deberta-v3-base-nli": null,
+          "deberta-v3-base-mnli": null,
+          "deberta-v3-base-anli": null,
+          "roberta-large-mnli": null,
+          "bart-large-mnli": null
+        }
+      }
+    },
+    "constituent->hans_constituent_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.8578947368421054,
+        "p": 0.00035774080237664814,
+        "n": 12,
+        "ci95": [
+          0.42962078034709944,
+          0.9929707791573189
+        ],
+        "p_perm": 0.0006499675016249188,
+        "p_holm": 0.002504185616636537,
+        "p_perm_holm": 0.004549772511374431
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8021028062474065,
+        "p": 0.0016965328946357172,
+        "n": 12,
+        "ci95": [
+          0.3282418212874709,
+          0.981942066659097
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.8356499468151479,
+        "p": 0.0013580727458946979,
+        "n": 12,
+        "ci95": [
+          0.06729981857903533,
+          0.9962781568596822
+        ],
+        "p_holm": 0.009506509221262885
+      },
+      "leave_one_model_out": {
+        "min": 0.8150684931506851,
+        "max": 0.9384990180111028,
+        "most_influential": "bert-mini-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.8909090909090911,
+          "bert-mini-mnli": 0.9384990180111028,
+          "bert-small-mnli": 0.8835616438356165,
+          "bert-medium-mnli": 0.8835616438356165,
+          "distilbert-mnli": 0.8698630136986302,
+          "deberta-v3-xsmall-nli": 0.8150684931506851,
+          "deberta-v3-small-nli": 0.8150684931506851,
+          "deberta-v3-base-nli": 0.8242009132420091,
+          "deberta-v3-base-mnli": 0.8150684931506851,
+          "deberta-v3-base-anli": 0.8242009132420091,
+          "roberta-large-mnli": 0.8838291723017182,
+          "bart-large-mnli": 0.8150684931506851
+        }
+      }
+    },
+    "hypernym->hans_lexical_overlap_nonent_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "deberta-v3-base-anli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [],
+      "diagnostic": {
+        "rho": 0.5099737837117316,
+        "p": 0.09029362595748246,
+        "n": 12,
+        "ci95": [
+          -0.06848724500332982,
+          0.9068231612031009
+        ],
+        "p_perm": 0.09249537523123844,
+        "p_holm": 0.27088087787244736,
+        "p_perm_holm": 0.27748612569371534
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.7649169893465294,
+        "p": 0.0037511694194951226,
+        "n": 12,
+        "ci95": [
+          0.2162097137476716,
+          0.9763327911796738
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.5926657261521581,
+        "p": 0.0546711121952777,
+        "n": 12,
+        "ci95": [
+          -0.09309987193230654,
+          0.9097206706691784
+        ],
+        "p_holm": 0.27335556097638847
+      },
+      "leave_one_model_out": {
+        "min": 0.36634255713492486,
+        "max": 0.6262776368849606,
+        "most_influential": "bert-tiny-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.36634255713492486,
+          "bert-mini-mnli": 0.41967278279439957,
+          "bert-small-mnli": 0.5635355675740084,
+          "bert-medium-mnli": 0.5094347941825426,
+          "distilbert-mnli": 0.5281296490149295,
+          "deberta-v3-xsmall-nli": 0.5000873667663491,
+          "deberta-v3-small-nli": 0.42899884463427523,
+          "deberta-v3-base-nli": 0.42899884463427523,
+          "deberta-v3-base-mnli": 0.6239407800309122,
+          "deberta-v3-base-anli": 0.6262776368849606,
+          "roberta-large-mnli": 0.5538350744094616,
+          "bart-large-mnli": 0.5447510486548748
+        }
+      }
+    },
+    "hypothesis_only->anli_error": {
+      "models": [
+        "bert-tiny-mnli",
+        "bert-mini-mnli",
+        "bert-small-mnli",
+        "bert-medium-mnli",
+        "distilbert-mnli",
+        "deberta-v3-xsmall-nli",
+        "deberta-v3-small-nli",
+        "deberta-v3-base-nli",
+        "deberta-v3-base-mnli",
+        "roberta-large-mnli",
+        "bart-large-mnli"
+      ],
+      "excluded_trained_on_heldout": [
+        "deberta-v3-base-anli"
+      ],
+      "diagnostic": {
+        "rho": 0.3143516128289616,
+        "p": 0.34646427930597984,
+        "n": 11,
+        "ci95": [
+          -0.35185837245696394,
+          0.7778309409888353
+        ],
+        "p_perm": 0.344132793360332,
+        "p_holm": 0.414613932118188,
+        "p_perm_holm": 0.40027998600069997
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8428267880196796,
+        "p": 0.0011230729173029007,
+        "n": 11,
+        "ci95": [
+          0.401822429906542,
+          0.9722222222222221
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": -0.4662379393453411,
+        "p": 0.174387810665463,
+        "n": 11,
+        "ci95": [
+          -0.8318224407415366,
+          0.23131795711776176
+        ],
+        "p_holm": 0.5231634319963889
+      },
+      "leave_one_model_out": {
+        "min": 0.1702135522304181,
+        "max": 0.5106406566912542,
+        "most_influential": "deberta-v3-base-mnli",
+        "per_left_out": {
+          "bert-tiny-mnli": 0.2796365500928297,
+          "bert-mini-mnli": 0.1702135522304181,
+          "bert-small-mnli": 0.2727272727272727,
+          "bert-medium-mnli": 0.2727272727272727,
+          "distilbert-mnli": 0.47416632407045034,
+          "deberta-v3-xsmall-nli": 0.29179466096643103,
+          "deberta-v3-small-nli": 0.29179466096643103,
+          "deberta-v3-base-nli": 0.32826899358723494,
+          "deberta-v3-base-mnli": 0.5106406566912542,
+          "roberta-large-mnli": 0.20668788485122197,
+          "bart-large-mnli": 0.3161108827136336
+        }
       }
     }
   }

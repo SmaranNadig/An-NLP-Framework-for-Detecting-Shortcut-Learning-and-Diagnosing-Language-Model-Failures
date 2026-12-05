@@ -5,9 +5,14 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from ..ingestion.labels import to_space
+from ..ingestion.labels import probs_to_space, to_space
 from ..schemas import Sample
-from .stats import paired_bootstrap, wilson
+from .stats import cohens_h, expected_calibration_error, paired_bootstrap, wilson
+
+
+# Variants that build a *new* item (new hypothesis and/or premise) instead of perturbing the
+# parent; they have no matched "before" and are excluded from matched-drop metrics.
+NEW_CASE_VARIANTS = {"premise_mft", "upward", "reverse"}
 
 
 def _rate(k: int, n: int) -> dict:
@@ -26,7 +31,7 @@ def model_metrics(samples: list[Sample], baseline: dict, attempts: list[dict]) -
     # transformed accuracy vs that parent's original correctness.
     per_parent = defaultdict(list)
     for a in ev:
-        if a.get("variant") == "premise_mft":   # new case, not a matched perturbation
+        if a.get("variant") in NEW_CASE_VARIANTS:   # new case, not a matched perturbation
             continue
         per_parent[a["sample_id"]].append(not a["incorrect"])
     parents = sorted(per_parent)
@@ -48,6 +53,20 @@ def model_metrics(samples: list[Sample], baseline: dict, attempts: list[dict]) -
             "induced_failure": _rate(sum(a["induced_failure"] for a in e), len(e)),
             "unique_failures": sum(a["unique_failure"] for a in e),
         }
+    # v2: effect size and confidence shift per family
+    for iv, row in by_iv.items():
+        e = [a for a in ev if a["intervention"] == iv and a.get("variant") not in NEW_CASE_VARIANTS]
+        ps = sorted({a["sample_id"] for a in e})
+        if ps:
+            o_acc = float(np.mean([orig_ok[p] for p in ps]))
+            t_acc = float(np.mean([not a["incorrect"] for a in e]))
+            row["matched_original_accuracy"] = round(o_acc, 4)
+            row["transformed_accuracy"] = round(t_acc, 4)
+            row["accuracy_drop_cohens_h"] = _r(cohens_h(o_acc, t_acc))
+        allv = [a for a in ev if a["intervention"] == iv]
+        row["mean_confidence_shift"] = _r(float(np.mean([conf_shift(a) for a in allv]))) if allv else None
+        row["mean_p_expected"] = _r(float(np.mean([p_expected(a) for a in allv]))) if allv else None
+
     n_q = len(queried)
     uniq = sum(a["unique_failure"] for a in ev)
     return {
@@ -65,7 +84,73 @@ def model_metrics(samples: list[Sample], baseline: dict, attempts: list[dict]) -
         "by_intervention": by_iv,
         "discovery_curve": [[a["target_queries"], a["unique_failures"]] for a in attempts
                             if a.get("target_queried")],
+        "contrast_consistency": contrast_consistency(orig_ok, ev),
+        "calibration": {
+            "original": _ece_original(samples, baseline),
+            "transformed": _ece_transformed(ev),
+        },
     }
+
+
+def _r(x, d=4):
+    return None if x is None else round(float(x), d)
+
+
+def p_expected(a: dict) -> float:
+    """Model probability of the validated expected label on the transformed input."""
+    return probs_to_space(a["pred_probs"], tuple(a["label_space"])).get(a["expected_label"], 0.0)
+
+
+def conf_shift(a: dict) -> float:
+    """Drop in probability of the label the model originally predicted (in the test's label
+    space). Positive = the edit pulled the model away from its original answer. For an
+    invariance test this should be ~0; for a directional test it should be large."""
+    space = tuple(a["label_space"])
+    before = probs_to_space(a["orig_probs"], space).get(a["orig_pred_label"], 0.0)
+    after = probs_to_space(a["pred_probs"], space).get(a["orig_pred_label"], 0.0)
+    return before - after
+
+
+def contrast_consistency(orig_ok: dict[str, bool], ev: list[dict]) -> dict:
+    """Contrast-set consistency (Gardner et al., 2020): a parent counts as consistent only
+    if the model is right on the original item AND on every accepted perturbation of it.
+    Stricter than accuracy: it rewards a correct local decision boundary, not isolated hits."""
+    per = defaultdict(list)
+    for a in ev:
+        per[a["sample_id"]].append(not a["incorrect"])
+    parents = sorted(per)
+    cons = [orig_ok[p] and all(per[p]) for p in parents]
+    right = [p for p in parents if orig_ok[p]]
+    cons_given = [all(per[p]) for p in right]
+    lo, hi = wilson(sum(cons), len(cons))
+    lo2, hi2 = wilson(sum(cons_given), len(cons_given))
+    return {"parents": len(parents), "consistency": _r(np.mean(cons)) if cons else None, "ci95": [lo, hi],
+            "original_accuracy_on_parents": _r(np.mean([orig_ok[p] for p in parents])) if parents else None,
+            "consistency_given_original_correct": _r(np.mean(cons_given)) if cons_given else None,
+            "ci95_given_correct": [lo2, hi2]}
+
+
+def _ece_original(samples: list[Sample], baseline: dict) -> dict:
+    conf, ok = [], []
+    for s in samples:
+        b = baseline[s.sample_id]
+        pr = probs_to_space(b["probs"], s.label_space)
+        lab = max(pr, key=pr.get)
+        conf.append(pr[lab])
+        ok.append(lab == s.gold_label)
+    r = expected_calibration_error(conf, ok)
+    return {k: (_r(v) if isinstance(v, float) else v) for k, v in r.items()}
+
+
+def _ece_transformed(ev: list[dict]) -> dict:
+    conf, ok = [], []
+    for a in ev:
+        pr = probs_to_space(a["pred_probs"], tuple(a["label_space"]))
+        lab = max(pr, key=pr.get)
+        conf.append(pr[lab])
+        ok.append(lab == a["expected_label"])
+    r = expected_calibration_error(conf, ok)
+    return {k: (_r(v) if isinstance(v, float) else v) for k, v in r.items()}
 
 
 def compute_metrics(samples, baselines: dict, attempts: list[dict], candidates: list[dict],

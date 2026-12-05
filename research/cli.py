@@ -84,27 +84,43 @@ def cmd_study(a):
     from .evaluation import studies as st
     from .evaluation.report import write_report
 
+    import time
+
     n_hans, n_mnli = (300, 300) if a.quick else (a.n, a.n)
     seeds = 5 if a.quick else a.seeds
     models = st.REAL_MODELS + st.SYNTH_MODELS
-    print("baseline accuracy ...")
+    t0 = time.time()
+
+    def step(msg):
+        print(f"[{(time.time() - t0) / 60:6.1f} min] {msg}", flush=True)
+
+    st.OUT.mkdir(parents=True, exist_ok=True)
+    step("baseline accuracy ...")
     st.baseline_table(["hans", "mnli", "anli_r1"], st.REAL_MODELS)
     results = {}
     for ds, n in (("hans", n_hans), ("mnli", n_mnli)):
-        print(f"[{ds}] generating + validating interventions ...")
+        step(f"[{ds}] generating + validating interventions (judge ensemble) ...")
         ws = st.Workspace(ds, n, "full")
         results[ds] = ws
         (st.OUT / f"validation_{ds}.json").write_text(json.dumps(ws.validation_summary(), indent=2))
-        print(f"[{ds}] RQ1 policy comparison ...")
+        step(f"[{ds}] judge reliability ...")
+        st.judge_reliability(ws)
+        step(f"[{ds}] RQ1 policy comparison ...")
         st.policy_comparison(ws, models, seeds=seeds)
-        print(f"[{ds}] ablations ...")
+        step(f"[{ds}] contrast consistency + calibration ...")
+        st.consistency_study(ws, models)
+        step(f"[{ds}] ablations ...")
         st.ablations(ws, st.Workspace(ds, n, "none"), st.Workspace(ds, n, "rules_only"),
-                     st.REAL_MODELS, seeds=seeds)
-    print("RQ2 attribution ...")
+                     st.REAL_MODELS, seeds=seeds, ws_legacy=st.Workspace(ds, n, "full", judges="legacy"))
+    step("RQ2 attribution (with occlusion evidence) ...")
     st.attribution_study(list(results.values()))
-    print("RQ3 predictive validity ...")
+    step("RQ2 white-box saliency (Integrated Gradients, HANS) ...")
+    st.saliency_study(results["hans"], st.REAL_MODELS, per_cell=20 if a.quick else 40)
+    step("RQ3 predictive validity ...")
     st.predictive_validity(results["mnli"], models)
-    print("writing report ...")
+    step("annotation artifacts (hypothesis-only, competency test) ...")
+    st.artifacts_study(st.REAL_MODELS, results["mnli"], n_train=20_000 if a.quick else 100_000)
+    step("writing report ...")
     print(write_report())
 
 
@@ -139,6 +155,11 @@ def main():
     p.add_argument("--dataset", default="mnli")
     p.set_defaults(fn=lambda a: __import__("research.evaluation.studies", fromlist=["x"]).refresh_validity(a.dataset)
                    and print(__import__("research.evaluation.report", fromlist=["x"]).write_report()))
+    p = sub.add_parser("calibrate-judges", help="measure judge accuracy on held-aside data -> configs/judge_weights.json")
+    p.add_argument("--n", type=int, default=500, help="items per calibration source")
+    p.set_defaults(fn=lambda a: print(json.dumps(__import__("research.validation.calibration", fromlist=["x"])
+                                                 .calibrate(__import__("research.models.registry", fromlist=["x"])
+                                                            .JUDGE_SETS["ensemble"], a.n), indent=2)))
     p = sub.add_parser("review")
     p.add_argument("run_id")
     p.add_argument("--per-cell", type=int, default=10)

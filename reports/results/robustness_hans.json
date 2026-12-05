@@ -1,0 +1,2135 @@
+{
+  "dataset": "hans",
+  "models": {
+    "bert-tiny-mnli": {
+      "original_accuracy": 0.503,
+      "transformed_accuracy": 0.4197,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.503,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.2704,
+          "brier": 0.3232,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.3525,
+          "brier": 0.3623,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 1000,
+          "confidence": 0.7734157114624977,
+          "accuracy": 0.503
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0005,
+          "mean_p_expected": 0.2271,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.002,
+          "mean_confidence_shift": 0.2643,
+          "mean_p_expected": 0.5028,
+          "transformed_accuracy": 0.502,
+          "matched_original_accuracy": 0.503,
+          "failure_rate": 0.475,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.0016,
+          "mean_p_expected": 0.5018,
+          "transformed_accuracy": 0.5036,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.2002,
+          "mean_p_expected": 0.6302,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.2293,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.2849,
+          "mean_confidence_shift": 0.6266,
+          "mean_p_expected": 0.8531,
+          "transformed_accuracy": 0.9798,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0202,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.0113,
+          "mean_p_expected": 0.5108,
+          "transformed_accuracy": 0.5197,
+          "matched_original_accuracy": 0.5197,
+          "failure_rate": 0.0,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0006,
+          "mean_p_expected": 0.2257,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0001,
+          "mean_p_expected": 0.2246,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "bert-mini-mnli": {
+      "original_accuracy": 0.503,
+      "transformed_accuracy": 0.4335,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.503,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.379,
+          "brier": 0.3928,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.4417,
+          "brier": 0.4476,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 7,
+          "confidence": 0.5694990072931562,
+          "accuracy": 0.42857142857142855
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 7,
+          "confidence": 0.6634794388498578,
+          "accuracy": 0.2857142857142857
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 51,
+          "confidence": 0.7655458695748273,
+          "accuracy": 0.37254901960784315
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 469,
+          "confidence": 0.8718947296711936,
+          "accuracy": 0.4925373134328358
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 466,
+          "confidence": 0.9129991141255833,
+          "accuracy": 0.5321888412017167
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": -0.0069,
+          "mean_p_expected": 0.111,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": -0.012,
+          "mean_confidence_shift": 0.3391,
+          "mean_p_expected": 0.5039,
+          "transformed_accuracy": 0.509,
+          "matched_original_accuracy": 0.503,
+          "failure_rate": 0.4,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": -0.006,
+          "mean_p_expected": 0.5055,
+          "transformed_accuracy": 0.5036,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.2882,
+          "mean_p_expected": 0.796,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0898,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.1557,
+          "mean_confidence_shift": 0.8192,
+          "mean_p_expected": 0.9332,
+          "transformed_accuracy": 0.994,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.006,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": -0.0045,
+          "mean_p_expected": 0.5181,
+          "transformed_accuracy": 0.5197,
+          "matched_original_accuracy": 0.5197,
+          "failure_rate": 0.0,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": -0.0117,
+          "mean_p_expected": 0.0987,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0008,
+          "mean_p_expected": 0.1055,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "bert-small-mnli": {
+      "original_accuracy": 0.506,
+      "transformed_accuracy": 0.4314,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.506,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          -0.0,
+          0.0075
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.349,
+          "brier": 0.3902,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.4524,
+          "brier": 0.4611,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 57,
+          "confidence": 0.5493943334410065,
+          "accuracy": 0.5087719298245614
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 65,
+          "confidence": 0.6532274441077159,
+          "accuracy": 0.6461538461538462
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 106,
+          "confidence": 0.753754830198749,
+          "accuracy": 0.5
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 288,
+          "confidence": 0.8594050078342358,
+          "accuracy": 0.5208333333333334
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 484,
+          "confidence": 0.9376552160367493,
+          "accuracy": 0.4793388429752066
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.558,
+          "mean_confidence_shift": -0.0301,
+          "mean_p_expected": 0.0984,
+          "transformed_accuracy": 0.0139,
+          "matched_original_accuracy": 0.9702,
+          "failure_rate": 0.993,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.008,
+          "mean_confidence_shift": 0.3202,
+          "mean_p_expected": 0.5028,
+          "transformed_accuracy": 0.502,
+          "matched_original_accuracy": 0.506,
+          "failure_rate": 0.452,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.002,
+          "mean_confidence_shift": -0.0131,
+          "mean_p_expected": 0.4991,
+          "transformed_accuracy": 0.5056,
+          "matched_original_accuracy": 0.5046,
+          "failure_rate": 0.0174,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.286,
+          "mean_p_expected": 0.853,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0449,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.2899,
+          "mean_confidence_shift": 0.738,
+          "mean_p_expected": 0.8931,
+          "transformed_accuracy": 0.9012,
+          "matched_original_accuracy": 0.9698,
+          "failure_rate": 0.0988,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": -0.0051,
+          "mean_confidence_shift": -0.0462,
+          "mean_p_expected": 0.5164,
+          "transformed_accuracy": 0.5236,
+          "matched_original_accuracy": 0.521,
+          "failure_rate": 0.0229,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 2.4827,
+          "mean_confidence_shift": -0.0272,
+          "mean_p_expected": 0.1118,
+          "transformed_accuracy": 0.0296,
+          "matched_original_accuracy": 0.9757,
+          "failure_rate": 0.9801,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0062,
+          "mean_p_expected": 0.1435,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "bert-medium-mnli": {
+      "original_accuracy": 0.508,
+      "transformed_accuracy": 0.4324,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.508,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0075
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.4114,
+          "brier": 0.4249,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.4929,
+          "brier": 0.4941,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 18,
+          "confidence": 0.5532774868317776,
+          "accuracy": 0.5
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 26,
+          "confidence": 0.6549420032936794,
+          "accuracy": 0.46153846153846156
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 34,
+          "confidence": 0.753542554564774,
+          "accuracy": 0.4411764705882353
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 127,
+          "confidence": 0.863439530368865,
+          "accuracy": 0.5433070866141733
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 795,
+          "confidence": 0.9535883535379134,
+          "accuracy": 0.5081761006289308
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.7633,
+          "mean_confidence_shift": -0.0011,
+          "mean_p_expected": 0.0716,
+          "transformed_accuracy": 0.0099,
+          "matched_original_accuracy": 0.992,
+          "failure_rate": 0.995,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": -0.002,
+          "mean_confidence_shift": 0.3865,
+          "mean_p_expected": 0.5108,
+          "transformed_accuracy": 0.509,
+          "matched_original_accuracy": 0.508,
+          "failure_rate": 0.483,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.002,
+          "mean_confidence_shift": -0.005,
+          "mean_p_expected": 0.5067,
+          "transformed_accuracy": 0.5077,
+          "matched_original_accuracy": 0.5087,
+          "failure_rate": 0.0051,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.3892,
+          "mean_p_expected": 0.8341,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0709,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.2637,
+          "mean_confidence_shift": 0.8712,
+          "mean_p_expected": 0.9393,
+          "transformed_accuracy": 0.9516,
+          "matched_original_accuracy": 0.9919,
+          "failure_rate": 0.0484,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0229,
+          "mean_confidence_shift": -0.0218,
+          "mean_p_expected": 0.5196,
+          "transformed_accuracy": 0.5134,
+          "matched_original_accuracy": 0.5248,
+          "failure_rate": 0.0115,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 2.7814,
+          "mean_confidence_shift": -0.0143,
+          "mean_p_expected": 0.06,
+          "transformed_accuracy": 0.0081,
+          "matched_original_accuracy": 0.9919,
+          "failure_rate": 0.9946,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": -0.0014,
+          "mean_p_expected": 0.062,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "distilbert-mnli": {
+      "original_accuracy": 0.523,
+      "transformed_accuracy": 0.4534,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.001,
+        "ci95": [
+          0.0002,
+          0.0056
+        ],
+        "original_accuracy_on_parents": 0.523,
+        "consistency_given_original_correct": 0.0019,
+        "ci95_given_correct": [
+          0.0003,
+          0.0108
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.441,
+          "brier": 0.4459,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.5167,
+          "brier": 0.5148,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 8,
+          "confidence": 0.5621895170770586,
+          "accuracy": 0.375
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 23,
+          "confidence": 0.6602944873435341,
+          "accuracy": 0.5217391304347826
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 25,
+          "confidence": 0.7498458607308567,
+          "accuracy": 0.56
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 43,
+          "confidence": 0.8590920289631846,
+          "accuracy": 0.3953488372093023
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 901,
+          "confidence": 0.9874272765524553,
+          "accuracy": 0.5305216426193119
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.2675,
+          "mean_confidence_shift": 0.0481,
+          "mean_p_expected": 0.0577,
+          "transformed_accuracy": 0.0596,
+          "matched_original_accuracy": 0.9642,
+          "failure_rate": 0.9699,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.026,
+          "mean_confidence_shift": 0.7243,
+          "mean_p_expected": 0.5075,
+          "transformed_accuracy": 0.51,
+          "matched_original_accuracy": 0.523,
+          "failure_rate": 0.757,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.0184,
+          "mean_confidence_shift": 0.0227,
+          "mean_p_expected": 0.5333,
+          "transformed_accuracy": 0.5312,
+          "matched_original_accuracy": 0.522,
+          "failure_rate": 0.0378,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.444,
+          "mean_p_expected": 0.943,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0544,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": -0.3833,
+          "mean_confidence_shift": 0.9385,
+          "mean_p_expected": 0.9996,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 0.9637,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": -0.0077,
+          "mean_confidence_shift": 0.029,
+          "mean_p_expected": 0.5448,
+          "transformed_accuracy": 0.5363,
+          "matched_original_accuracy": 0.5325,
+          "failure_rate": 0.0497,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 2.3183,
+          "mean_confidence_shift": 0.0475,
+          "mean_p_expected": 0.0526,
+          "transformed_accuracy": 0.0404,
+          "matched_original_accuracy": 0.9569,
+          "failure_rate": 0.9729,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0354,
+          "mean_p_expected": 0.0438,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.9773,
+          "n": 44
+        }
+      }
+    },
+    "deberta-v3-xsmall-nli": {
+      "original_accuracy": 0.723,
+      "transformed_accuracy": 0.702,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.138,
+        "ci95": [
+          0.118,
+          0.1608
+        ],
+        "original_accuracy_on_parents": 0.723,
+        "consistency_given_original_correct": 0.1909,
+        "ci95_given_correct": [
+          0.1639,
+          0.2211
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.2427,
+          "brier": 0.2481,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2383,
+          "brier": 0.2531,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 10,
+          "confidence": 0.5448575217276812,
+          "accuracy": 0.6
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 15,
+          "confidence": 0.6580211226362735,
+          "accuracy": 0.26666666666666666
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 24,
+          "confidence": 0.75167107048037,
+          "accuracy": 0.375
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 39,
+          "confidence": 0.853148739426755,
+          "accuracy": 0.5384615384615384
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 912,
+          "confidence": 0.9889550810093122,
+          "accuracy": 0.7532894736842105
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.1737,
+          "mean_confidence_shift": 0.2702,
+          "mean_p_expected": 0.2589,
+          "transformed_accuracy": 0.1809,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.7685,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.0111,
+          "mean_confidence_shift": 0.2555,
+          "mean_p_expected": 0.7034,
+          "transformed_accuracy": 0.718,
+          "matched_original_accuracy": 0.723,
+          "failure_rate": 0.273,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.0092,
+          "mean_confidence_shift": 0.0096,
+          "mean_p_expected": 0.7307,
+          "transformed_accuracy": 0.7293,
+          "matched_original_accuracy": 0.7252,
+          "failure_rate": 0.0225,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4762,
+          "mean_p_expected": 0.9824,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": -0.0898,
+          "mean_confidence_shift": 0.9879,
+          "mean_p_expected": 0.9986,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0443,
+          "mean_confidence_shift": 0.0333,
+          "mean_p_expected": 0.7457,
+          "transformed_accuracy": 0.7439,
+          "matched_original_accuracy": 0.7631,
+          "failure_rate": 0.0497,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.3527,
+          "mean_confidence_shift": 0.77,
+          "mean_p_expected": 0.9461,
+          "transformed_accuracy": 0.9488,
+          "matched_original_accuracy": 0.9973,
+          "failure_rate": 0.0506,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.471,
+          "mean_p_expected": 0.2926,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.6818,
+          "n": 44
+        }
+      }
+    },
+    "deberta-v3-small-nli": {
+      "original_accuracy": 0.72,
+      "transformed_accuracy": 0.6586,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.06,
+        "ci95": [
+          0.0469,
+          0.0765
+        ],
+        "original_accuracy_on_parents": 0.72,
+        "consistency_given_original_correct": 0.0833,
+        "ci95_given_correct": [
+          0.0653,
+          0.1058
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.2599,
+          "brier": 0.2639,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.3137,
+          "brier": 0.3165,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 7,
+          "confidence": 0.547200629886772,
+          "accuracy": 0.0
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 14,
+          "confidence": 0.6469512324381087,
+          "accuracy": 0.5714285714285714
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 8,
+          "confidence": 0.7429340649396181,
+          "accuracy": 0.5
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 22,
+          "confidence": 0.8596651160835542,
+          "accuracy": 0.5909090909090909
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 949,
+          "confidence": 0.9917093384759175,
+          "accuracy": 0.7312961011591148
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.2741,
+          "mean_confidence_shift": 0.2703,
+          "mean_p_expected": 0.1461,
+          "transformed_accuracy": 0.1312,
+          "matched_original_accuracy": 0.996,
+          "failure_rate": 0.8758,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.2132,
+          "mean_confidence_shift": 0.3855,
+          "mean_p_expected": 0.6203,
+          "transformed_accuracy": 0.62,
+          "matched_original_accuracy": 0.72,
+          "failure_rate": 0.404,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.0114,
+          "mean_confidence_shift": 0.0192,
+          "mean_p_expected": 0.7292,
+          "transformed_accuracy": 0.7263,
+          "matched_original_accuracy": 0.7211,
+          "failure_rate": 0.0317,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4681,
+          "mean_p_expected": 0.98,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0071,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": -0.0373,
+          "mean_confidence_shift": 0.9849,
+          "mean_p_expected": 0.997,
+          "transformed_accuracy": 0.998,
+          "matched_original_accuracy": 0.996,
+          "failure_rate": 0.002,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0844,
+          "mean_confidence_shift": 0.0372,
+          "mean_p_expected": 0.7261,
+          "transformed_accuracy": 0.7223,
+          "matched_original_accuracy": 0.7592,
+          "failure_rate": 0.0522,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.2296,
+          "mean_confidence_shift": 0.7791,
+          "mean_p_expected": 0.961,
+          "transformed_accuracy": 0.965,
+          "matched_original_accuracy": 0.9946,
+          "failure_rate": 0.0362,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.3739,
+          "mean_p_expected": 0.1527,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.8636,
+          "n": 44
+        }
+      }
+    },
+    "deberta-v3-base-nli": {
+      "original_accuracy": 0.804,
+      "transformed_accuracy": 0.723,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.171,
+        "ci95": [
+          0.1489,
+          0.1956
+        ],
+        "original_accuracy_on_parents": 0.804,
+        "consistency_given_original_correct": 0.2127,
+        "ci95_given_correct": [
+          0.1858,
+          0.2423
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.185,
+          "brier": 0.1902,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2502,
+          "brier": 0.2567,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 5,
+          "confidence": 0.5602490872144699,
+          "accuracy": 0.4
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 2,
+          "confidence": 0.6539611406624317,
+          "accuracy": 1.0
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 5,
+          "confidence": 0.7661431743661524,
+          "accuracy": 0.8
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 18,
+          "confidence": 0.8555500252081806,
+          "accuracy": 0.7777777777777778
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 970,
+          "confidence": 0.993739146185034,
+          "accuracy": 0.8061855670103093
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.0569,
+          "mean_confidence_shift": 0.3527,
+          "mean_p_expected": 0.3045,
+          "transformed_accuracy": 0.2664,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.7014,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.3002,
+          "mean_confidence_shift": 0.3122,
+          "mean_p_expected": 0.6717,
+          "transformed_accuracy": 0.673,
+          "matched_original_accuracy": 0.804,
+          "failure_rate": 0.321,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.0078,
+          "mean_confidence_shift": 0.0101,
+          "mean_p_expected": 0.8048,
+          "transformed_accuracy": 0.809,
+          "matched_original_accuracy": 0.8059,
+          "failure_rate": 0.0153,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4739,
+          "mean_p_expected": 0.978,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0165,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.9966,
+          "mean_p_expected": 0.9999,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.1807,
+          "mean_confidence_shift": 0.0626,
+          "mean_p_expected": 0.7595,
+          "transformed_accuracy": 0.7592,
+          "matched_original_accuracy": 0.8318,
+          "failure_rate": 0.0726,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.5252,
+          "mean_confidence_shift": 0.7191,
+          "mean_p_expected": 0.9367,
+          "transformed_accuracy": 0.9326,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0633,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.5612,
+          "mean_p_expected": 0.6287,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.3864,
+          "n": 44
+        }
+      }
+    },
+    "deberta-v3-base-mnli": {
+      "original_accuracy": 0.789,
+      "transformed_accuracy": 0.7404,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.223,
+        "ci95": [
+          0.1983,
+          0.2498
+        ],
+        "original_accuracy_on_parents": 0.789,
+        "consistency_given_original_correct": 0.2826,
+        "ci95_given_correct": [
+          0.2523,
+          0.3151
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.1721,
+          "brier": 0.1889,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2007,
+          "brier": 0.2209,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 19,
+          "confidence": 0.5466583852509135,
+          "accuracy": 0.47368421052631576
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 17,
+          "confidence": 0.6646697056370184,
+          "accuracy": 0.5882352941176471
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 20,
+          "confidence": 0.7597748251864687,
+          "accuracy": 0.65
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 30,
+          "confidence": 0.8566073437221349,
+          "accuracy": 0.7333333333333333
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 914,
+          "confidence": 0.989596590005089,
+          "accuracy": 0.8107221006564551
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 1.5449,
+          "mean_confidence_shift": 0.4239,
+          "mean_p_expected": 0.4472,
+          "transformed_accuracy": 0.5129,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.5441,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.3011,
+          "mean_confidence_shift": 0.3196,
+          "mean_p_expected": 0.6564,
+          "transformed_accuracy": 0.655,
+          "matched_original_accuracy": 0.789,
+          "failure_rate": 0.356,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.0101,
+          "mean_confidence_shift": 0.0076,
+          "mean_p_expected": 0.7857,
+          "transformed_accuracy": 0.7937,
+          "matched_original_accuracy": 0.7896,
+          "failure_rate": 0.0204,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4511,
+          "mean_p_expected": 0.954,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0378,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.9905,
+          "mean_p_expected": 0.9979,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.1504,
+          "mean_confidence_shift": 0.0445,
+          "mean_p_expected": 0.7619,
+          "transformed_accuracy": 0.7592,
+          "matched_original_accuracy": 0.8204,
+          "failure_rate": 0.0713,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.4566,
+          "mean_confidence_shift": 0.7394,
+          "mean_p_expected": 0.907,
+          "transformed_accuracy": 0.9488,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0922,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.412,
+          "mean_p_expected": 0.4362,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5455,
+          "n": 44
+        }
+      }
+    },
+    "deberta-v3-base-anli": {
+      "original_accuracy": 0.793,
+      "transformed_accuracy": 0.7236,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.189,
+        "ci95": [
+          0.1659,
+          0.2144
+        ],
+        "original_accuracy_on_parents": 0.793,
+        "consistency_given_original_correct": 0.2383,
+        "ci95_given_correct": [
+          0.21,
+          0.2692
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.1737,
+          "brier": 0.1906,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2032,
+          "brier": 0.2247,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 18,
+          "confidence": 0.5373898752344152,
+          "accuracy": 0.5555555555555556
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 11,
+          "confidence": 0.6514810486273332,
+          "accuracy": 0.5454545454545454
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 22,
+          "confidence": 0.7522970846197992,
+          "accuracy": 0.6818181818181818
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 35,
+          "confidence": 0.8565918974179242,
+          "accuracy": 0.6857142857142857
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 914,
+          "confidence": 0.9897816552311468,
+          "accuracy": 0.8096280087527352
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 1.9862,
+          "mean_confidence_shift": 0.3572,
+          "mean_p_expected": 0.337,
+          "transformed_accuracy": 0.2982,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.6944,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.2146,
+          "mean_confidence_shift": 0.2208,
+          "mean_p_expected": 0.6915,
+          "transformed_accuracy": 0.7,
+          "matched_original_accuracy": 0.793,
+          "failure_rate": 0.233,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0076,
+          "mean_confidence_shift": 0.0043,
+          "mean_p_expected": 0.7858,
+          "transformed_accuracy": 0.7906,
+          "matched_original_accuracy": 0.7937,
+          "failure_rate": 0.0153,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4552,
+          "mean_p_expected": 0.9479,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0331,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.9935,
+          "mean_p_expected": 0.9993,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.1515,
+          "mean_confidence_shift": 0.0382,
+          "mean_p_expected": 0.7618,
+          "transformed_accuracy": 0.7631,
+          "matched_original_accuracy": 0.8242,
+          "failure_rate": 0.0611,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.5033,
+          "mean_confidence_shift": 0.7175,
+          "mean_p_expected": 0.9302,
+          "transformed_accuracy": 0.938,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0687,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4355,
+          "mean_p_expected": 0.4804,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5227,
+          "n": 44
+        }
+      }
+    },
+    "roberta-large-mnli": {
+      "original_accuracy": 0.754,
+      "transformed_accuracy": 0.6298,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.001,
+        "ci95": [
+          0.0002,
+          0.0056
+        ],
+        "original_accuracy_on_parents": 0.754,
+        "consistency_given_original_correct": 0.0013,
+        "ci95_given_correct": [
+          0.0002,
+          0.0075
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.1856,
+          "brier": 0.2091,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.3089,
+          "brier": 0.319,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 29,
+          "confidence": 0.5558893215553514,
+          "accuracy": 0.5517241379310345
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 27,
+          "confidence": 0.6525926434745392,
+          "accuracy": 0.5185185185185185
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 27,
+          "confidence": 0.7498721736310808,
+          "accuracy": 0.5555555555555556
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 68,
+          "confidence": 0.8540418389636804,
+          "accuracy": 0.6323529411764706
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 849,
+          "confidence": 0.9841029768225817,
+          "accuracy": 0.7938751472320377
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.8978,
+          "mean_confidence_shift": 0.227,
+          "mean_p_expected": 0.0572,
+          "transformed_accuracy": 0.006,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.997,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.2698,
+          "mean_confidence_shift": 0.3249,
+          "mean_p_expected": 0.6313,
+          "transformed_accuracy": 0.63,
+          "matched_original_accuracy": 0.754,
+          "failure_rate": 0.384,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0047,
+          "mean_confidence_shift": 0.0059,
+          "mean_p_expected": 0.7481,
+          "transformed_accuracy": 0.7538,
+          "matched_original_accuracy": 0.7559,
+          "failure_rate": 0.0245,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4279,
+          "mean_p_expected": 0.935,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.0496,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.9873,
+          "mean_p_expected": 0.9968,
+          "transformed_accuracy": 0.998,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.002,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.2168,
+          "mean_confidence_shift": 0.0705,
+          "mean_p_expected": 0.7007,
+          "transformed_accuracy": 0.6968,
+          "matched_original_accuracy": 0.7911,
+          "failure_rate": 0.0994,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.7197,
+          "mean_confidence_shift": 0.6706,
+          "mean_p_expected": 0.8546,
+          "transformed_accuracy": 0.876,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.1302,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4971,
+          "mean_p_expected": 0.6123,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.3636,
+          "n": 44
+        }
+      }
+    },
+    "bart-large-mnli": {
+      "original_accuracy": 0.756,
+      "transformed_accuracy": 0.7304,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.205,
+        "ci95": [
+          0.1811,
+          0.2311
+        ],
+        "original_accuracy_on_parents": 0.756,
+        "consistency_given_original_correct": 0.2712,
+        "ci95_given_correct": [
+          0.2407,
+          0.304
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.1846,
+          "brier": 0.2063,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.1678,
+          "brier": 0.2097,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 26,
+          "confidence": 0.5457020547384253,
+          "accuracy": 0.5384615384615384
+        },
+        {
+          "lo": 0.6000000000000001,
+          "hi": 0.7000000000000001,
+          "n": 29,
+          "confidence": 0.649038432872501,
+          "accuracy": 0.5172413793103449
+        },
+        {
+          "lo": 0.7000000000000001,
+          "hi": 0.8,
+          "n": 35,
+          "confidence": 0.7513718628191522,
+          "accuracy": 0.6285714285714286
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 61,
+          "confidence": 0.8551496245333405,
+          "accuracy": 0.5901639344262295
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 849,
+          "confidence": 0.9860497600343355,
+          "accuracy": 0.7974087161366313
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 1.4955,
+          "mean_confidence_shift": 0.405,
+          "mean_p_expected": 0.4759,
+          "transformed_accuracy": 0.493,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.511,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.2391,
+          "mean_confidence_shift": 0.3476,
+          "mean_p_expected": 0.6407,
+          "transformed_accuracy": 0.647,
+          "matched_original_accuracy": 0.756,
+          "failure_rate": 0.399,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0142,
+          "mean_confidence_shift": 0.014,
+          "mean_p_expected": 0.7499,
+          "transformed_accuracy": 0.7497,
+          "matched_original_accuracy": 0.7559,
+          "failure_rate": 0.0306,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4658,
+          "mean_p_expected": 0.8715,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.1064,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": -0.0898,
+          "mean_confidence_shift": 0.9834,
+          "mean_p_expected": 0.9993,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 0.998,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.1204,
+          "mean_confidence_shift": 0.073,
+          "mean_p_expected": 0.7393,
+          "transformed_accuracy": 0.7401,
+          "matched_original_accuracy": 0.7911,
+          "failure_rate": 0.0943,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 0.5387,
+          "mean_confidence_shift": 0.691,
+          "mean_p_expected": 0.8991,
+          "transformed_accuracy": 0.9003,
+          "matched_original_accuracy": 0.9973,
+          "failure_rate": 0.0904,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.4657,
+          "mean_p_expected": 0.6038,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.3636,
+          "n": 44
+        }
+      }
+    },
+    "synthetic-lexical_overlap": {
+      "original_accuracy": 0.503,
+      "transformed_accuracy": 0.3907,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.503,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.017,
+          "brier": 0.2503,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2786,
+          "brier": 0.2855,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 1000,
+          "confidence": 0.5199893401555818,
+          "accuracy": 0.503
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": -0.006,
+          "mean_confidence_shift": 0.2445,
+          "mean_p_expected": 0.5022,
+          "transformed_accuracy": 0.506,
+          "matched_original_accuracy": 0.503,
+          "failure_rate": 0.497,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.002,
+          "mean_confidence_shift": 0.0019,
+          "mean_p_expected": 0.5003,
+          "transformed_accuracy": 0.5046,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0051,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.2669,
+          "mean_p_expected": 0.4711,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5485,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.433,
+          "mean_p_expected": 0.913,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0841,
+          "mean_confidence_shift": 0.3815,
+          "mean_p_expected": 0.4843,
+          "transformed_accuracy": 0.4777,
+          "matched_original_accuracy": 0.5197,
+          "failure_rate": 0.921,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "synthetic-negation_cue": {
+      "original_accuracy": 0.503,
+      "transformed_accuracy": 0.3994,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.503,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.4138,
+          "brier": 0.4212,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.4828,
+          "brier": 0.4856,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 1000,
+          "confidence": 0.9168273035060781,
+          "accuracy": 0.503
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.0832,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": -0.006,
+          "mean_confidence_shift": 0.3491,
+          "mean_p_expected": 0.503,
+          "transformed_accuracy": 0.506,
+          "matched_original_accuracy": 0.503,
+          "failure_rate": 0.497,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.002,
+          "mean_confidence_shift": 0.0027,
+          "mean_p_expected": 0.5032,
+          "transformed_accuracy": 0.5046,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0051,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.3679,
+          "mean_p_expected": 0.4977,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5177,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.8668,
+          "mean_p_expected": 0.95,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.5165,
+          "transformed_accuracy": 0.5197,
+          "matched_original_accuracy": 0.5197,
+          "failure_rate": 0.0,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.0832,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.0832,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "synthetic-length_context": {
+      "original_accuracy": 0.503,
+      "transformed_accuracy": 0.4022,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.503,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.017,
+          "brier": 0.2503,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.297,
+          "brier": 0.2932,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 1000,
+          "confidence": 0.5199893401555818,
+          "accuracy": 0.503
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 2.6156,
+          "mean_confidence_shift": 0.0286,
+          "mean_p_expected": 0.5086,
+          "transformed_accuracy": 0.0676,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.9319,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.008,
+          "mean_confidence_shift": 0.3911,
+          "mean_p_expected": 0.4992,
+          "transformed_accuracy": 0.499,
+          "matched_original_accuracy": 0.503,
+          "failure_rate": 0.846,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": -0.002,
+          "mean_confidence_shift": 0.0019,
+          "mean_p_expected": 0.5003,
+          "transformed_accuracy": 0.5046,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0051,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.2669,
+          "mean_p_expected": 0.4711,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5485,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.433,
+          "mean_p_expected": 0.913,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0841,
+          "mean_confidence_shift": 0.3815,
+          "mean_p_expected": 0.4843,
+          "transformed_accuracy": 0.4777,
+          "matched_original_accuracy": 0.5197,
+          "failure_rate": 0.921,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": 3.1416,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": 0.0,
+          "matched_original_accuracy": 1.0,
+          "failure_rate": 1.0,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    },
+    "synthetic-bag_of_bigrams": {
+      "original_accuracy": 0.501,
+      "transformed_accuracy": 0.5265,
+      "contrast_consistency": {
+        "parents": 1000,
+        "consistency": 0.0,
+        "ci95": [
+          0.0,
+          0.0038
+        ],
+        "original_accuracy_on_parents": 0.501,
+        "consistency_given_original_correct": 0.0,
+        "ci95_given_correct": [
+          0.0,
+          0.0076
+        ]
+      },
+      "calibration": {
+        "original": {
+          "ece": 0.1272,
+          "brier": 0.2963,
+          "n": 1000
+        },
+        "transformed": {
+          "ece": 0.2721,
+          "brier": 0.2893,
+          "n": 5278
+        }
+      },
+      "reliability_original": [
+        {
+          "lo": 0.5,
+          "hi": 0.6000000000000001,
+          "n": 712,
+          "confidence": 0.5199893401555818,
+          "accuracy": 0.5028089887640449
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 225,
+          "confidence": 0.8721384336809186,
+          "accuracy": 0.4888888888888889
+        },
+        {
+          "lo": 0.9,
+          "hi": 1.0,
+          "n": 63,
+          "confidence": 0.980182460078254,
+          "accuracy": 0.5238095238095238
+        }
+      ],
+      "by_intervention": {
+        "constituent": {
+          "accuracy_drop_cohens_h": 0.8745,
+          "mean_confidence_shift": 0.0597,
+          "mean_p_expected": 0.5402,
+          "transformed_accuracy": 0.2883,
+          "matched_original_accuracy": 0.7117,
+          "failure_rate": 0.8547,
+          "n": 998
+        },
+        "distractor": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.1756,
+          "mean_p_expected": 0.4996,
+          "transformed_accuracy": 0.501,
+          "matched_original_accuracy": 0.501,
+          "failure_rate": 0.372,
+          "n": 1000
+        },
+        "entity_substitution": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.0,
+          "mean_p_expected": 0.5005,
+          "transformed_accuracy": 0.5036,
+          "matched_original_accuracy": 0.5036,
+          "failure_rate": 0.0,
+          "n": 979
+        },
+        "hypernym": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.2957,
+          "mean_p_expected": 0.4553,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 0.5485,
+          "n": 423
+        },
+        "negation": {
+          "accuracy_drop_cohens_h": -1.1425,
+          "mean_confidence_shift": 0.3356,
+          "mean_p_expected": 0.9954,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 0.7077,
+          "failure_rate": 0.0,
+          "n": 496
+        },
+        "passivization": {
+          "accuracy_drop_cohens_h": 0.0,
+          "mean_confidence_shift": 0.3158,
+          "mean_p_expected": 0.4945,
+          "transformed_accuracy": 0.5185,
+          "matched_original_accuracy": 0.5185,
+          "failure_rate": 0.6726,
+          "n": 785
+        },
+        "role_reversal": {
+          "accuracy_drop_cohens_h": -1.2782,
+          "mean_confidence_shift": 0.234,
+          "mean_p_expected": 0.8428,
+          "transformed_accuracy": 1.0,
+          "matched_original_accuracy": 0.6442,
+          "failure_rate": 0.0127,
+          "n": 553
+        },
+        "subsequence": {
+          "accuracy_drop_cohens_h": null,
+          "mean_confidence_shift": 0.3387,
+          "mean_p_expected": 0.48,
+          "transformed_accuracy": null,
+          "matched_original_accuracy": null,
+          "failure_rate": 1.0,
+          "n": 44
+        }
+      }
+    }
+  }
+}

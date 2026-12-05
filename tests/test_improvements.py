@@ -43,7 +43,7 @@ def test_validity_tests_adds_partial_field():
                                   "anli_error": float(rng.random())}} for i in range(8)}
     rows["m0"]["scores"]["negation"] = None  # a missing score drops that model from the test only
     t = validity_tests(rows, list(rows))
-    assert set(t["negation->anli_error"]) == {"diagnostic", "accuracy_only_baseline", "diagnostic_controlling_accuracy"}
+    assert {"diagnostic", "accuracy_only_baseline", "diagnostic_controlling_accuracy"} <= set(t["negation->anli_error"])
     assert t["negation->anli_error"]["diagnostic"]["n"] == 7
     assert t["distractor->anli_error"]["diagnostic_controlling_accuracy"]["n"] == 8
 

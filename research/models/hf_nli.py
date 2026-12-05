@@ -37,9 +37,24 @@ class HFNLIModel(ModelAdapter):
         self.explicit_map = dict(enumerate(label_map)) if label_map else None
         self._device, self.fp16 = device, fp16
         self.probe_report: dict | None = None
+        self._state = None
 
-    @cached_property
+    @property
     def _loaded(self):
+        """(tokenizer, model, device, resolved revision, config label map). Loaded lazily;
+        on CUDA the model is registered with the LRU residency manager and may be
+        released (see `unload`) and transparently reloaded later."""
+        from . import gpu
+
+        if self._state is None:
+            self._state = self._load()
+            if self._state[2] == "cuda":
+                gpu.register(self, gpu.weight_bytes(self._state[1]))
+        else:
+            gpu.touch(self)
+        return self._state
+
+    def _load(self):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -50,8 +65,15 @@ class HFNLIModel(ModelAdapter):
         if dev == "cuda" and self.fp16:
             mdl.half()
         resolved = getattr(mdl.config, "_commit_hash", None) or self.revision
+        self._resolved = resolved
         idx2label = self._label_map_from_config(mdl.config.id2label)
         return tok, mdl, dev, resolved, idx2label
+
+    def unload(self) -> None:
+        from . import gpu
+
+        self._state = None
+        gpu.forget(self)
 
     @staticmethod
     def _label_map_from_config(id2label: dict) -> dict[int, str] | None:
@@ -96,7 +118,8 @@ class HFNLIModel(ModelAdapter):
         return [{m[j]: float(row[j]) for j in range(len(row))} for row in self._logits(inputs)]
 
     def describe(self) -> dict:
-        resolved = self._loaded[3]  # loading resolves the exact hub commit
+        # loading resolves the exact hub commit; remembered so an evicted model is not reloaded
+        resolved = getattr(self, "_resolved", None) or self._loaded[3]
         return {"id": self.hub_id, "name": self.name, "kind": self.kind, "task": self.task,
                 "revision": resolved, "tokenizer": self.hub_id, "max_length": self.max_length,
                 "labels": list(self.labels), "fp16": self.fp16,

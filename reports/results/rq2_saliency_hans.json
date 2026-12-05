@@ -1,0 +1,3328 @@
+{
+  "dataset": "hans",
+  "method": "Integrated Gradients, 32 steps, [PAD] baseline",
+  "per_cell": 40,
+  "models": {
+    "bert-tiny-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9650725149150183,
+          "hyp_new": 0.0,
+          "prem_new": 0.03492748508498151,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.33608877998552966,
+          "hyp_new": 0.6229073938536744,
+          "prem_new": 0.04100382616079595,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9398564969751646,
+          "hyp_new": 0.00021214734886637176,
+          "prem_new": 0.059931355675968946,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.6037677169896349,
+          "ci95": [
+            -0.6460961265751055,
+            -0.5580920988626543
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.6226952465048081,
+          "ci95": [
+            0.5805175016826251,
+            0.6647067292599752
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.018927529515172993,
+          "ci95": [
+            -0.041581225184768,
+            0.0033301396348340267
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9582048373866014,
+          "hyp_new": 0.0,
+          "prem_new": 0.04179516261339856,
+          "negation": 0.0
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9569564376722255,
+          "hyp_new": 0.014356871591314668,
+          "prem_new": 0.028686690736459776,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7369578642328325,
+          "hyp_new": 0.18847673366206882,
+          "prem_new": 0.07456540210509865,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.219998573439393,
+          "ci95": [
+            0.1314757306751973,
+            0.31561547220384595
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.17411986207075417,
+          "ci95": [
+            -0.2712197832758152,
+            -0.07852532285108123
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.04587871136863888,
+          "ci95": [
+            -0.07998027677177169,
+            -0.012315717004341243
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 10,
+          "overlap": 0.13145975834026208,
+          "hyp_new": 0.0,
+          "prem_new": 0.8685402416597379,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.16671076024424294,
+          "hyp_new": 0.004662797483265222,
+          "prem_new": 0.06249549599252939,
+          "negation": 0.7661309462799625
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.035251001903980866,
+          "ci95": [
+            -0.08736374212949045,
+            0.014196436147021185
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.004662797483265222,
+          "ci95": [
+            -0.0076084842797018385,
+            -0.0018420819462033357
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.8060447456672085,
+          "ci95": [
+            0.7556354326598109,
+            0.8556955774614257
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.7661309462799625,
+          "ci95": [
+            -0.7819918156375234,
+            -0.7482750167890061
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9592323748043949,
+          "hyp_new": 0.0019424319029473537,
+          "prem_new": 0.03860550782147974,
+          "negation": 0.00021968547117805828
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9636524657419383,
+          "hyp_new": 0.0,
+          "prem_new": 0.03491349233065012,
+          "negation": 0.0014340419274116853
+        },
+        "passed": {
+          "n": 0
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9630872705662565,
+          "hyp_new": 0.0,
+          "prem_new": 0.03691272943374348,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      }
+    },
+    "bert-mini-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9179824484281423,
+          "hyp_new": 0.0,
+          "prem_new": 0.08201755157185793,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.2671624341841004,
+          "hyp_new": 0.6891243754262076,
+          "prem_new": 0.04081225560406891,
+          "negation": 0.0029009347856231173
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7504384847370574,
+          "hyp_new": 0.08686602584543254,
+          "prem_new": 0.16269548941751,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.483276050552957,
+          "ci95": [
+            -0.5784221267614416,
+            -0.3848582497300897
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.6022583495807751,
+          "ci95": [
+            0.497852371048959,
+            0.7058772307014223
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.12188323381344109,
+          "ci95": [
+            -0.1534892781618962,
+            -0.0940521689148364
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0029009347856231173,
+          "ci95": [
+            0.0,
+            0.00831815249481696
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9311589569246952,
+          "hyp_new": 0.0,
+          "prem_new": 0.06884104307530478,
+          "negation": 0.0
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 38,
+          "overlap": 0.9902941422378029,
+          "hyp_new": 0.009705857762197052,
+          "prem_new": 0.0,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8333727586221261,
+          "hyp_new": 0.08826442339611948,
+          "prem_new": 0.07836281798175443,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.15692138361567676,
+          "ci95": [
+            0.0955985430809951,
+            0.22149073233759614
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.07855856563392243,
+          "ci95": [
+            -0.14005220618848993,
+            -0.0266258853603237
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.07836281798175443,
+          "ci95": [
+            -0.10118224218076353,
+            -0.05789792793933471
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 3,
+          "overlap": 0.37437747813118327,
+          "hyp_new": 0.05848232962112507,
+          "prem_new": 0.5671401922476916,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.09422976146994778,
+          "hyp_new": 0.12390628079306418,
+          "prem_new": 0.05295740662349866,
+          "negation": 0.7289065511134893
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.2801477166612355,
+          "ci95": [
+            0.21977505152304946,
+            0.3630840138761272
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.06542395117193911,
+          "ci95": [
+            -0.08810668293500286,
+            -0.04241591662432823
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.514182785624193,
+          "ci95": [
+            0.4341902459942594,
+            0.5807969050121141
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.7289065511134893,
+          "ci95": [
+            -0.7537532784991539,
+            -0.7013202213209735
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9259722441103155,
+          "hyp_new": 0.01687782356222293,
+          "prem_new": 0.05714993232746153,
+          "negation": 0.0
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9548179698482556,
+          "hyp_new": 0.0,
+          "prem_new": 0.04518203015174438,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9229404704849878,
+          "hyp_new": 0.0,
+          "prem_new": 0.07705952951501209,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      }
+    },
+    "bert-small-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9494072492174311,
+          "hyp_new": 0.0,
+          "prem_new": 0.05059275078256892,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 7,
+          "overlap": 0.12721394313657122,
+          "hyp_new": 0.0,
+          "prem_new": 0.8727860568634288,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.8221933060808599,
+          "ci95": [
+            0.7329231714858603,
+            0.8970716229294062
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.8221933060808599,
+          "ci95": [
+            -0.8970716229294062,
+            -0.7329231714858605
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.5005797058503084,
+          "hyp_new": 0.29576941896880965,
+          "prem_new": 0.19256838773991042,
+          "negation": 0.011082487440971477
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8299696366131606,
+          "hyp_new": 0.02047410014462294,
+          "prem_new": 0.1495562632422163,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.32938993076285217,
+          "ci95": [
+            -0.41488742148435886,
+            -0.24906212163769334
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.27529531882418673,
+          "ci95": [
+            0.2001276516907031,
+            0.3552460773707218
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.04301212449769412,
+          "ci95": [
+            -0.0037958483935168915,
+            0.09407479060307865
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.011082487440971477,
+          "ci95": [
+            0.0,
+            0.030218054039927188
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 17,
+          "overlap": 0.7314639068078089,
+          "hyp_new": 0.0,
+          "prem_new": 0.23247743957077402,
+          "negation": 0.03605865362141705
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9509844461101356,
+          "hyp_new": 0.0,
+          "prem_new": 0.03424711078996247,
+          "negation": 0.014768443099902087
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.21952053930232662,
+          "ci95": [
+            -0.3750745470312225,
+            -0.07230521286259879
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.19823032878081154,
+          "ci95": [
+            0.067478869244871,
+            0.339184795256448
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.021290210521514967,
+          "ci95": [
+            -0.03794660606363371,
+            0.10817596086425114
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 19,
+          "overlap": 0.8590737585419115,
+          "hyp_new": 0.12941894189303546,
+          "prem_new": 0.011507299565053006,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7369739213091078,
+          "hyp_new": 0.20152220630549528,
+          "prem_new": 0.061503872385396896,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.12209983723280371,
+          "ci95": [
+            0.01732595675804147,
+            0.218216733077457
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.07210326441245982,
+          "ci95": [
+            -0.166975181161182,
+            0.03360721300788593
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.04999657282034389,
+          "ci95": [
+            -0.07362669463703678,
+            -0.026068557867311156
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.4271703565288588,
+          "hyp_new": 0.01849784992775736,
+          "prem_new": 0.5493587279401834,
+          "negation": 0.004973065603200521
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.22699129855070427,
+          "hyp_new": 0.19150396741858125,
+          "prem_new": 0.08980865989723709,
+          "negation": 0.49169607413347743
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.20017905797815455,
+          "ci95": [
+            0.1597772481191347,
+            0.24747172992211236
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.1730061174908239,
+          "ci95": [
+            -0.21740571881601795,
+            -0.13294902457331567
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.4595500680429463,
+          "ci95": [
+            0.4167668991005173,
+            0.5028478581781048
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.4867230085302769,
+          "ci95": [
+            -0.526322108302647,
+            -0.44448828126055395
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 18,
+          "overlap": 0.871820813689675,
+          "hyp_new": 0.07941052406143884,
+          "prem_new": 0.04876866224888607,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9279715228034213,
+          "hyp_new": 0.039071087408022356,
+          "prem_new": 0.03295738978855638,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.05615070911374631,
+          "ci95": [
+            -0.09083888547502629,
+            -0.021443967970188632
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.04033943665341648,
+          "ci95": [
+            0.011444566449069533,
+            0.06964460054999787
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.015811272460329692,
+          "ci95": [
+            -0.007583841282459895,
+            0.03890650660711725
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9742168292655151,
+          "hyp_new": 0.0,
+          "prem_new": 0.025783170734484863,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 11,
+          "overlap": 0.28917143546178864,
+          "hyp_new": 0.0,
+          "prem_new": 0.7108285645382113,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.6850453938037264,
+          "ci95": [
+            0.5465678971246589,
+            0.8105937794883588
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.6850453938037264,
+          "ci95": [
+            -0.8105937794883586,
+            -0.5465678971246587
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9740760820974768,
+          "hyp_new": 0.0,
+          "prem_new": 0.025923917902523397,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      }
+    },
+    "bert-medium-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.8785925025731934,
+          "hyp_new": 0.0,
+          "prem_new": 0.12140749742680654,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 5,
+          "overlap": 0.4780426131727394,
+          "hyp_new": 0.0,
+          "prem_new": 0.5219573868272607,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.40054988940045405,
+          "ci95": [
+            0.24007872177596926,
+            0.5415079252440435
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.4005498894004541,
+          "ci95": [
+            -0.5415079252440433,
+            -0.24007872177596917
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.41111643949884513,
+          "hyp_new": 0.4523116359231315,
+          "prem_new": 0.13345914571181763,
+          "negation": 0.003112778866205752
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6952517543446451,
+          "hyp_new": 0.008606843130433247,
+          "prem_new": 0.29614140252492166,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.2841353148458,
+          "ci95": [
+            -0.3507115269706646,
+            -0.21587514772612312
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.44370479279269825,
+          "ci95": [
+            0.390126764819276,
+            0.4948039041069227
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.16268225681310403,
+          "ci95": [
+            -0.21960918894254114,
+            -0.10690388919857433
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.003112778866205752,
+          "ci95": [
+            0.0,
+            0.009338336598617257
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 5,
+          "overlap": 0.8502535872744502,
+          "hyp_new": 0.0,
+          "prem_new": 0.1497464127255498,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9028512344386812,
+          "hyp_new": 0.0,
+          "prem_new": 0.09714876556131892,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.05259764716423099,
+          "ci95": [
+            -0.18836030071960827,
+            0.06734227418697768
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.05259764716423089,
+          "ci95": [
+            -0.06734227418697754,
+            0.1883603007196081
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 30,
+          "overlap": 0.8180062105054611,
+          "hyp_new": 0.11669390824330209,
+          "prem_new": 0.0652998812512368,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.625170854047951,
+          "hyp_new": 0.31580723061641547,
+          "prem_new": 0.05902191533563335,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.19283535645751004,
+          "ci95": [
+            0.07108700645311934,
+            0.3089696424182274
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.19911332237311338,
+          "ci95": [
+            -0.30078424130345843,
+            -0.08838567238404625
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.006277965915603451,
+          "ci95": [
+            -0.04527974368903079,
+            0.05930799466803577
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 24,
+          "overlap": 0.34976327171058,
+          "hyp_new": 0.10384040005416188,
+          "prem_new": 0.5463963282352582,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.09665849175018906,
+          "hyp_new": 0.1501217716818294,
+          "prem_new": 0.03692562478195209,
+          "negation": 0.7162941117860294
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.25310477996039094,
+          "ci95": [
+            0.20074368936831188,
+            0.3028099661378034
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.04628137162766753,
+          "ci95": [
+            -0.0807342448297008,
+            -0.009337595044339297
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.5094707034533061,
+          "ci95": [
+            0.45270890896989896,
+            0.5608496173596861
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.7162941117860294,
+          "ci95": [
+            -0.7346961619991883,
+            -0.6988062990502536
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 9,
+          "overlap": 0.6272590355350516,
+          "hyp_new": 0.20384947824210192,
+          "prem_new": 0.1688914862228465,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7862785166613073,
+          "hyp_new": 0.18039947777858692,
+          "prem_new": 0.033322005560105714,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.15901948112625575,
+          "ci95": [
+            -0.2353028662538893,
+            -0.07824184803094457
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.023450000463515003,
+          "ci95": [
+            -0.05956738072902221,
+            0.10887276607426717
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.13556948066274077,
+          "ci95": [
+            0.042189131632482404,
+            0.22769992099599654
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9479209001880804,
+          "hyp_new": 0.0,
+          "prem_new": 0.052079099811919535,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 3,
+          "overlap": 0.43323929916579135,
+          "hyp_new": 0.0,
+          "prem_new": 0.5667607008342087,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.514681601022289,
+          "ci95": [
+            0.30000795266692665,
+            0.6514999189590506
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.5146816010222892,
+          "ci95": [
+            -0.6514999189590507,
+            -0.30000795266692665
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9087192559548868,
+          "hyp_new": 0.0,
+          "prem_new": 0.09128074404511319,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 0
+        }
+      }
+    },
+    "distilbert-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.7296334675165257,
+          "hyp_new": 0.0,
+          "prem_new": 0.2703665324834743,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 30,
+          "overlap": 0.6414570172478664,
+          "hyp_new": 0.0,
+          "prem_new": 0.3585429827521335,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.08817645026865928,
+          "ci95": [
+            0.009215579842678127,
+            0.1627043360526552
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.08817645026865917,
+          "ci95": [
+            -0.16270433605265514,
+            -0.009215579842678297
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.3600573856987749,
+          "hyp_new": 0.3462787208802456,
+          "prem_new": 0.2936638934209796,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6434514346315625,
+          "hyp_new": 0.06811716196531645,
+          "prem_new": 0.28843140340312107,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.28339404893278763,
+          "ci95": [
+            -0.3711137218917419,
+            -0.1941185743511544
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.2781615589149291,
+          "ci95": [
+            0.1893500221976585,
+            0.3712165700368483
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.0052324900178585265,
+          "ci95": [
+            -0.10493414742253458,
+            0.11559597011477857
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 37,
+          "overlap": 0.7423780642356312,
+          "hyp_new": 0.0,
+          "prem_new": 0.25762193576436876,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.812268374894203,
+          "hyp_new": 0.0,
+          "prem_new": 0.1877201422249915,
+          "negation": 1.1482880805373848e-05
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.06989031065857176,
+          "ci95": [
+            -0.13032558452526913,
+            -0.0066015389346814
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.06990179353937725,
+          "ci95": [
+            0.0066239305522519075,
+            0.13033706740607437
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -1.1482880805373848e-05,
+          "ci95": [
+            -3.4448642416121546e-05,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 23,
+          "overlap": 0.7519451386975331,
+          "hyp_new": 0.066519976301855,
+          "prem_new": 0.18153488500061196,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7520764648288523,
+          "hyp_new": 0.1397851607104435,
+          "prem_new": 0.10813837446070422,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.00013132613131916493,
+          "ci95": [
+            -0.11422169220522103,
+            0.11422275220222343
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.07326518440858851,
+          "ci95": [
+            -0.13959159834143137,
+            0.0018775726652024258
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.07339651053990774,
+          "ci95": [
+            -0.012943343896125845,
+            0.1630861428601866
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.17607632520686348,
+          "hyp_new": 0.2649893619955959,
+          "prem_new": 0.1070403523181652,
+          "negation": 0.4518939604793754
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 39,
+          "overlap": 0.705813379737451,
+          "hyp_new": 0.05763672408791676,
+          "prem_new": 0.23654989617463223,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.795871739607259,
+          "hyp_new": 0.022266299661360515,
+          "prem_new": 0.18186196073138056,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.09005835986980804,
+          "ci95": [
+            -0.16800907368297888,
+            -0.011349422773277865
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.035370424426556246,
+          "ci95": [
+            0.010845512738512331,
+            0.06065315949648141
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.05468793544325168,
+          "ci95": [
+            -0.018106809352168303,
+            0.1257504501750383
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.8556566561604342,
+          "hyp_new": 0.0,
+          "prem_new": 0.14434334383956565,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 15,
+          "overlap": 0.6936587424961267,
+          "hyp_new": 0.0,
+          "prem_new": 0.3063412575038733,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1619979136643075,
+          "ci95": [
+            0.04514625501085906,
+            0.3019630028015006
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.16199791366430766,
+          "ci95": [
+            -0.30196300280150074,
+            -0.045146255010859254
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.7345048414076034,
+          "hyp_new": 0.0,
+          "prem_new": 0.2654951585923965,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 1,
+          "overlap": 0.5742637266815833,
+          "hyp_new": 0.0,
+          "prem_new": 0.4257362733184166,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1602411147260201,
+          "ci95": [
+            0.11759291571362888,
+            0.2034812270899858
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.16024111472602015,
+          "ci95": [
+            -0.20348122708998587,
+            -0.11759291571362883
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "deberta-v3-xsmall-nli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.8156565400983424,
+          "hyp_new": 0.0,
+          "prem_new": 0.18418622764166537,
+          "negation": 0.00015723225999226208
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7054112002607387,
+          "hyp_new": 0.0,
+          "prem_new": 0.29458879973926144,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.11024533983760376,
+          "ci95": [
+            0.05025711437143217,
+            0.16787429832607162
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.11040257209759607,
+          "ci95": [
+            -0.1680315305860638,
+            -0.050261045177932215
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.00015723225999226208,
+          "ci95": [
+            0.0,
+            0.0004716967799767862
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.37421495507896274,
+          "hyp_new": 0.32750384768699525,
+          "prem_new": 0.2917768271024948,
+          "negation": 0.006504370131547211
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6955105059868882,
+          "hyp_new": 0.07031043851521436,
+          "prem_new": 0.23258621195901785,
+          "negation": 0.0015928435388795875
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.3212955509079255,
+          "ci95": [
+            -0.40317113865895976,
+            -0.2333535718955938
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.2571934091717809,
+          "ci95": [
+            0.18377044777917956,
+            0.3325094906929304
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.059190615143476955,
+          "ci95": [
+            -0.023210326234128303,
+            0.143210389469941
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.004911526592667624,
+          "ci95": [
+            -0.004778530616638762,
+            0.019513110394641636
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 22,
+          "overlap": 0.7499316639637317,
+          "hyp_new": 0.0,
+          "prem_new": 0.2500683360362684,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.868534788587217,
+          "hyp_new": 0.0,
+          "prem_new": 0.131465211412783,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.11860312462348532,
+          "ci95": [
+            -0.2542011743852577,
+            0.011222698708628702
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.11860312462348538,
+          "ci95": [
+            -0.011222698708628645,
+            0.2542011743852576
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6960388167058127,
+          "hyp_new": 0.18770218921119047,
+          "prem_new": 0.11625899408299674,
+          "negation": 0.0
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.25917132530810316,
+          "hyp_new": 0.06618540401985765,
+          "prem_new": 0.18521223494350597,
+          "negation": 0.4644310357285333
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 39,
+          "overlap": 0.6100689748232815,
+          "hyp_new": 0.1998392427575768,
+          "prem_new": 0.18725832029015715,
+          "negation": 0.002833462128984489
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5633102065014095,
+          "hyp_new": 0.34036957481860847,
+          "prem_new": 0.09533870497040355,
+          "negation": 0.0009815137095785596
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.04675876832187198,
+          "ci95": [
+            -0.03380764131381621,
+            0.12260179854671802
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.14053033206103166,
+          "ci95": [
+            -0.21658098846493568,
+            -0.060599778057587726
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.09191961531975361,
+          "ci95": [
+            0.013422835507952337,
+            0.1747762704420192
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0018519484194059294,
+          "ci95": [
+            -0.002944541128735679,
+            0.008500386386953468
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 28,
+          "overlap": 0.8965061615236998,
+          "hyp_new": 0.0,
+          "prem_new": 0.10349383847630021,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8431963622075829,
+          "hyp_new": 0.0,
+          "prem_new": 0.1568036377924172,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.0533097993161169,
+          "ci95": [
+            -0.02159005903812825,
+            0.12887125122801
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.053309799316117,
+          "ci95": [
+            -0.12887125122801008,
+            0.02159005903812822
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 30,
+          "overlap": 0.9739224046921493,
+          "hyp_new": 0.0,
+          "prem_new": 0.026077595307850938,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 14,
+          "overlap": 0.4228905472026449,
+          "hyp_new": 0.0,
+          "prem_new": 0.5771094527973551,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.5510318574895043,
+          "ci95": [
+            0.45992183664380376,
+            0.6426699666028313
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.5510318574895042,
+          "ci95": [
+            -0.6426699666028313,
+            -0.4599218366438038
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "deberta-v3-small-nli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.8448518696959735,
+          "hyp_new": 0.0,
+          "prem_new": 0.15346875326445933,
+          "negation": 0.0016793770395672207
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5808961493517962,
+          "hyp_new": 0.0,
+          "prem_new": 0.41910385064820377,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.26395572034417725,
+          "ci95": [
+            0.18947212349456874,
+            0.33231831841860043
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.26563509738374447,
+          "ci95": [
+            -0.3337181316503176,
+            -0.191151500534136
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0016793770395672207,
+          "ci95": [
+            0.0,
+            0.005038131118701663
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.3678588589081455,
+          "hyp_new": 0.4657274009090795,
+          "prem_new": 0.166413740182775,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6505032986607479,
+          "hyp_new": 0.14707520084677864,
+          "prem_new": 0.2024215004924735,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.28264443975260234,
+          "ci95": [
+            -0.37674468589802396,
+            -0.1843611033828086
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.3186522000623009,
+          "ci95": [
+            0.21773747354286685,
+            0.41408945438243633
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.03600776030969852,
+          "ci95": [
+            -0.10570885459399024,
+            0.031336023009909716
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 31,
+          "overlap": 0.7711256328716843,
+          "hyp_new": 0.0,
+          "prem_new": 0.22887436712831571,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9218578185213453,
+          "hyp_new": 0.0,
+          "prem_new": 0.07775381840449522,
+          "negation": 0.0003883630741593606
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.15073218564966095,
+          "ci95": [
+            -0.23719787481480467,
+            -0.07264608095133987
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.1511205487238205,
+          "ci95": [
+            0.07328147330705251,
+            0.23791249730672767
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.0003883630741593606,
+          "ci95": [
+            -0.0011431992210997534,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 3,
+          "overlap": 0.8591064614467246,
+          "hyp_new": 0.08458750634726436,
+          "prem_new": 0.05630603220601088,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6985314519764664,
+          "hyp_new": 0.19704090784505474,
+          "prem_new": 0.10442764017847886,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.16057500947025827,
+          "ci95": [
+            0.03445780776038407,
+            0.2987797994003861
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.11245340149779037,
+          "ci95": [
+            -0.20900904607818033,
+            0.004712319888365132
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.04812160797246798,
+          "ci95": [
+            -0.13403775710409904,
+            0.054574905662901775
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 1,
+          "overlap": 0.5177799983516209,
+          "hyp_new": 0.09356044412580222,
+          "prem_new": 0.3536593480276853,
+          "negation": 0.03500020949489162
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.131958913980603,
+          "hyp_new": 0.07831154285614053,
+          "prem_new": 0.14505254656545197,
+          "negation": 0.6446769965978045
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.3858210843710179,
+          "ci95": [
+            0.3598466229398936,
+            0.4110174941492833
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.015248901269661691,
+          "ci95": [
+            0.001229850393831122,
+            0.028400864839119532
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.20860680146223332,
+          "ci95": [
+            0.17951360639780253,
+            0.2335686823966452
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.609676787102913,
+          "ci95": [
+            -0.6376063742477842,
+            -0.5788821168781876
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.6264757441538373,
+          "hyp_new": 0.20046462417835692,
+          "prem_new": 0.17305963166780575,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5668263962214344,
+          "hyp_new": 0.3363203043514059,
+          "prem_new": 0.09685329942715962,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.05964934793240295,
+          "ci95": [
+            -0.0481582814332061,
+            0.15944011404082914
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.135855680173049,
+          "ci95": [
+            -0.21766677049401914,
+            -0.04848491228039933
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.07620633224064613,
+          "ci95": [
+            -0.006223722274912679,
+            0.16326092976204049
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 20,
+          "overlap": 0.9263999529452261,
+          "hyp_new": 0.0,
+          "prem_new": 0.07360004705477385,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.9009407568359556,
+          "hyp_new": 0.0,
+          "prem_new": 0.09766784382264562,
+          "negation": 0.0013913993413986734
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.0254591961092705,
+          "ci95": [
+            -0.040834276517562725,
+            0.08380103608718588
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.02406779676787177,
+          "ci95": [
+            -0.08214356652868175,
+            0.04177565275084175
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.0013913993413986734,
+          "ci95": [
+            -0.004174198024196021,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 38,
+          "overlap": 0.9171722628022841,
+          "hyp_new": 0.0,
+          "prem_new": 0.082827737197716,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 6,
+          "overlap": 0.5296364658174881,
+          "hyp_new": 0.0,
+          "prem_new": 0.47036353418251187,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.387535796984796,
+          "ci95": [
+            0.20604678670761614,
+            0.596859573656564
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.3875357969847959,
+          "ci95": [
+            -0.596859573656564,
+            -0.20604678670761617
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "deberta-v3-base-nli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.7639439849298804,
+          "hyp_new": 0.0,
+          "prem_new": 0.23548434283555855,
+          "negation": 0.0005716722345610721
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5724059735554096,
+          "hyp_new": 0.0,
+          "prem_new": 0.42759402644459055,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1915380113744708,
+          "ci95": [
+            0.09848487294415859,
+            0.27108811649369774
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.192109683609032,
+          "ci95": [
+            -0.27167408053412284,
+            -0.09983923842525268
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0005716722345610721,
+          "ci95": [
+            0.0,
+            0.0017150167036832163
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.3711315660114331,
+          "hyp_new": 0.3831443859786102,
+          "prem_new": 0.24572404800995665,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5560711987711388,
+          "hyp_new": 0.08120364768767532,
+          "prem_new": 0.3602325064326059,
+          "negation": 0.002492647108580006
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.18493963275970565,
+          "ci95": [
+            -0.28570762902444813,
+            -0.08864617028941651
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.30194073829093493,
+          "ci95": [
+            0.22566721983074156,
+            0.3831711258398765
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.11450845842264926,
+          "ci95": [
+            -0.21047180120320902,
+            -0.014777281103922384
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.002492647108580006,
+          "ci95": [
+            -0.0074779413257400175,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 15,
+          "overlap": 0.8311535323271438,
+          "hyp_new": 0.0,
+          "prem_new": 0.16884646767285622,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7257780526304801,
+          "hyp_new": 0.0,
+          "prem_new": 0.2740579115066014,
+          "negation": 0.00016403586291849093
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.10537547969666372,
+          "ci95": [
+            -0.023449895797515306,
+            0.23995380284494763
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.1052114438337452,
+          "ci95": [
+            -0.23963393291225654,
+            0.02377796752335222
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.00016403586291849093,
+          "ci95": [
+            -0.0004921075887554729,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 7,
+          "overlap": 0.565022340621043,
+          "hyp_new": 0.4259028260537529,
+          "prem_new": 0.009074833325204253,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7230469711672305,
+          "hyp_new": 0.08858623001186061,
+          "prem_new": 0.18836679882090893,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.15802463054618754,
+          "ci95": [
+            -0.39858414504522816,
+            0.120927893693097
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.3373165960418923,
+          "ci95": [
+            0.08278203469676977,
+            0.5621403446996309
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.17929196549570467,
+          "ci95": [
+            -0.2454499840091309,
+            -0.11292573384896752
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.41079051047192705,
+          "hyp_new": 0.31985755925992704,
+          "prem_new": 0.19227507794151624,
+          "negation": 0.07707685232662971
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.6479138663379441,
+          "hyp_new": 0.245529300717844,
+          "prem_new": 0.10655683294421188,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.529622637896169,
+          "hyp_new": 0.32358562686172715,
+          "prem_new": 0.14030740456634938,
+          "negation": 0.006484330675754421
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.11829122844177509,
+          "ci95": [
+            0.014250117429427623,
+            0.21548067583395733
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.07805632614388314,
+          "ci95": [
+            -0.16781914714490176,
+            0.0123568987281485
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.0337505716221375,
+          "ci95": [
+            -0.0938438227148184,
+            0.027110746668700565
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.006484330675754421,
+          "ci95": [
+            -0.018808697822285135,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 35,
+          "overlap": 0.8213463357286639,
+          "hyp_new": 0.0,
+          "prem_new": 0.1786536642713361,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8073148671202475,
+          "hyp_new": 0.0,
+          "prem_new": 0.19268513287975256,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.01403146860841642,
+          "ci95": [
+            -0.08883809542136491,
+            0.11034767925065617
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.014031468608416447,
+          "ci95": [
+            -0.11034767925065621,
+            0.08883809542136491
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 17,
+          "overlap": 0.7745523634309577,
+          "hyp_new": 0.0,
+          "prem_new": 0.22544763656904238,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 27,
+          "overlap": 0.6005426545684813,
+          "hyp_new": 0.0,
+          "prem_new": 0.3994573454315188,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.17400970886247635,
+          "ci95": [
+            0.06389558425716252,
+            0.27993824166212117
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.1740097088624764,
+          "ci95": [
+            -0.2799382416621212,
+            -0.06389558425716237
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "deberta-v3-base-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.7703607600570195,
+          "hyp_new": 0.0,
+          "prem_new": 0.22963923994298047,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6265313941015761,
+          "hyp_new": 0.0,
+          "prem_new": 0.37346860589842384,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.14382936595544338,
+          "ci95": [
+            0.04827835778452802,
+            0.23126196311552719
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.14382936595544338,
+          "ci95": [
+            -0.23126196311552719,
+            -0.04827835778452798
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.2531811072737832,
+          "hyp_new": 0.49260178926986137,
+          "prem_new": 0.2542171034563555,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6652283258980074,
+          "hyp_new": 0.04815683380820737,
+          "prem_new": 0.28661484029378526,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.4120472186242242,
+          "ci95": [
+            -0.4932161417704797,
+            -0.3227146634767664
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.44444495546165397,
+          "ci95": [
+            0.374662244804701,
+            0.5120760039460684
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.03239773683742975,
+          "ci95": [
+            -0.11051604076539341,
+            0.044542877917644164
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 20,
+          "overlap": 0.6977817906773732,
+          "hyp_new": 0.0,
+          "prem_new": 0.3022182093226267,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7546559200942646,
+          "hyp_new": 0.0,
+          "prem_new": 0.24171093466774063,
+          "negation": 0.003633145237994787
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.056874129416891406,
+          "ci95": [
+            -0.2012639598591356,
+            0.08299529735280295
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.06050727465488609,
+          "ci95": [
+            -0.07938412390710851,
+            0.2064415282508233
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.003633145237994787,
+          "ci95": [
+            -0.010899435713984362,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 16,
+          "overlap": 0.4908829303463072,
+          "hyp_new": 0.4412106861892666,
+          "prem_new": 0.06790638346442615,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8151407899576011,
+          "hyp_new": 0.05571941480497191,
+          "prem_new": 0.12913979523742694,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.3242578596112939,
+          "ci95": [
+            -0.4993636293283217,
+            -0.1500406744079301
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.38549127138429473,
+          "ci95": [
+            0.24397424831582407,
+            0.5327321646301002
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.06123341177300079,
+          "ci95": [
+            -0.15236248300448182,
+            0.024486268033881
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.17068916935198325,
+          "hyp_new": 0.14264372884586227,
+          "prem_new": 0.20271997749176615,
+          "negation": 0.43394712431038834
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.725105930073034,
+          "hyp_new": 0.14072924356021882,
+          "prem_new": 0.13416482636674715,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5471948248861118,
+          "hyp_new": 0.28989957406928984,
+          "prem_new": 0.1629056010445983,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1779111051869222,
+          "ci95": [
+            0.07163774164916309,
+            0.2743555378069683
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.14917033050907103,
+          "ci95": [
+            -0.23836739497230608,
+            -0.05857311421368444
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.02874077467785116,
+          "ci95": [
+            -0.10494019245678804,
+            0.04471452183389454
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.9296842348291492,
+          "hyp_new": 0.0,
+          "prem_new": 0.045315765170850765,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8144793595134626,
+          "hyp_new": 0.0,
+          "prem_new": 0.18552064048653744,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.11520487531568657,
+          "ci95": [
+            0.030238792466994763,
+            0.19626801741950398
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.14020487531568668,
+          "ci95": [
+            -0.21363797746575203,
+            -0.07273217776841473
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 24,
+          "overlap": 0.8754543671221672,
+          "hyp_new": 0.0,
+          "prem_new": 0.12454563287783287,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 20,
+          "overlap": 0.7157255509289321,
+          "hyp_new": 0.0,
+          "prem_new": 0.2842744490710679,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1597288161932351,
+          "ci95": [
+            0.07398561265528618,
+            0.2391141912272315
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.15972881619323503,
+          "ci95": [
+            -0.23911419122723143,
+            -0.07398561265528626
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "deberta-v3-base-anli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.6552584034876658,
+          "hyp_new": 0.0,
+          "prem_new": 0.34474159651233416,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5981818804369509,
+          "hyp_new": 0.0,
+          "prem_new": 0.40181811956304914,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.05707652305071498,
+          "ci95": [
+            -0.054905416956547694,
+            0.16765782109003619
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.05707652305071498,
+          "ci95": [
+            -0.1676578210900362,
+            0.054905416956547666
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.2832645975335343,
+          "hyp_new": 0.4129281808495289,
+          "prem_new": 0.30380722161693685,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5791295564780238,
+          "hyp_new": 0.17071309445177926,
+          "prem_new": 0.22515734907019697,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.2958649589444895,
+          "ci95": [
+            -0.41242836012672496,
+            -0.18193658256931303
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.24221508639774966,
+          "ci95": [
+            0.13405395173130388,
+            0.33949205782499375
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.07864987254673989,
+          "ci95": [
+            -0.032111802314573196,
+            0.1820316129758064
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 15,
+          "overlap": 0.6950374093356112,
+          "hyp_new": 0.0,
+          "prem_new": 0.3049625906643888,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7851961074133607,
+          "hyp_new": 0.0,
+          "prem_new": 0.18980389258663924,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.09015869807774946,
+          "ci95": [
+            -0.23596536956409714,
+            0.0660551471003523
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.11515869807774956,
+          "ci95": [
+            -0.03474561213768734,
+            0.2567422362335707
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 14,
+          "overlap": 0.6186589053576628,
+          "hyp_new": 0.31283756078864056,
+          "prem_new": 0.06850353385369663,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7135894411671977,
+          "hyp_new": 0.08452681670476483,
+          "prem_new": 0.17688374212803748,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.09493053580953492,
+          "ci95": [
+            -0.27260889846240166,
+            0.0930313835733545
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.22831074408387572,
+          "ci95": [
+            0.08896457815041663,
+            0.36179498143477007
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.10838020827434085,
+          "ci95": [
+            -0.19448697457703337,
+            -0.02343771823449097
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.3979418154646986,
+          "hyp_new": 0.25019841889968014,
+          "prem_new": 0.20622432486359515,
+          "negation": 0.14563544077202611
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.6735112884816158,
+          "hyp_new": 0.15015141830233497,
+          "prem_new": 0.15133729321604922,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.5140823437481832,
+          "hyp_new": 0.3315355800447256,
+          "prem_new": 0.15438207620709132,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.1594289447334326,
+          "ci95": [
+            0.022499045787721196,
+            0.2917814259992651
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.18138416174239064,
+          "ci95": [
+            -0.3101586247664311,
+            -0.057011246617925025
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.0030447829910421054,
+          "ci95": [
+            -0.10106041068958123,
+            0.09193745946945427
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 38,
+          "overlap": 0.940579229800815,
+          "hyp_new": 0.0,
+          "prem_new": 0.05942077019918497,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8422839614923788,
+          "hyp_new": 0.0,
+          "prem_new": 0.15060954416427544,
+          "negation": 0.0071064943433457985
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.09829526830843616,
+          "ci95": [
+            0.028489446205869958,
+            0.1688674375131228
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.09118877396509047,
+          "ci95": [
+            -0.1597019922071411,
+            -0.025498570378663658
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.0071064943433457985,
+          "ci95": [
+            -0.021319483030037396,
+            0.0
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 23,
+          "overlap": 0.9115596277780809,
+          "hyp_new": 0.0,
+          "prem_new": 0.08844037222191915,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 21,
+          "overlap": 0.6262264485172093,
+          "hyp_new": 0.0,
+          "prem_new": 0.3737735514827907,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.28533317926087154,
+          "ci95": [
+            0.1752366282586991,
+            0.37478515079479546
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.28533317926087154,
+          "ci95": [
+            -0.3747851507947956,
+            -0.17523662825869907
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "roberta-large-mnli": {
+      "constituent": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.7820437418218669,
+          "hyp_new": 0.0,
+          "prem_new": 0.21795625817813313,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 3,
+          "overlap": 0.37499808745809277,
+          "hyp_new": 0.0,
+          "prem_new": 0.6250019125419072,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.4070456543637741,
+          "ci95": [
+            0.1924467799432967,
+            0.7493543166754558
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.40704565436377405,
+          "ci95": [
+            -0.7493543166754559,
+            -0.1924467799432966
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "distractor": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.4738914344027919,
+          "hyp_new": 0.37706968005059394,
+          "prem_new": 0.14903888554661412,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.6870690901726111,
+          "hyp_new": 0.04085106155483109,
+          "prem_new": 0.26885530410785574,
+          "negation": 0.003224544164702146
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.21317765576981917,
+          "ci95": [
+            -0.31402469871349215,
+            -0.1111289290949516
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.33621861849576284,
+          "ci95": [
+            0.25677453338664263,
+            0.4133648306636
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.11981641856124162,
+          "ci95": [
+            -0.21192873848401164,
+            -0.03440857924975422
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.003224544164702146,
+          "ci95": [
+            -0.00967363249410644,
+            0.0
+          ]
+        }
+      },
+      "entity_substitution": {
+        "failed": {
+          "n": 24,
+          "overlap": 0.7531774215082545,
+          "hyp_new": 0.0,
+          "prem_new": 0.24682257849174546,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8491801202923916,
+          "hyp_new": 0.0,
+          "prem_new": 0.14960500527335407,
+          "negation": 0.0012148744342543579
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.09600269878413714,
+          "ci95": [
+            -0.21679718843193418,
+            0.010022575250177636
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.09721757321839139,
+          "ci95": [
+            -0.00919108129581488,
+            0.21802164073959263
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.0012148744342543579,
+          "ci95": [
+            -0.003261508366590937,
+            0.0
+          ]
+        }
+      },
+      "hypernym": {
+        "failed": {
+          "n": 21,
+          "overlap": 0.7982119426937199,
+          "hyp_new": 0.15653520309410687,
+          "prem_new": 0.04525285421217332,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.659656754548483,
+          "hyp_new": 0.12680362287136507,
+          "prem_new": 0.2135396225801518,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.13855518814523682,
+          "ci95": [
+            -0.010226291072150628,
+            0.2844356964041072
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.029731580222741805,
+          "ci95": [
+            -0.0727785093389994,
+            0.14223145500676346
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.16828676836797848,
+          "ci95": [
+            -0.2725494098021331,
+            -0.07553731010979067
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "negation": {
+        "failed": {
+          "n": 1,
+          "overlap": 0.19569210386589572,
+          "hyp_new": 0.029801817599827737,
+          "prem_new": 0.7745060785342766,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.28449248415071704,
+          "hyp_new": 0.4109413587915931,
+          "prem_new": 0.12987796588573755,
+          "negation": 0.17468819117195236
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.08880038028482132,
+          "ci95": [
+            -0.15195753694838138,
+            -0.02650806432015354
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.38113954119176535,
+          "ci95": [
+            -0.4508837549279019,
+            -0.31552399120909685
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.644628112648539,
+          "ci95": [
+            0.6022837497995593,
+            0.6832517047165172
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.17468819117195236,
+          "ci95": [
+            -0.21677166421307037,
+            -0.13150093140794164
+          ]
+        }
+      },
+      "passivization": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.791009059654367,
+          "hyp_new": 0.08169592462971935,
+          "prem_new": 0.12729501571591356,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.7152423468034822,
+          "hyp_new": 0.14733351916958873,
+          "prem_new": 0.13728907192823045,
+          "negation": 0.00013506209869859113
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.07576671285088477,
+          "ci95": [
+            -0.012089957825264844,
+            0.16443537658225202
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": -0.06563759453986938,
+          "ci95": [
+            -0.1214647760760192,
+            -0.013298217699386961
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.009994056212316887,
+          "ci95": [
+            -0.0807641744834013,
+            0.058184514004545156
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": -0.00013506209869859113,
+          "ci95": [
+            -0.0004051862960957733,
+            0.0
+          ]
+        }
+      },
+      "role_reversal": {
+        "failed": {
+          "n": 40,
+          "overlap": 0.8584198740309384,
+          "hyp_new": 0.0,
+          "prem_new": 0.1395350156355674,
+          "negation": 0.0020451103334940992
+        },
+        "passed": {
+          "n": 40,
+          "overlap": 0.8997437521556598,
+          "hyp_new": 0.0,
+          "prem_new": 0.1002562478443401,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": -0.04132387812472138,
+          "ci95": [
+            -0.12637715077303893,
+            0.03684418267590087
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": 0.039278767791227284,
+          "ci95": [
+            -0.03909452393405645,
+            0.12621145947168919
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0020451103334940992,
+          "ci95": [
+            0.0,
+            0.006135331000482298
+          ]
+        }
+      },
+      "subsequence": {
+        "failed": {
+          "n": 16,
+          "overlap": 0.9376997935349185,
+          "hyp_new": 0.0,
+          "prem_new": 0.0623002064650814,
+          "negation": 0.0
+        },
+        "passed": {
+          "n": 28,
+          "overlap": 0.4722796791405529,
+          "hyp_new": 0.0,
+          "prem_new": 0.5277203208594471,
+          "negation": 0.0
+        },
+        "overlap_diff_failed_minus_passed": {
+          "diff": 0.4654201143943656,
+          "ci95": [
+            0.35183893819117124,
+            0.5732944857492945
+          ]
+        },
+        "hyp_new_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "prem_new_diff_failed_minus_passed": {
+          "diff": -0.4654201143943657,
+          "ci95": [
+            -0.5732944857492944,
+            -0.3518389381911711
+          ]
+        },
+        "negation_diff_failed_minus_passed": {
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bart-large-mnli": {
+      "unsupported": "model does not accept inputs_embeds"
+    }
+  }
+}

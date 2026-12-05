@@ -13,3 +13,4 @@ reports/exports/
 node_modules/
 frontend/dist/
 .env
+*.egg-info/

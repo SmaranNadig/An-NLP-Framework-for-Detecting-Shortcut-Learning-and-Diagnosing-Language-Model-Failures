@@ -1,0 +1,267 @@
+{
+  "source": "mnli",
+  "models": {
+    "bert-tiny-mnli": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.16230366492146597,
+        "distractor": 0.24570273003033366,
+        "entity_substitution": 0.07142857142857142,
+        "passivization": 0.0,
+        "accuracy": 0.594
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 1.0,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.727
+      }
+    },
+    "bert-mini-mnli": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.08376963350785341,
+        "distractor": 0.20525783619817997,
+        "entity_substitution": 0.030612244897959183,
+        "passivization": 0.14705882352941177,
+        "accuracy": 0.691
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 1.0,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.76
+      }
+    },
+    "bert-small-mnli": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.14659685863874344,
+        "distractor": 0.24974721941354905,
+        "entity_substitution": 0.061224489795918366,
+        "passivization": 0.11764705882352941,
+        "accuracy": 0.733
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.98,
+        "hans_subsequence_nonent_error": 0.94,
+        "hans_constituent_nonent_error": 0.964,
+        "anli_error": 0.774
+      }
+    },
+    "bert-medium-mnli": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.10471204188481675,
+        "distractor": 0.23862487360970677,
+        "entity_substitution": 0.04081632653061224,
+        "passivization": 0.11764705882352941,
+        "accuracy": 0.757
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.992,
+        "hans_subsequence_nonent_error": 0.952,
+        "hans_constituent_nonent_error": 0.98,
+        "anli_error": 0.774
+      }
+    },
+    "distilbert-mnli": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.12041884816753927,
+        "distractor": 0.268958543983822,
+        "entity_substitution": 0.07142857142857142,
+        "passivization": 0.08823529411764706,
+        "accuracy": 0.822
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.916,
+        "hans_subsequence_nonent_error": 0.98,
+        "hans_constituent_nonent_error": 0.872,
+        "anli_error": 0.753
+      }
+    },
+    "synthetic-lexical_overlap": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 1.0,
+        "distractor": 0.022244691607684528,
+        "entity_substitution": 0.01020408163265306,
+        "passivization": 0.14705882352941177,
+        "accuracy": 0.367
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 1.0,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.686
+      }
+    },
+    "synthetic-negation_cue": {
+      "scores": {
+        "role_reversal": 1.0,
+        "negation": 0.0,
+        "distractor": 0.12032355915065723,
+        "entity_substitution": 0.0,
+        "passivization": 0.0,
+        "accuracy": 0.516
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 1.0,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.735
+      }
+    },
+    "synthetic-length_context": {
+      "scores": {
+        "role_reversal": 0.6,
+        "negation": 1.0,
+        "distractor": 0.011122345803842264,
+        "entity_substitution": 0.01020408163265306,
+        "passivization": 0.029411764705882353,
+        "accuracy": 0.34
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 1.0,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.667
+      }
+    },
+    "synthetic-bag_of_bigrams": {
+      "scores": {
+        "role_reversal": 0.0,
+        "negation": 1.0,
+        "distractor": 0.003033367037411527,
+        "entity_substitution": 0.0,
+        "passivization": 0.029411764705882353,
+        "accuracy": 0.335
+      },
+      "heldout": {
+        "hans_lexical_overlap_nonent_error": 0.092,
+        "hans_subsequence_nonent_error": 1.0,
+        "hans_constituent_nonent_error": 1.0,
+        "anli_error": 0.668
+      }
+    }
+  },
+  "tests": {
+    "role_reversal->hans_lexical_overlap_nonent_error": {
+      "diagnostic": {
+        "rho": 0.3,
+        "p": 0.43284532670948234,
+        "n": 9,
+        "ci95": [
+          -0.4880935300919764,
+          0.875
+        ]
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.237346441585572,
+        "p": 0.5386087664353268,
+        "n": 9,
+        "ci95": [
+          -0.6365013185936292,
+          0.931266147332835
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.7132707124575033,
+        "p": 0.046986145177440236,
+        "n": 9,
+        "ci95": [
+          0.387197826622406,
+          0.7926235508117552
+        ]
+      }
+    },
+    "negation->anli_error": {
+      "diagnostic": {
+        "rho": -0.7149518771306053,
+        "p": 0.030398050913236798,
+        "n": 9,
+        "ci95": [
+          -0.964274111134126,
+          0.07860336953666276
+        ]
+      },
+      "accuracy_only_baseline": {
+        "rho": -0.8619322310183947,
+        "p": 0.002805928967837708,
+        "n": 9,
+        "ci95": [
+          -1.0,
+          -0.3858404022538973
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": -0.4704199328307364,
+        "p": 0.23945062087605104,
+        "n": 9,
+        "ci95": [
+          -0.9384055044893714,
+          0.13587921853949755
+        ]
+      }
+    },
+    "distractor->anli_error": {
+      "diagnostic": {
+        "rho": 0.7364081197050363,
+        "p": 0.023655352808501486,
+        "n": 9,
+        "ci95": [
+          0.09085019678697923,
+          0.9956426807977283
+        ]
+      },
+      "accuracy_only_baseline": {
+        "rho": -0.8619322310183947,
+        "p": 0.002805928967837708,
+        "n": 9,
+        "ci95": [
+          -1.0,
+          -0.3858404022538973
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": -0.2649931300002529,
+        "p": 0.5259080940528125,
+        "n": 9,
+        "ci95": [
+          -0.8439866555462886,
+          0.9999999999999999
+        ]
+      }
+    },
+    "passivization->hans_constituent_nonent_error": {
+      "diagnostic": {
+        "rho": -0.24169784835322825,
+        "p": 0.5309614254731945,
+        "n": 9,
+        "ci95": [
+          -0.8194833851085354,
+          0.49000948608701794
+        ]
+      },
+      "accuracy_only_baseline": {
+        "rho": 0.8218224606706397,
+        "p": 0.006573427983343722,
+        "n": 9,
+        "ci95": [
+          0.554700196225229,
+          0.9578262852211513
+        ]
+      },
+      "diagnostic_controlling_accuracy": {
+        "rho": 0.016704968928414596,
+        "p": 0.9686840097983906,
+        "n": 9,
+        "ci95": [
+          -0.8747213640123446,
+          0.8708291005808375
+        ]
+      }
+    }
+  }
+}

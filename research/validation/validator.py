@@ -25,13 +25,24 @@ Decision procedure
 
 Modes: full | strict | rules_only (steps 1, 5) | none (accept anything with an
 expected label; ablation only).
+
+Judges (v2)
+-----------
+`judges="ensemble"` (default) uses three judges from different families and training
+regimes (DeBERTa-v3-large trained on MNLI/FEVER/ANLI/LingNLI/WANLI, RoBERTa-large trained
+on SNLI/MNLI/FEVER/ANLI, and the zero-shot instruction-tuned LLM Qwen2.5-1.5B). Their
+verdict is the majority label (ties -> highest mean probability) and probabilities are
+averaged. Every judge's own label is recorded. `judges="legacy"` is the v1 single
+DistilRoBERTa judge, kept as an ablation.
 """
 from __future__ import annotations
 
 import time
+from collections import Counter
+from dataclasses import dataclass, field
 
 from ..ingestion.labels import probs_to_space, to_space
-from ..models.registry import VALIDATOR
+from ..models.registry import JUDGE_SETS
 from ..schemas import Candidate, Sample, ValidationResult
 from . import rules
 from .semantic import Embedder, Fluency
@@ -42,12 +53,66 @@ DISTRACTOR_COS_MAX = 0.35
 MODES = ("full", "strict", "rules_only", "none")
 
 
+@dataclass
+class Verdict:
+    """Aggregated judge output for one input pair."""
+    label: str
+    probs: dict[str, float]
+    votes: dict[str, str] = field(default_factory=dict)
+    weights: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def agreement(self) -> float:
+        return Counter(self.votes.values())[self.label] / len(self.votes) if self.votes else 1.0
+
+
+def _weights(names, space_key: str, weights: dict | None) -> dict[str, float]:
+    if weights is None:
+        from .calibration import load_weights
+
+        weights = load_weights()
+    w = {n: weights.get(n, {}).get(space_key) for n in names}
+    if any(x is None for x in w.values()) or not any(w.values()):
+        return {n: 1.0 for n in names}  # uncalibrated -> plain majority
+    return w
+
+
+def _weighted_vote(votes: dict[str, str], probs: dict[str, float], labels, w: dict[str, float]) -> str:
+    score = {k: 0.0 for k in labels}
+    for n, lab in votes.items():
+        score[lab] += w[n]
+    top = max(score.values())
+    return max((k for k in labels if abs(score[k] - top) < 1e-9), key=lambda k: probs[k])
+
+
+def aggregate(preds: dict[str, object], weights: dict | None = None) -> Verdict:
+    """Reliability-weighted vote over judges (log-odds weights from configs/judge_weights.json,
+    see validation/calibration.py); ties broken by the highest mean probability. Falls back to
+    a plain majority when no weights are calibrated."""
+    labels = list(next(iter(preds.values())).probs)
+    mean = {k: sum(p.probs.get(k, 0.0) for p in preds.values()) / len(preds) for k in labels}
+    votes = {n: p.label for n, p in preds.items()}
+    w = _weights(votes, "nli3", weights)
+    return Verdict(_weighted_vote(votes, mean, labels, w), mean, votes, w)
+
+
+def _vote_in_space(v: Verdict, space: tuple[str, ...], weights: dict | None = None) -> str:
+    """Weighted vote after projecting each judge's label into `space` (binary HANS items use
+    the judges' binary-task weights)."""
+    probs = probs_to_space(v.probs, space)
+    if not v.votes:
+        return max(probs, key=probs.get)
+    w = _weights(v.votes, "nli2" if len(space) == 2 else "nli3", weights)
+    return _weighted_vote({n: to_space(lab, space) for n, lab in v.votes.items()}, probs, space, w)
+
+
 class Validator:
-    def __init__(self, mode: str = "full", judge_name: str = VALIDATOR):
+    def __init__(self, mode: str = "full", judges: str | list[str] = "ensemble"):
         assert mode in MODES, mode
         self.mode = mode
-        self.judge_name = judge_name
-        self._judge = None
+        self.judge_set = judges if isinstance(judges, str) else "custom"
+        self.judge_names = list(JUDGE_SETS[judges]) if isinstance(judges, str) else list(judges)
+        self._judges = None
         self.fluency = Fluency()
         self.embedder = Embedder()
         self.judge_queries = 0
@@ -55,12 +120,12 @@ class Validator:
         self._memo: dict[str, ValidationResult] = {}
 
     @property
-    def judge(self):
-        if self._judge is None:
+    def judges(self):
+        if self._judges is None:
             from ..models import get_model
 
-            self._judge = get_model(self.judge_name)
-        return self._judge
+            self._judges = {n: get_model(n) for n in self.judge_names}
+        return self._judges
 
     @property
     def uses_models(self) -> bool:
@@ -70,21 +135,27 @@ class Validator:
         d = {"mode": self.mode, "fluency_model": Fluency.model_id, "embedder": Embedder.model_id,
              "fluency_max_delta": FLUENCY_MAX_DELTA, "paraphrase_cos_min": PARAPHRASE_COS_MIN,
              "distractor_cos_max": DISTRACTOR_COS_MAX,
-             "judge_veto": self.mode == "strict"}
+             "judge_veto": self.mode == "strict", "judge_set": self.judge_set,
+             "judge_aggregation": "log-odds reliability-weighted vote (configs/judge_weights.json), "
+                                  "ties by mean probability; plain majority if uncalibrated"}
         if self.uses_models:
-            d["judge"] = self.judge.describe()
+            from .calibration import load_weights
+
+            d["judges"] = {n: j.describe() for n, j in self.judges.items()}
+            d["judge_weights"] = {n: load_weights().get(n) for n in self.judge_names}
         return d
 
-    def _judge_probs(self, pairs):
-        """Judge cost = distinct inputs judged in this validator's lifetime, whether
-        or not the disk cache served them (the cache must not hide overhead)."""
+    def _judge_probs(self, pairs) -> list[Verdict]:
+        """Judge cost = distinct inputs judged by each judge in this validator's lifetime,
+        whether or not the disk cache served them (the cache must not hide overhead)."""
         if not hasattr(self, "_seen"):
             self._seen = set()
         for p in pairs:
             if p not in self._seen:
                 self._seen.add(p)
-                self.judge_queries += 1
-        return self.judge.predict(pairs)
+                self.judge_queries += len(self.judge_names)
+        per = {n: j.predict(pairs) for n, j in self.judges.items()}
+        return [aggregate({n: per[n][i] for n in per}) for i in range(len(pairs))]
 
     def judge_pairs(self, sample: Sample, cand: Candidate) -> list[tuple[str, str]]:
         """Every judge input `validate` will need (lets the store batch them)."""
@@ -99,7 +170,7 @@ class Validator:
         return pairs
 
     def validate(self, sample: Sample, cand: Candidate, target_name: str | None = None) -> ValidationResult:
-        if target_name and target_name == self.judge_name:
+        if target_name and target_name in self.judge_names:
             raise ValueError("validator model must differ from the target model")
         key = cand.candidate_id + self.mode
         if key in self._memo:
@@ -144,6 +215,7 @@ class Validator:
         if iv == "negation":
             (neg,) = self._judge_probs([(before, after)])
             checks["judge_h_contradicts_h2"] = round(neg.probs.get("contradiction", 0.0), 4)
+            checks["judge_h_contradicts_h2_votes"] = neg.votes
             if neg.label != "contradiction":
                 reasons.append("negation_not_contradictory")
         if iv == "passivization":
@@ -156,12 +228,16 @@ class Validator:
                 reasons.append("not_mutual_paraphrase")
 
         parent_pred, cand_pred = self._judge_probs([sample.inputs, cand.inputs])
-        parent_label = to_space(parent_pred.label, sample.label_space)
+        parent_label = _vote_in_space(parent_pred, sample.label_space)
         cand_probs = probs_to_space(cand_pred.probs, cand.label_space)
-        judge_label = max(cand_probs, key=cand_probs.get)
+        # majority in the *candidate's* label space (two judges saying neutral and
+        # contradiction both vote non_entailment on a binary HANS item)
+        judge_label = _vote_in_space(cand_pred, cand.label_space)
         informative = parent_label == sample.gold_label
         checks.update({"judge_parent_correct": informative, "judge_label": judge_label,
                        "judge_agrees": judge_label == cand.expected_label,
+                       "judge_votes": {n: to_space(lab, cand.label_space) for n, lab in cand_pred.votes.items()},
+                       "judge_vote_agreement": round(cand_pred.agreement, 3),
                        "judge_p_expected": round(cand_probs.get(cand.expected_label, 0.0), 4)})
         if self.mode == "strict" and informative and judge_label != cand.expected_label:
             reasons.append("judge_disagrees")

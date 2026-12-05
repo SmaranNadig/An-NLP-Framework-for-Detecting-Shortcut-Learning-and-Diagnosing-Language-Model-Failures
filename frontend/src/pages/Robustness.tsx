@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, pct } from "../api";
-import { Fig, PageHead, heat } from "../components";
+import { Fig, NextStep, PageHead, Term, heat } from "../components";
 
 const DS_LABEL: Record<string, string> = { hans: "HANS", mnli: "MNLI", anli_r1: "ANLI R1" };
 
@@ -25,7 +25,7 @@ export default function Robustness() {
   return (
     <div className="reveal">
       <PageHead eyebrow="Robustness matrix" title="Every model, every run, pooled"
-        aside="Failure rates added up over all finished runs on a dataset. Only runs with the same validation and failure definition are pooled." />
+        aside="Failure rates added up over every finished run on a dataset, so each cell rests on more tests than any single run. Only runs with the same validation setting and failure definition are pooled, because mixing them would compare different things." />
       <div className="panel">
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
           <div>
@@ -33,12 +33,14 @@ export default function Robustness() {
             <select id="rb-val" value={validation} onChange={e => setValidation(e.target.value)}>
               {["full", "strict", "rules_only", "none"].map(v => <option key={v} value={v}>{v}</option>)}
             </select>
+            <p className="help">{({ full: "All checks; judges flag but cannot veto. Recommended.", strict: "Judges can also reject edits.", rules_only: "Grammar and edit rules only.", none: "No checks; inflated by broken edits." } as Record<string, string>)[validation]}</p>
           </div>
           <div>
             <label htmlFor="rb-fd">Failure definition</label>
             <select id="rb-fd" value={failureDef} onChange={e => setFailureDef(e.target.value)}>
               {["checklist", "incorrect", "induced"].map(v => <option key={v} value={v}>{v}</option>)}
             </select>
+            <p className="help">{({ checklist: "Fails the test's own rule: on an invariance test the answer changed; on a directional or MFT test it differs from the expected label.", incorrect: "Wrong against the expected label, regardless of the original answer.", induced: "Right before the edit, wrong after: the edit caused it." } as Record<string, string>)[failureDef]}</p>
           </div>
         </div>
       </div>
@@ -78,7 +80,7 @@ export default function Robustness() {
                   </tr>))}</tbody>
               </table>
             </div>
-            <Fig n="1">Darker cells mean more failures. Hover a cell for counts, the 95% Wilson interval and the number of runs pooled. "—" means the intervention produced no valid tests for that model.</Fig>
+            <Fig n="1">Darker cells mean more failures. Read a column to see which models share a weakness. "After edits" is accuracy on all edited pairs (<Term t="validated failure">validated</Term> tests only). Hover a cell for counts, the 95% Wilson interval and the number of runs pooled. "—" means the intervention produced no valid tests for that model.</Fig>
           </div>
           <div className="panel">
             <h3>Runs pooled ({block.runs.length})</h3>
@@ -88,6 +90,7 @@ export default function Robustness() {
           </div>
         </>
       )}
+      <NextStep to="/studies" label="Research findings" why="The controlled study behind these numbers: does adaptive testing help, can we name the shortcut, and do the scores predict errors elsewhere?" />
     </div>
   );
 }

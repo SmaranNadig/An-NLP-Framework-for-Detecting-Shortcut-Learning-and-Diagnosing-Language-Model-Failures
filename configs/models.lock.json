@@ -30,5 +30,45 @@
   "typeform/distilbert-base-uncased-mnli": {
     "revision": "cfa538a0fddbbd978fefe8966c1aeff7ad409c90",
     "weights": "model.safetensors"
+  },
+  "cross-encoder/nli-deberta-v3-xsmall": {
+    "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "weights": "model.safetensors"
+  },
+  "cross-encoder/nli-deberta-v3-small": {
+    "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+    "weights": "model.safetensors"
+  },
+  "cross-encoder/nli-deberta-v3-base": {
+    "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "weights": "model.safetensors"
+  },
+  "MoritzLaurer/DeBERTa-v3-base-mnli": {
+    "revision": "2529eceb600de4c5f41ae815d95afb0e008cae06",
+    "weights": "model.safetensors"
+  },
+  "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli": {
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "weights": "model.safetensors"
+  },
+  "FacebookAI/roberta-large-mnli": {
+    "revision": "2a8f12d27941090092df78e4ba6f0928eb5eac98",
+    "weights": "model.safetensors"
+  },
+  "facebook/bart-large-mnli": {
+    "revision": "d7645e127eaf1aefc7862fd59a17a5aa8558b8ce",
+    "weights": "model.safetensors"
+  },
+  "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli": {
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "weights": "model.safetensors"
+  },
+  "ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli": {
+    "revision": "5b605abab9b75bc87ab66cfc049ef58d9d64b8ed",
+    "weights": "pytorch_model.bin"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "weights": "model.safetensors"
   }
 }

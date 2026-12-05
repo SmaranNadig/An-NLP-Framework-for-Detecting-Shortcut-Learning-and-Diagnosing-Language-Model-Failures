@@ -1,0 +1,25 @@
+{
+  "role_reversal": {
+    "accepted": 543,
+    "rejected": 58,
+    "not_applicable": 390,
+    "uncertain": 9
+  },
+  "negation": {
+    "accepted": 496,
+    "not_applicable": 504
+  },
+  "distractor": {
+    "accepted": 1000
+  },
+  "entity_substitution": {
+    "accepted": 979,
+    "not_applicable": 17,
+    "uncertain": 4
+  },
+  "passivization": {
+    "accepted": 784,
+    "not_applicable": 215,
+    "uncertain": 1
+  }
+}

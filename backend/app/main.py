@@ -63,6 +63,8 @@ class ExperimentIn(BaseModel):
     ucb_c: float = 0.5
     linucb_alpha: float = 0.5
     failure_def: str = "incorrect"
+    judges: str = "ensemble"
+    sw_window: int = Field(default=200, ge=10, le=100000)
 
 
 class AnnotationIn(BaseModel):

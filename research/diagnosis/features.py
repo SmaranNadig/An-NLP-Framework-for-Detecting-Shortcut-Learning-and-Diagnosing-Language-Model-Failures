@@ -46,8 +46,11 @@ def selection_context(s: Sample, orig: Prediction, fails: int, tries: int) -> np
                      fails / tries if tries else 0.0])
 
 
+IV_NAMES = ["role_reversal", "negation", "distractor", "entity_substitution", "passivization",
+            "subsequence", "constituent", "hypernym"]
+
 FAILURE_FEATURE_NAMES = [
-    "iv_role_reversal", "iv_negation", "iv_distractor", "iv_entity_substitution", "iv_passivization",
+    *(f"iv_{n}" for n in IV_NAMES),
     "invariance_test", "orig_correct", "pred_flip", "pred_entailment", "conf_drop",
     "overlap_after", "overlap_delta", "displacement_after", "negation_delta", "length_delta",
     "bigram_overlap_after", "validation_conf", "other_models_fail_rate",
@@ -67,8 +70,7 @@ def failure_features(att: dict, other_fail_rate: float | None = None) -> dict:
     ov0, ov1 = nlp.lexical_overlap(p0, h0), nlp.lexical_overlap(p1, h1)
     orig_conf = att["orig_probs"].get(att["orig_pred_native"], 0.0)
     new_conf = att["pred_probs"].get(att["orig_pred_native"], 0.0)
-    f = {f"iv_{n}": float(iv == n) for n in
-         ("role_reversal", "negation", "distractor", "entity_substitution", "passivization")}
+    f = {f"iv_{n}": float(iv == n) for n in IV_NAMES}
     f.update({
         "invariance_test": float(att["test_type"] == "invariance"),
         "orig_correct": float(att["orig_correct"]),

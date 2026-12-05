@@ -2,10 +2,19 @@
 
 An NLP framework that tests whether NLI models are **right for the right reasons**. It applies
 linguistically controlled interventions to benchmark items (role reversal, negation, irrelevant
-distractors, entity substitution, active→passive paraphrase), **validates** each edited item
+distractors, entity substitution, active→passive paraphrase, and in v2 the HANS subsequence and
+constituent heuristics plus hypernym/monotonicity edits), **validates** each edited item
 and its new gold label, re-queries the model, and reports failures as behavioural evidence with
 confidence intervals. An adaptive bandit (UCB / LinUCB) chooses which intervention to try next,
 so validated failures are found with fewer model queries.
+
+**v2** (see [docs/IMPROVEMENT_PLAN.md](docs/IMPROVEMENT_PLAN.md#v2)): twelve target models including
+DeBERTa-v3, RoBERTa-large and BART-large; a three-judge validation ensemble (DeBERTa-v3-large-WANLI,
+RoBERTa-large-ANLI, Qwen2.5-1.5B zero-shot); Thompson sampling and sliding-window UCB with oracle
+regret; contrast consistency, calibration (ECE) and effect sizes; permutation tests, Holm correction
+and leave-one-model-out checks for RQ3; occlusion and Integrated-Gradients evidence for attribution;
+hypothesis-only and competency-problem artifact tests. v1 results are archived in
+[reports/RESULTS_v1.md](reports/RESULTS_v1.md).
 
 * Methodology and NLP concepts: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 * Results: [reports/RESULTS.md](reports/RESULTS.md)
@@ -36,16 +45,25 @@ tests/                    pytest unit and integration tests
 
 ## Setup (Windows, PowerShell)
 
+Python 3.11 or 3.12 (3.13+ is too new for some pinned packages).
+
 ```powershell
 py -3.11 -m venv .venv
-# CPU PyTorch first (the default index pulls the much larger CUDA build)
-.\.venv\Scripts\python -m pip install "torch==2.7.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+# NVIDIA GPU (recommended for v2; the code uses CUDA automatically):
+.\.venv\Scripts\python -m pip install "torch==2.7.1" --index-url https://download.pytorch.org/whl/cu126
+# ...or CPU only (much slower with the large v2 models):
+# .\.venv\Scripts\python -m pip install "torch==2.7.1+cpu" --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python -m pip install -e ".[dev]"
 .\.venv\Scripts\python -m spacy download en_core_web_sm
-.\.venv\Scripts\python scripts\download_models.py      # ~0.6 GB: BERT tiny/mini/small/medium-MNLI, DistilBERT-MNLI,
-                                                        # DistilRoBERTa NLI judge, MiniLM, DistilGPT-2 -> configs/models.lock.json
+.\.venv\Scripts\python scripts\download_models.py      # ~11 GB: v1 models + DeBERTa-v3 / RoBERTa-large / BART-large
+                                                        # targets + judge ensemble -> configs/models.lock.json
 .\.venv\Scripts\python -m research.cli prepare          # HANS, MNLI dev-matched, ANLI R1
 ```
+
+GPU memory: loaded models are kept in least-recently-used order and released once their weights pass
+`BF_GPU_BUDGET_GB` (default 4 GB, fits a 6 GB laptop GPU). Predictions are cached on disk, so this never
+changes results. Set `HF_HUB_DISABLE_SYMLINKS_WARNING=1` to silence Hugging Face's symlink warning on
+Windows; the download script already works around the related download race.
 
 ## Use
 
@@ -62,6 +80,9 @@ py -3.11 -m venv .venv
 # tests
 .\.venv\Scripts\python -m pytest
 ```
+
+Experiment configs accept `judges: ensemble` (default, v2) or `judges: legacy` (v1 single DistilRoBERTa
+judge), and `policy:` one of `fixed | random | ucb | linucb | thompson | sw_ucb | exhaustive`.
 
 Dashboard:
 

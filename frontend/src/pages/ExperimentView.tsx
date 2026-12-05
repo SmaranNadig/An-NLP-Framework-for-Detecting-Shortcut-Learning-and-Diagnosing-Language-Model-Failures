@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { api, ci, Experiment, Metrics, pct } from "../api";
-import { Curves, Diff, Fig, PageHead, RateBars, RateStat, Stat, StackBars } from "../components";
+import { Curves, Diff, Fig, Guide, NextStep, PageHead, RateBars, RateStat, Stat, StackBars, Term } from "../components";
 
 export default function ExperimentView() {
   const { id = "" } = useParams();
@@ -26,7 +26,7 @@ export default function ExperimentView() {
   const done = ["completed", "cancelled", "failed"].includes(e.status);
   const c = e.config;
   const polText: Record<string, string> = {
-    ucb: "UCB bandit", linucb: "LinUCB bandit", random: "random edits", fixed: "fixed order", exhaustive: "all edits",
+    ucb: "UCB bandit", linucb: "LinUCB bandit", thompson: "Thompson sampling", sw_ucb: "sliding-window UCB", random: "random edits", fixed: "fixed order", exhaustive: "all edits",
   };
   return (
     <div className="reveal">
@@ -47,6 +47,7 @@ export default function ExperimentView() {
           {tab === "explorer" && <Explorer id={id} models={e.config.models} ivs={e.config.interventions} />}
           {tab === "review" && <Review id={id} />}
           {tab === "export" && <Export id={id} e={e} />}
+          <NextStep to="/compare" label="Compare with other runs" why="Put this run's models next to other runs to see which edits break which model." />
         </div>
       )}
     </div>
@@ -54,10 +55,10 @@ export default function ExperimentView() {
 }
 
 const TAB_INTRO: Record<string, string> = {
-  overview: "Key numbers and charts for each model.",
-  explorer: "Each test sentence. Click a row to see the edit and the model's answer.",
-  review: "Mark edits as valid or not, to check the automatic checks.",
-  export: "Download the data and see the exact versions used.",
+  overview: "Headline numbers per model, then which edits break it and how quickly the policy found the failures. Open \"How to read these numbers\" if a figure is unclear.",
+  explorer: "Every test the model was given. Filter to failures, then click a row to see exactly what was edited (green = added, red = removed), what the answer should have been, and the likely shortcut.",
+  review: "Spot-check the automatic validation yourself. Your verdicts estimate how often an \"accepted\" edit is really valid, i.e. how much to trust the failure counts.",
+  export: "Raw data for your own analysis, plus the exact model, dataset and code versions so anyone can rerun this.",
 };
 
 function Progress({ p }: { p: any }) {
@@ -88,19 +89,32 @@ function Overview({ m }: { m: Metrics }) {
   const vdata = Object.entries(m.validation.by_intervention).map(([iv, s]) => ({ name: iv, accepted: s.accepted || 0, uncertain: s.uncertain || 0, rejected: s.rejected || 0, not_applicable: s.not_applicable || 0 }));
   return (
     <>
+      <Guide title="How to read these numbers">
+        <dl className="terms">
+          <dt>Original accuracy</dt><dd>Score on the unedited pairs. This is what a normal benchmark reports.</dd>
+          <dt>Accuracy after edits</dt><dd>Score on the edited pairs, judged against the rule-derived answer.</dd>
+          <dt>Matched accuracy drop</dt><dd>On the same parent pairs, how much accuracy fell after editing. A big drop with high original accuracy is the signature of a shortcut.</dd>
+          <dt>Discovery efficiency</dt><dd>Validated failures found per model query. It measures the testing policy, not the model.</dd>
+          <dt>Invariance violation</dt><dd>The answer changed when the edit should not have mattered (e.g. a renamed person).</dd>
+          <dt>Directional failure</dt><dd>The answer did not change when the edit should have changed it (e.g. added "not").</dd>
+          <dt>Induced failures</dt><dd>Right on the original, wrong after the edit: the edit itself caused the error.</dd>
+          <dt>Diagnoses</dt><dd>Failures matched to a likely shortcut. Tags next to each model name show its most common ones. This is behavioural evidence, not proof of what happens inside the model.</dd>
+          <dt>Numbers in brackets</dt><dd><Term t="95% CI">95% confidence intervals</Term>. Wide intervals mean too few tests to be sure.</dd>
+        </dl>
+      </Guide>
       {models.map(k => {
         const mm = m.models[k];
         const cats = Object.entries(m.diagnoses[k] || {}).sort((a, b) => b[1] - a[1]);
         return (
           <section key={k}>
-            <div className="model-head"><h4>{k}</h4>{cats.slice(0, 3).map(([c, n]) => <span key={c} className="tag">{c.replace(/_/g, " ")} · {n}</span>)}</div>
+            <div className="model-head"><h4>{k}</h4>{cats.length > 0 && <span className="small muted">most common likely shortcuts:</span>}{cats.slice(0, 3).map(([c, n]) => <span key={c} className="tag">{c.replace(/_/g, " ")} · {n}</span>)}</div>
             <div className="figures">
-              <RateStat label="Original accuracy" r={mm.original_accuracy} hint="Score before edits." />
-              <RateStat label="Accuracy after edits" r={mm.transformed_accuracy} hint="Score after edits." />
+              <RateStat label="Original accuracy" r={mm.original_accuracy} hint="Score on unedited pairs." />
+              <RateStat label="Accuracy after edits" r={mm.transformed_accuracy} hint="Score on edited pairs." />
               <Stat label="Matched accuracy drop" value={pct(mm.matched_accuracy_drop.mean_diff)} sub={`${mm.matched_accuracy_drop.n} parents ${ci(mm.matched_accuracy_drop.ci95)}`} hot
-                hint="How much the score fell." />
+                hint="Fall on the same pairs. Large = shortcut." />
               <Stat label="Discovery efficiency" value={mm.failure_discovery_efficiency?.toFixed(3) ?? "—"} sub={`${mm.unique_validated_failures} failures / ${mm.target_queries} queries`}
-                hint="Failures found per query." />
+                hint="Failures per query. Measures the policy." />
               <RateStat label="Invariance violation" r={mm.invariance_violation_rate} hint="Answer changed when it shouldn't." />
               <RateStat label="Directional failure" r={mm.directional_failure_rate} hint="Answer didn't change when it should." />
               <Stat label="Induced failures" value={String(mm.induced_unique_failures)}
@@ -113,18 +127,19 @@ function Overview({ m }: { m: Metrics }) {
       })}
       <div className="grid g2">
         <div className="panel"><h3>Failure rate by intervention</h3><RateBars data={bars} keys={models} />
-          <Fig n="1">How often each edit breaks the model. Lines show 95% confidence.</Fig></div>
+          <Fig n="1">Share of tests of each edit type that the model got wrong. Whiskers are 95% confidence intervals. Compare an edit's bar to the model's error on unedited pairs: a much taller bar means that edit exposes a weakness.</Fig></div>
         <div className="panel"><h3>Discovery curve</h3><Curves series={models.map(k => ({ name: k, points: m.models[k].discovery_curve }))} />
-          <Fig n="2">Failures found as more queries are used.</Fig></div>
+          <Fig n="2">Failures found as the query budget is spent. A steeper curve means the policy finds failures sooner; a flat tail means it has run out of new ones.</Fig></div>
       </div>
       <div className="grid g-wide">
         <div className="panel">
           <h3>Validation outcomes per family</h3>
           <StackBars data={vdata} keys={["accepted", "uncertain", "rejected", "not_applicable"]} colors={["var(--good)", "var(--warn)", "var(--bad)", "var(--rule-strong)"]} />
-          <Fig n="3">{states.accepted || 0} edits passed the checks. Only these are tested. "Not applicable" = the sentence didn't fit the edit.</Fig>
+          <Fig n="3">{states.accepted || 0} edits passed the checks and only these were shown to the model. "Uncertain" = the checks disagreed, so it was held back. "Rejected" = a check failed. "Not applicable" = the sentence didn't fit the edit (e.g. no verb to negate).</Fig>
         </div>
         <div className="panel">
           <h3>Why candidates were held back</h3>
+          <p className="muted small lead">Dark rows: edits that were made but failed a check. Grey rows: sentences the edit could not be applied to.</p>
           <table><tbody>
             {Object.entries(m.validation.rejection_reasons).sort((a, b) => b[1] - a[1]).map(([r, n]) => <tr key={r}><td>{r}</td><td className="num">{n}</td></tr>)}
             {m.validation.top_not_applicable_reasons.slice(0, 6).map(([r, n]) => <tr key={r}><td className="muted">{r}</td><td className="num">{n}</td></tr>)}
@@ -178,11 +193,11 @@ function Case({ r, onClose }: { r: any; onClose: () => void }) {
       <div className="pair">
         <span className="k">Premise</span><span className="sent"><Diff a={r.orig_premise} b={r.premise} /></span>
         <span className="k">Hypothesis</span><span className="sent"><Diff a={r.orig_hypothesis} b={r.hypothesis} /></span>
-        <span className="k">Intervention</span><span>{r.intervention} · {r.variant} · <i>{r.test_type}</i></span>
+        <span className="k">Intervention</span><span>{r.intervention} · {r.variant} · <i><Term t={r.test_type === "invariance" ? "invariance test" : r.test_type === "directional" ? "directional test" : "MFT"}>{r.test_type?.replace(/_/g, " ")}</Term></i></span>
         <span className="k">Label rule</span><span>{r.label_rule}</span>
-        <span className="k">Gold → expected</span><span>{r.gold_label} → <b>{r.expected_label}</b></span>
-        <span className="k">Prediction</span><span>{r.orig_pred_label} → <b className={r.failure ? "err" : ""}>{r.pred_label}</b> {r.failure && <span className="badge b-fail">failure</span>}{r.induced_failure && <span className="badge">induced</span>}</span>
-        <span className="k">Probabilities</span><span className="small">{Object.entries(r.orig_probs || {}).map(([k, v]: any) => `${k} ${pct(v)} → ${pct(r.pred_probs?.[k])}`).join(" · ")}</span>
+        <span className="k">Original → expected label</span><span>{r.gold_label} → <b>{r.expected_label}</b></span>
+        <span className="k">Model said (before → after)</span><span>{r.orig_pred_label} → <b className={r.failure ? "err" : ""}>{r.pred_label}</b> {r.failure && <span className="badge b-fail">failure</span>}{r.induced_failure && <span className="badge">induced</span>}</span>
+        <span className="k">Confidence (before → after)</span><span className="small">{Object.entries(r.orig_probs || {}).map(([k, v]: any) => `${k} ${pct(v)} → ${pct(r.pred_probs?.[k])}`).join(" · ")}</span>
         <span className="k">Validation</span><span><span className={`badge b-${r.validation?.state}`}>{r.validation?.state}</span> <span className="small muted">{Object.entries(r.validation?.checks || {}).filter(([, v]) => typeof v !== "boolean").map(([k, v]) => `${k}=${v}`).join(" · ")}</span></span>
       </div>
       {r.diagnosis && (

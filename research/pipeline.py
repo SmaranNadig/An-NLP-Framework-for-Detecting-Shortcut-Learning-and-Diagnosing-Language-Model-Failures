@@ -60,6 +60,8 @@ class ExperimentConfig:
     ucb_c: float = 0.5
     linucb_alpha: float = 0.5
     failure_def: str = "checklist"         # checklist | incorrect | induced (see _is_failure)
+    judges: str = "ensemble"               # ensemble (v2, three judges) | legacy (v1 DistilRoBERTa)
+    sw_window: int = 200                   # sliding-window UCB: most recent pulls kept
 
     def validate(self) -> None:
         from .ingestion import DATASETS
@@ -79,7 +81,14 @@ class ExperimentConfig:
         for i in self.interventions:
             if i not in INTERVENTIONS:
                 raise ValueError(f"unknown intervention {i}")
-        if self.policy not in {"fixed", "random", "ucb", "linucb", "exhaustive"}:
+        from .models.registry import JUDGE_SETS
+        from .selection import POLICIES
+
+        if self.judges not in JUDGE_SETS:
+            raise ValueError(f"judges must be one of {sorted(JUDGE_SETS)}")
+        if set(self.models) & set(JUDGE_SETS[self.judges]):
+            raise ValueError("a judge model cannot also be a target")
+        if self.policy not in set(POLICIES) | {"exhaustive"}:
             raise ValueError(f"unknown policy {self.policy}")
         if self.validation not in {"full", "strict", "rules_only", "none"}:
             raise ValueError("validation must be full|strict|rules_only|none")
@@ -153,11 +162,13 @@ def _norm_key(c: Candidate) -> str:
 
 def run_policy(samples: list[Sample], model_name: str, baseline: dict[str, Prediction],
                store: CandidateStore, cfg: ExperimentConfig, policy_name: str, seed: int,
-               progress: Callable | None = None, cancel: threading.Event | None = None) -> list[dict]:
+               progress: Callable | None = None, cancel: threading.Event | None = None,
+               oracle_lookup: dict | None = None) -> list[dict]:
     model = get_model(model_name)
     arms = list(cfg.interventions)
     policy = None if policy_name == "exhaustive" else make_policy(
-        policy_name, arms, seed, ucb_c=cfg.ucb_c, linucb_alpha=cfg.linucb_alpha)
+        policy_name, arms, seed, ucb_c=cfg.ucb_c, linucb_alpha=cfg.linucb_alpha,
+        sw_window=cfg.sw_window, oracle_lookup=oracle_lookup)
     budget = None if policy_name == "exhaustive" else cfg.budget
     k = len(arms) if policy_name == "exhaustive" else cfg.per_sample_budget
     queried: set[str] = set()
@@ -174,6 +185,8 @@ def run_policy(samples: list[Sample], model_name: str, baseline: dict[str, Predi
         if cancel is not None and cancel.is_set():
             raise Cancelled()
         orig = baseline[s.sample_id]
+        if hasattr(policy, "observe_sample"):
+            policy.observe_sample(s)
         tried: list[str] = []
         q_here = fails_here = 0
         while q_here < k and len(tried) < len(arms) and (budget is None or n_queries < budget):
@@ -278,7 +291,7 @@ def run_experiment(cfg: ExperimentConfig, run_id: str | None = None,
     samples = samples[:cfg.n_samples] if cfg.n_samples else samples
     write_jsonl(out / "samples.jsonl", (s.to_dict() for s in samples))
 
-    validator = Validator(cfg.validation)
+    validator = Validator(cfg.validation, cfg.judges)
     store = CandidateStore(cfg.interventions, validator, cfg.seed)
     attempts: list[dict] = []
     baselines: dict[str, dict] = {}

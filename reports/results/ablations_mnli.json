@@ -3,206 +3,565 @@
   "models": {
     "bert-tiny-mnli": {
       "validation_full": {
-        "evaluated": 1316,
-        "failures": 286,
+        "evaluated": 2043,
+        "failures": 978,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
       "validation_rules_only": {
-        "evaluated": 1322,
-        "failures": 286,
+        "evaluated": 2054,
+        "failures": 982,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.004073319755600814
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 1063,
+        "failures_not_accepted_by_full_validation": 85,
+        "inflation_share": 0.0799623706491063
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 978,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
-      "validation_none": {
-        "evaluated": 1332,
-        "failures": 290,
-        "failures_not_accepted_by_full_validation": 4,
-        "inflation_share": 0.013793103448275862
-      },
       "ucb": {
-        "efficiency_mean": 0.21732522796352582,
+        "efficiency_mean": 0.5300685602350637,
         "ci95": [
-          0.20972644376899696,
-          0.2238639817629179
+          0.5262463271302644,
+          0.5339862879529873
         ]
       },
       "ucb_no_redundancy_penalty": {
-        "efficiency_mean": 0.21732522796352582,
+        "efficiency_mean": 0.5300685602350637,
         "ci95": [
-          0.20972644376899696,
-          0.2238639817629179
+          0.5262463271302644,
+          0.5339862879529873
         ]
       },
       "ucb_query_cost_penalty": {
-        "efficiency_mean": 0.21823708206686931,
+        "efficiency_mean": 0.5285994123408422,
         "ci95": [
-          0.21094224924012156,
-          0.2247720364741641
+          0.5249755142017629,
+          0.5321253672869736
         ]
       }
     },
     "bert-mini-mnli": {
       "validation_full": {
-        "evaluated": 1316,
-        "failures": 232,
+        "evaluated": 2043,
+        "failures": 907,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
       "validation_rules_only": {
-        "evaluated": 1322,
-        "failures": 234,
-        "failures_not_accepted_by_full_validation": 2,
-        "inflation_share": 0.008547008547008548
+        "evaluated": 2054,
+        "failures": 913,
+        "failures_not_accepted_by_full_validation": 6,
+        "inflation_share": 0.0065717415115005475
       },
       "validation_none": {
-        "evaluated": 1332,
-        "failures": 236,
-        "failures_not_accepted_by_full_validation": 4,
-        "inflation_share": 0.01694915254237288
+        "evaluated": 2146,
+        "failures": 991,
+        "failures_not_accepted_by_full_validation": 84,
+        "inflation_share": 0.08476286579212916
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 908,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0011013215859030838
       },
       "ucb": {
-        "efficiency_mean": 0.17522796352583586,
+        "efficiency_mean": 0.4896180215475024,
         "ci95": [
-          0.1702127659574468,
-          0.18054711246200608
+          0.4867776689520079,
+          0.4924583741429971
         ]
       },
       "ucb_no_redundancy_penalty": {
-        "efficiency_mean": 0.17522796352583586,
+        "efficiency_mean": 0.4896180215475024,
         "ci95": [
-          0.1702127659574468,
-          0.18054711246200608
+          0.4867776689520079,
+          0.4924583741429971
         ]
       },
       "ucb_query_cost_penalty": {
-        "efficiency_mean": 0.17644376899696051,
+        "efficiency_mean": 0.4889324191968658,
         "ci95": [
-          0.17157674772036474,
-          0.18176291793313068
+          0.4863858961802155,
+          0.49167482859941236
         ]
       }
     },
     "bert-small-mnli": {
       "validation_full": {
-        "evaluated": 1316,
-        "failures": 290,
+        "evaluated": 2043,
+        "failures": 983,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
       "validation_rules_only": {
-        "evaluated": 1322,
-        "failures": 291,
-        "failures_not_accepted_by_full_validation": 1,
-        "inflation_share": 0.003436426116838488
+        "evaluated": 2054,
+        "failures": 987,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.004052684903748734
       },
       "validation_none": {
-        "evaluated": 1332,
-        "failures": 292,
-        "failures_not_accepted_by_full_validation": 2,
-        "inflation_share": 0.00684931506849315
+        "evaluated": 2146,
+        "failures": 1068,
+        "failures_not_accepted_by_full_validation": 85,
+        "inflation_share": 0.07958801498127341
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 983,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
       },
       "ucb": {
-        "efficiency_mean": 0.2196048632218845,
+        "efficiency_mean": 0.5303623898139079,
         "ci95": [
-          0.2129179331306991,
-          0.22720364741641336
+          0.5254627815866798,
+          0.5361410381978453
         ]
       },
       "ucb_no_redundancy_penalty": {
-        "efficiency_mean": 0.2196048632218845,
+        "efficiency_mean": 0.5303623898139079,
         "ci95": [
-          0.2129179331306991,
-          0.22720364741641336
+          0.5254627815866798,
+          0.5361410381978453
         ]
       },
       "ucb_query_cost_penalty": {
-        "efficiency_mean": 0.22112462006079028,
+        "efficiency_mean": 0.5292850146914789,
         "ci95": [
-          0.21428571428571427,
-          0.22872340425531915
+          0.523996082272282,
+          0.5353599412340843
         ]
       }
     },
     "bert-medium-mnli": {
       "validation_full": {
-        "evaluated": 1316,
-        "failures": 269,
+        "evaluated": 2043,
+        "failures": 966,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
       "validation_rules_only": {
-        "evaluated": 1322,
-        "failures": 269,
+        "evaluated": 2054,
+        "failures": 970,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.004123711340206186
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 1052,
+        "failures_not_accepted_by_full_validation": 86,
+        "inflation_share": 0.0817490494296578
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 966,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
-      "validation_none": {
-        "evaluated": 1332,
-        "failures": 271,
-        "failures_not_accepted_by_full_validation": 2,
-        "inflation_share": 0.007380073800738007
-      },
       "ucb": {
-        "efficiency_mean": 0.2047112462006079,
+        "efficiency_mean": 0.5228207639569049,
         "ci95": [
-          0.19832826747720364,
-          0.21094224924012156
+          0.5173359451518119,
+          0.5293829578844269
         ]
       },
       "ucb_no_redundancy_penalty": {
-        "efficiency_mean": 0.2047112462006079,
+        "efficiency_mean": 0.5228207639569049,
         "ci95": [
-          0.19832826747720364,
-          0.21094224924012156
+          0.5173359451518119,
+          0.5293829578844269
         ]
       },
       "ucb_query_cost_penalty": {
-        "efficiency_mean": 0.2059270516717325,
+        "efficiency_mean": 0.5201762977473066,
         "ci95": [
-          0.19969604863221885,
-          0.21200607902735563
+          0.5144931439764936,
+          0.5273285994123409
         ]
       }
     },
     "distilbert-mnli": {
       "validation_full": {
-        "evaluated": 1316,
-        "failures": 304,
+        "evaluated": 2043,
+        "failures": 992,
         "failures_not_accepted_by_full_validation": 0,
         "inflation_share": 0.0
       },
       "validation_rules_only": {
-        "evaluated": 1322,
-        "failures": 304,
-        "failures_not_accepted_by_full_validation": 0,
-        "inflation_share": 0.0
+        "evaluated": 2054,
+        "failures": 996,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.004016064257028112
       },
       "validation_none": {
-        "evaluated": 1332,
-        "failures": 307,
-        "failures_not_accepted_by_full_validation": 3,
-        "inflation_share": 0.009771986970684038
+        "evaluated": 2146,
+        "failures": 1073,
+        "failures_not_accepted_by_full_validation": 81,
+        "inflation_share": 0.0754892823858341
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 993,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0010070493454179255
       },
       "ucb": {
-        "efficiency_mean": 0.22750759878419452,
+        "efficiency_mean": 0.5330068560235064,
         "ci95": [
-          0.21960486322188447,
-          0.23525835866261396
+          0.5286949069539667,
+          0.5373163565132224
         ]
       },
       "ucb_no_redundancy_penalty": {
-        "efficiency_mean": 0.22750759878419452,
+        "efficiency_mean": 0.5330068560235064,
         "ci95": [
-          0.21960486322188447,
-          0.23525835866261396
+          0.5286949069539667,
+          0.5373163565132224
         ]
       },
       "ucb_query_cost_penalty": {
-        "efficiency_mean": 0.2285714285714286,
+        "efficiency_mean": 0.5316356513222331,
         "ci95": [
-          0.22021276595744682,
-          0.23647416413373862
+          0.5273261508325171,
+          0.5362389813907933
+        ]
+      }
+    },
+    "deberta-v3-xsmall-nli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 793,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 797,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.005018820577164366
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 871,
+        "failures_not_accepted_by_full_validation": 78,
+        "inflation_share": 0.08955223880597014
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 794,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0012594458438287153
+      },
+      "ucb": {
+        "efficiency_mean": 0.4333986287952987,
+        "ci95": [
+          0.4287952987267385,
+          0.4380999020568071
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.4333986287952987,
+        "ci95": [
+          0.4287952987267385,
+          0.4380999020568071
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.42722820763956904,
+        "ci95": [
+          0.42037218413320276,
+          0.4331047992164544
+        ]
+      }
+    },
+    "deberta-v3-small-nli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 888,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 892,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.004484304932735426
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 969,
+        "failures_not_accepted_by_full_validation": 81,
+        "inflation_share": 0.08359133126934984
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 889,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0011248593925759281
+      },
+      "ucb": {
+        "efficiency_mean": 0.4877571008814888,
+        "ci95": [
+          0.4823677766895201,
+          0.492458374142997
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.4877571008814888,
+        "ci95": [
+          0.4823677766895201,
+          0.492458374142997
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.48677766895200786,
+        "ci95": [
+          0.4806047992164545,
+          0.4920690499510284
+        ]
+      }
+    },
+    "deberta-v3-base-nli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 777,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 780,
+        "failures_not_accepted_by_full_validation": 3,
+        "inflation_share": 0.0038461538461538464
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 857,
+        "failures_not_accepted_by_full_validation": 80,
+        "inflation_share": 0.09334889148191365
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 778,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0012853470437017994
+      },
+      "ucb": {
+        "efficiency_mean": 0.42477962781586676,
+        "ci95": [
+          0.4214495592556317,
+          0.4273261508325171
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.42477962781586676,
+        "ci95": [
+          0.4214495592556317,
+          0.4273261508325171
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.4208619000979432,
+        "ci95": [
+          0.4178232125367287,
+          0.42380019588638584
+        ]
+      }
+    },
+    "deberta-v3-base-mnli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 746,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 749,
+        "failures_not_accepted_by_full_validation": 3,
+        "inflation_share": 0.004005340453938585
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 822,
+        "failures_not_accepted_by_full_validation": 76,
+        "inflation_share": 0.09245742092457421
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 746,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "ucb": {
+        "efficiency_mean": 0.4093046033300685,
+        "ci95": [
+          0.4041136141038198,
+          0.4145935357492654
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.4093046033300685,
+        "ci95": [
+          0.4041136141038198,
+          0.4145935357492654
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.403232125367287,
+        "ci95": [
+          0.39618021547502447,
+          0.40979431929480903
+        ]
+      }
+    },
+    "deberta-v3-base-anli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 744,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 747,
+        "failures_not_accepted_by_full_validation": 3,
+        "inflation_share": 0.004016064257028112
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 821,
+        "failures_not_accepted_by_full_validation": 77,
+        "inflation_share": 0.09378806333739342
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 744,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "ucb": {
+        "efficiency_mean": 0.40803134182174344,
+        "ci95": [
+          0.4029382957884427,
+          0.4128305582761998
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.40803134182174344,
+        "ci95": [
+          0.4029382957884427,
+          0.4128305582761998
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.3994123408423114,
+        "ci95": [
+          0.3913785504407443,
+          0.4060724779627816
+        ]
+      }
+    },
+    "roberta-large-mnli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 884,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 887,
+        "failures_not_accepted_by_full_validation": 3,
+        "inflation_share": 0.0033821871476888386
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 968,
+        "failures_not_accepted_by_full_validation": 84,
+        "inflation_share": 0.08677685950413223
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 884,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "ucb": {
+        "efficiency_mean": 0.48237022526934376,
+        "ci95": [
+          0.4781586679725759,
+          0.485994123408423
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.48237022526934376,
+        "ci95": [
+          0.4781586679725759,
+          0.485994123408423
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.4790401567091087,
+        "ci95": [
+          0.4717923604309501,
+          0.4846229187071499
+        ]
+      }
+    },
+    "bart-large-mnli": {
+      "validation_full": {
+        "evaluated": 2043,
+        "failures": 823,
+        "failures_not_accepted_by_full_validation": 0,
+        "inflation_share": 0.0
+      },
+      "validation_rules_only": {
+        "evaluated": 2054,
+        "failures": 827,
+        "failures_not_accepted_by_full_validation": 4,
+        "inflation_share": 0.0048367593712212815
+      },
+      "validation_none": {
+        "evaluated": 2146,
+        "failures": 905,
+        "failures_not_accepted_by_full_validation": 82,
+        "inflation_share": 0.09060773480662983
+      },
+      "validation_full_legacy_judge": {
+        "evaluated": 2044,
+        "failures": 824,
+        "failures_not_accepted_by_full_validation": 1,
+        "inflation_share": 0.0012135922330097086
+      },
+      "ucb": {
+        "efficiency_mean": 0.45279138099902055,
+        "ci95": [
+          0.4477938295788443,
+          0.4574926542605288
+        ]
+      },
+      "ucb_no_redundancy_penalty": {
+        "efficiency_mean": 0.45279138099902055,
+        "ci95": [
+          0.4477938295788443,
+          0.4574926542605288
+        ]
+      },
+      "ucb_query_cost_penalty": {
+        "efficiency_mean": 0.4486777668952008,
+        "ci95": [
+          0.44289911851126346,
+          0.4542605288932419
         ]
       }
     }

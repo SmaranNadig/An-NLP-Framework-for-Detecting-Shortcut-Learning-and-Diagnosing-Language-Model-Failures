@@ -5,8 +5,9 @@
     "rejected": 1
   },
   "negation": {
-    "accepted": 191,
-    "not_applicable": 809
+    "accepted": 190,
+    "not_applicable": 809,
+    "uncertain": 1
   },
   "distractor": {
     "accepted": 989,
@@ -23,5 +24,19 @@
     "accepted": 34,
     "rejected": 2,
     "uncertain": 1
+  },
+  "subsequence": {
+    "not_applicable": 997,
+    "accepted": 3
+  },
+  "constituent": {
+    "not_applicable": 192,
+    "accepted": 720,
+    "rejected": 84,
+    "uncertain": 4
+  },
+  "hypernym": {
+    "not_applicable": 989,
+    "accepted": 11
   }
 }

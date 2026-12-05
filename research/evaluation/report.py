@@ -50,7 +50,8 @@ def _fig_heat(rq1: dict, path):
     import numpy as np
 
     models = list(rq1["models"])
-    pol = ["fixed", "random", "ucb", "linucb"]
+    pol = [p for p in ("fixed", "random", "ucb", "linucb", "thompson", "sw_ucb", "oracle")
+           if p in next(iter(rq1["models"].values()))["policies"]]
     M = np.array([[rq1["models"][m]["policies"][p]["efficiency_mean"] for p in pol] for m in models])
     fig, ax = plt.subplots(figsize=(5.5, 0.45 * len(models) + 1.2), dpi=130)
     im = ax.imshow(M, cmap="Reds", aspect="auto")
@@ -102,8 +103,8 @@ def write_report() -> str:
         L += [f"## 3. RQ1 — adaptive vs fixed/random selection ({ds})", "",
               f"{r['n_samples']} original samples, {r['per_sample_budget']} target queries per sample, budget = 50% of the "
               f"exhaustive (CheckList-style) query count, {r['seeds']} seeds. Metric: unique validated failures per target query.", "",
-              "| Model | budget | exhaustive eff. | fixed | random | UCB | LinUCB | UCB vs random (rel., 95% CI of diff, p) | LinUCB vs random |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "| Model | budget | exhaustive eff. | fixed | random | UCB | LinUCB | Thompson | SW-UCB | oracle | UCB vs random (rel., 95% CI of diff, p) | Thompson vs random |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for m, row in r["models"].items():
             p = row["policies"]
             ex = row["exhaustive"]
@@ -115,9 +116,25 @@ def write_report() -> str:
                     return "—"
                 rel = "—" if d["relative_gain"] is None else f"{d['relative_gain'] * 100:+.1f}%"
                 return f"{rel}{_ci(d['ci95'])}, p={d['p']:.3f}"
-            L.append(f"| {m} | {row['budget']} | {exeff:.3f} | " + " | ".join(f"{p[k]['efficiency_mean']:.3f}" for k in
-                                                                      ("fixed", "random", "ucb", "linucb")) +
-                     f" | {g(p['ucb'])} | {g(p['linucb'])} |")
+            def e(k):
+                return f"{p[k]['efficiency_mean']:.3f}" if k in p else "—"
+            L.append(f"| {m} | {row['budget']} | {exeff:.3f} | " + " | ".join(e(k) for k in
+                     ("fixed", "random", "ucb", "linucb", "thompson", "sw_ucb", "oracle")) +
+                     f" | {g(p['ucb'])} | {g(p['thompson']) if 'thompson' in p else '—'} |")
+        if "oracle" in next(iter(r["models"].values()))["policies"]:
+            L += ["", "Regret vs the oracle (share of the oracle's discovery efficiency left unfound; the oracle knows "
+                  "from the exhaustive run which family fails on each sample):", "",
+                  "| Model | fixed | random | UCB | LinUCB | Thompson | SW-UCB |", "|---|---|---|---|---|---|---|"]
+            for m, row in r["models"].items():
+                p = row["policies"]
+                L.append(f"| {m} | " + " | ".join(_pct(p[k].get("regret_vs_oracle"), 0) if k in p else "—" for k in
+                                                   ("fixed", "random", "ucb", "linucb", "thompson", "sw_ucb")) + " |")
+        cs = r.get("choice_sets")
+        if cs:
+            L += ["", f"**Room for selection.** Mean accepted families per sample: {cs['mean_accepted_arms_per_sample']:.2f}; "
+                  f"{_pct(cs['share_samples_with_at_most_k'], 0)} of samples have at most k = {cs['k']} valid tests "
+                  f"(so every policy runs the same tests on them) and {_pct(cs['share_samples_with_none'], 0)} have none. "
+                  "Where most samples offer ≤ k tests, adaptive selection cannot beat a fixed order by construction."]
         if "families_with_failures" in next(iter(r["models"].values()))["policies"]["random"]:
             L += ["", "Diversity of what was found (mean over seeds): families with ≥1 failure / share of failures "
                   "from the single most productive family / share of visited samples with ≥1 failure.", "",
@@ -136,10 +153,11 @@ def write_report() -> str:
         if not a:
             continue
         L += [f"## 4. Ablations ({ds})", "",
-              "| Model | failures: full val. | rules only | no validation | invalid-test inflation (no val.) | UCB | – redundancy penalty | + query-cost penalty |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| Model | failures: full val. | v1 single judge | rules only | no validation | invalid-test inflation (no val.) | UCB | – redundancy penalty | + query-cost penalty |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for m, v in a["models"].items():
-            L.append(f"| {m} | {v['validation_full']['failures']} | {v['validation_rules_only']['failures']} | "
+            leg = v.get("validation_full_legacy_judge", {}).get("failures", "—")
+            L.append(f"| {m} | {v['validation_full']['failures']} | {leg} | {v['validation_rules_only']['failures']} | "
                      f"{v['validation_none']['failures']} | {_pct(v['validation_none']['inflation_share'])} | "
                      f"{v['ucb']['efficiency_mean']:.3f} | {v['ucb_no_redundancy_penalty']['efficiency_mean']:.3f} | "
                      f"{v['ucb_query_cost_penalty']['efficiency_mean']:.3f} |")
@@ -154,6 +172,9 @@ def write_report() -> str:
               "Logistic regression uses 5-fold cross-validation grouped by parent sample (no sibling leakage).", "",
               "| Attributor | macro-F1 |", "|---|---|"]
         for k, lbl in (("flip_only", "prediction-flip only (baseline)"), ("rules", "linguistic rules"),
+                       ("rules_with_occlusion", "linguistic rules + occlusion evidence (v2)"),
+                       ("logreg_occlusion_only", "logistic regression, occlusion features only (v2)"),
+                       ("logreg_plus_occlusion", "logistic regression, all features + occlusion (v2)"),
                        ("logreg_intervention_only", "logistic regression, intervention type only"),
                        ("logreg", "logistic regression, all features"),
                        ("ablation_no_structural", "  – structural features"),
@@ -161,10 +182,11 @@ def write_report() -> str:
                        ("ablation_no_intervention_type", "  – intervention type")):
             if k in r2:
                 L.append(f"| {lbl} | {r2[k]['macro_f1']:.3f} |")
-        L += ["", "| Synthetic model | planted shortcut | failures from planted branch | most frequent true cause | top rule-based category |",
-              "|---|---|---|---|---|"]
+        L += ["", "| Synthetic model | planted shortcut | failures from planted branch | most frequent true cause | top rule-based category | top rules+occlusion category |",
+              "|---|---|---|---|---|---|"]
         for m, v in r2["model_level"].items():
-            L.append(f"| {m} | {v['true']} | {_pct(v.get('planted_branch_share'), 0)} | {v.get('true_top', '—')} | {v['top_rule_category']} |")
+            L.append(f"| {m} | {v['true']} | {_pct(v.get('planted_branch_share'), 0)} | {v.get('true_top', '—')} | "
+                     f"{v['top_rule_category']} | {v.get('top_rule_occlusion_category', '—')} |")
         L.append("")
 
     r3 = _load("rq3_predictive_validity_mnli")
@@ -172,19 +194,20 @@ def write_report() -> str:
         L += ["## 6. RQ3 — predictive validity", "",
               "Diagnostic failure rates measured on MNLI-derived interventions, correlated (Spearman, across models) with "
               "error on independently constructed held-out sets (HANS heuristics, ANLI R1). Baseline predictor: MNLI error alone.", "",
-              "| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | ρ (accuracy-only) | partial ρ, accuracy held fixed | n models |",
-              "|---|---|---|---|---|---|"]
-        for k, v in r3["tests"].items():
-            d, acc = v["diagnostic"], v["accuracy_only_baseline"]
-            rho = "—" if d["rho"] is None else f"{d['rho']:.2f}"
-            arho = "—" if acc["rho"] is None else f"{acc['rho']:.2f}"
-            if d["n"] == 0:
-                rho = "not estimable"
-            pc = v.get("diagnostic_controlling_accuracy") or {}
-            prho = "—" if pc.get("rho") is None else f"{pc['rho']:.2f} (p = {pc['p']:.2f})"
-            L.append(f"| {k} | {rho} | {_ci(d['ci95'])} | {arho} | {prho} | {d['n']} |")
+              ]
+        for title, key in (("All models (real + synthetic)", "tests"), ("Real neural models only", "tests_real_models_only")):
+            if key not in r3:
+                continue
+            L += [f"**{title}**", "",
+                  "| Diagnostic score → held-out error | ρ (diagnostic) | 95% bootstrap CI | permutation p (Holm) | "
+                  "leave-one-model-out ρ range | ρ (accuracy-only) | partial ρ, accuracy held fixed (Holm p) | n models |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for k, v in r3[key].items():
+                L.append(_rq3_row(k, v))
+            L.append("")
         if any(v["diagnostic"]["n"] == 0 for v in r3["tests"].values()):
-            L += ["", "*Not estimable* means the intervention produced no valid MNLI tests. Role reversal needs a single "
+            L += ["", "*Not estimable* means the intervention produced no valid MNLI tests, or the score is the "
+                  "same for every model (too few tests to differ). Role reversal needs a single "
                   "active transitive clause with two animate, non-pronominal arguments; MNLI's long multi-clause "
                   "sentences almost never satisfy this (on a 600-pair sample: 79% lack such a root clause, 11% have an "
                   "inanimate argument, 10% a pronoun). We keep the constraints rather than generate swaps that break "
@@ -200,6 +223,112 @@ def write_report() -> str:
               "drops toward 0 here.",
               "", "With this few models the confidence intervals are wide; these correlations are exploratory.", ""]
 
+    L += _v2_sections()
     out = REPORTS / "RESULTS.md"
     out.write_text("\n".join(L), encoding="utf-8")
     return str(out)
+
+
+def _f(x, d=2):
+    return "—" if x is None else f"{x:.{d}f}"
+
+
+def _rq3_row(k, v) -> str:
+    d, acc = v["diagnostic"], v["accuracy_only_baseline"]
+    pc = v.get("diagnostic_controlling_accuracy") or {}
+    lo = v.get("leave_one_model_out") or {}
+    rho = "not estimable" if d["n"] == 0 or d.get("constant") else _f(d["rho"])
+    perm = "—" if d.get("p_perm") is None else f"{d['p_perm']:.3f} ({_f(d.get('p_perm_holm'), 3)})"
+    loo = "—" if lo.get("min") is None else f"[{lo['min']:.2f}, {lo['max']:.2f}]"
+    prho = "—" if pc.get("rho") is None else f"{pc['rho']:.2f} ({_f(pc.get('p_holm'), 3)})"
+    excl = v.get("excluded_trained_on_heldout") or []
+    note = f" †{len(excl)} excl." if excl else ""
+    return f"| {k} | {rho} | {_ci(d['ci95'])} | {perm} | {loo} | {_f(acc['rho'])} | {prho} | {d['n']}{note} |"
+
+
+def _v2_sections() -> list[str]:
+    L: list[str] = []
+    for ds in ("hans", "mnli"):
+        j = _load(f"judges_{ds}")
+        if not j:
+            continue
+        ivs = sorted({iv for v in j["judges"].values() for iv in v["by_intervention"]})
+        L += [f"## 7. Judge reliability ({ds})", "",
+              f"Each judge on the {j['n_items']} original gold-labelled items and on the {j['n_accepted_tests']} accepted "
+              "transformed tests (agreement with the rule-derived label; on HANS the rules are exact by construction).", "",
+              "| Judge | original accuracy | agrees with rule label | " + " | ".join(ivs) + " |",
+              "|---" * (3 + len(ivs)) + "|"]
+        for n, v in j["judges"].items():
+            L.append(f"| {n} | {_pct(v['original_accuracy'])} | {_pct(v['agrees_with_rule_label'])} | " +
+                     " | ".join(_pct(v['by_intervention'].get(iv, {}).get('agreement'), 0) for iv in ivs) + " |")
+        L += ["", "Pairwise Cohen's κ between ensemble judges: " +
+              "; ".join(f"{k}: {x:.2f}" for k, x in j["pairwise_kappa"].items()), ""]
+
+    for ds in ("hans", "mnli"):
+        r = _load(f"robustness_{ds}")
+        if not r:
+            continue
+        L += [f"## 8. Contrast consistency and calibration ({ds})", "",
+              "Contrast consistency (Gardner et al., 2020): share of parent items where the model is right on the original "
+              "*and on every accepted perturbation*. ECE: expected calibration error of the top-label confidence (10 bins).", "",
+              "| Model | original acc. | consistency [95% CI] | consistency given original correct | ECE original | ECE transformed | Brier original |",
+              "|---|---|---|---|---|---|---|"]
+        for m, v in r["models"].items():
+            c, cal = v["contrast_consistency"], v["calibration"]
+            L.append(f"| {m} | {_pct(v['original_accuracy'])} | {_pct(c['consistency'])}{_ci(c['ci95'])} | "
+                     f"{_pct(c['consistency_given_original_correct'])} | {_f(cal['original']['ece'], 3)} | "
+                     f"{_f(cal['transformed']['ece'], 3)} | {_f(cal['original']['brier'], 3)} |")
+        ivs = sorted({iv for v in r["models"].values() for iv in v["by_intervention"]})
+        L += ["", "Effect size of the accuracy drop per family (Cohen's h, original vs transformed on matched parents; "
+              "0.2 small, 0.5 medium, 0.8 large; — = no matched parents, e.g. MFT-only families):", "",
+              "| Model | " + " | ".join(ivs) + " |", "|---" * (1 + len(ivs)) + "|"]
+        for m, v in r["models"].items():
+            L.append(f"| {m} | " + " | ".join(_f(v["by_intervention"].get(iv, {}).get("accuracy_drop_cohens_h"))
+                                              for iv in ivs) + " |")
+        L.append("")
+
+    sal = _load("rq2_saliency_hans")
+    if sal:
+        L += ["## 9. White-box evidence — Integrated Gradients (hans)", "",
+              f"{sal['method']}; up to {sal['per_cell']} failed and {sal['per_cell']} passed tests per family and model. "
+              "Cells: share of positive attribution (toward the predicted label) on words the hypothesis shares with the "
+              "premise, failed vs passed tests, and the difference with a bootstrap 95% CI. A positive, CI-excluding-zero "
+              "difference means the model leaned *more* on overlapping words exactly when it failed.", "",
+              "| Model | family | overlap share (failed) | overlap share (passed) | difference [95% CI] | negation share (failed) |",
+              "|---|---|---|---|---|---|"]
+        for m, row in sal["models"].items():
+            if "unsupported" in row:
+                L.append(f"| {m} | — | not supported ({row['unsupported']}) | | | |")
+                continue
+            for iv, c in row.items():
+                d = c.get("overlap_diff_failed_minus_passed")
+                fa, pa = c.get("failed", {}), c.get("passed", {})
+                if not fa.get("n") or not pa.get("n"):
+                    continue
+                ds_ = "—" if not d else f"{d['diff']:+.2f}{_ci(d['ci95'])}"
+                L.append(f"| {m} | {iv} | {_pct(fa.get('overlap'), 0)} | {_pct(pa.get('overlap'), 0)} | "
+                         f"{ds_} | {_pct(fa.get('negation'), 0)} |")
+        L.append("")
+
+    a = _load("artifacts")
+    if a:
+        h, c = a["hypothesis_only_baseline"], a["competency_test"]
+        L += ["## 10. Annotation artifacts", "",
+              f"**Hypothesis-only baseline** ({h['model']}, trained on {h['train_size']:,} MNLI training pairs): "
+              + "; ".join(f"{k}: {_pct(v['accuracy'])}{_ci(v['ci95'])} vs majority class {_pct(v['majority_class'])}"
+                          for k, v in h.items() if isinstance(v, dict) and "accuracy" in v) + ".", "",
+              f"**Competency-problem test** (Gardner et al., 2021): {c['words_tested']} frequent hypothesis words × labels "
+              f"tested against the label prior with Bonferroni correction (z > {c['z_critical']:.2f}); "
+              f"{c['significant_word_label_pairs']} word–label pairs are significant, covering "
+              f"{_pct(c['share_of_words_with_any_artifact'], 0)} of the words. Strongest per label:", ""]
+        for lab, rows in c["top"].items():
+            L.append(f"* {lab}: " + ", ".join(f"*{t['word']}* ({_pct(t['p_label_given_word'], 0)}, n={t['count']})"
+                                              for t in rows[:8]))
+        L += ["", "**Hypothesis-only probe of the trained targets** (premise blanked, MNLI dev subset):", "",
+              "| Model | accuracy (full) | accuracy (hypothesis only) | agreement with full prediction | agreement when full is correct |",
+              "|---|---|---|---|---|"]
+        for m, v in a["model_probe"].items():
+            L.append(f"| {m} | {_pct(v['full_accuracy'])} | {_pct(v['hyp_only_accuracy'])} | "
+                     f"{_pct(v['agreement_with_full'])} | {_pct(v['agreement_when_full_correct'])} |")
+        L.append("")
+    return L

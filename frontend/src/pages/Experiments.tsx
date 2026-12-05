@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, Experiment } from "../api";
-import { DepArcFigure, Guide, PageHead, Pipeline } from "../components";
+import { DepArcFigure, Glossary, Guide, NextStep, PageHead, Pipeline, Term } from "../components";
 
 const POLICIES: [string, string, string][] = [
   ["ucb", "UCB bandit (adaptive)", "Learns which edits find failures and uses them more."],
   ["linucb", "LinUCB contextual bandit", "Like UCB, but also looks at each sentence first."],
+  ["thompson", "Thompson sampling", "Samples each edit's chance of a failure and picks the best draw."],
+  ["sw_ucb", "Sliding-window UCB", "Like UCB, but forgets old results as failures dry up."],
   ["random", "Random selection", "Random edit each time. The baseline."],
   ["fixed", "Fixed template order", "Same order every time."],
   ["exhaustive", "Exhaustive (CheckList-style)", "Tries every edit. Ignores the budget."],
@@ -13,7 +15,7 @@ const POLICIES: [string, string, string][] = [
 
 const VALIDATION: [string, string, string][] = [
   ["full", "Full", "All checks. Recommended."],
-  ["strict", "Strict", "Full + judge model can reject edits."],
+  ["strict", "Strict", "Full + the 3-model judge ensemble can reject edits it disagrees with."],
   ["rules_only", "Rules only", "Grammar checks only."],
   ["none", "None", "No checks. For comparison only."],
 ];
@@ -40,6 +42,18 @@ const FAMILIES: { name: string; ex: JSX.Element; concept: string; rule: string; 
     concept: "Active to passive voice. Same meaning.",
     rule: "Answer should stay the same.",
     failure: "Model depends on word order." },
+  { name: "subsequence", type: "MFT", ex: <>The doctor near the lawyer danced → <b>The lawyer danced</b></>,
+    concept: "Cut a word sequence out of the premise.",
+    rule: "Answer should be non-entailment.",
+    failure: "Model treats any substring as true." },
+  { name: "constituent", type: "directional", ex: <><b>It is possible that</b> the judge saw the actor</>,
+    concept: "Put the premise under \"possible\" or \"claimed\".",
+    rule: "Answer should no longer be entailment.",
+    failure: "Model ignores words that remove certainty." },
+  { name: "hypernym", type: "MFT", ex: <>A man played a guitar → A man played <b>an instrument</b></>,
+    concept: "Swap a word for a more general one.",
+    rule: "Specific → general: entailment. General → specific: not.",
+    failure: "Model ignores which way the is-a link goes." },
 ];
 
 export default function Experiments() {
@@ -85,18 +99,24 @@ export default function Experiments() {
   return (
     <div className="reveal">
       <PageHead eyebrow="Experiments" title="Are NLI models right for the right reasons?"
-        aside="We make small, controlled edits to sentences and check if the model's answer changes the right way.">
+        aside={<>A model can score well on a benchmark by using <Term t="shortcut">shortcuts</Term> instead of understanding. We make small, controlled edits to sentence pairs where we know how the correct answer should change, and check whether the model's answer changes the same way.</>}>
         <Pipeline />
+        <ol className="steps" aria-label="How to use this dashboard">
+          <li><a href="#setup">Run an experiment</a><span>Pick models, data and edits on this page.</span></li>
+          <li><Link to="/compare">Compare models</Link><span>See where each model breaks, side by side.</span></li>
+          <li><Link to="/robustness">Pool all runs</Link><span>One matrix across every finished run.</span></li>
+          <li><Link to="/studies">Read the findings</Link><span>The full study: 1000 pairs, 10 seeds, 16 models.</span></li>
+        </ol>
       </PageHead>
 
       <section className="split">
         <div className="panel">
-          <h3>What gets tested: five linguistic interventions</h3>
-          <p className="muted small lead">Highlighted words are the edit. Click one for details.</p>
+          <h3>What gets tested: eight linguistic interventions</h3>
+          <p className="muted small lead">Highlighted words are the edit. Click one for details. The badge says what kind of test it is: <Term t="invariance test">invariance</Term> (answer must stay), <Term t="directional test">directional</Term> (answer must change) or <Term t="MFT">MFT</Term> (a new pair with a known answer). The first five come from CheckList; subsequence and constituent mirror the other two HANS heuristics; hypernym tests word meaning.</p>
           <div className="families">
             {FAMILIES.map(fm => (
               <details key={fm.name} className="fam">
-                <summary><span className="name">{fm.name.replace(/_/g, " ")}</span><span className="ex">{fm.ex}</span><span className={`badge ${fm.type === "directional" ? "b-dir" : "b-inv"}`}>{fm.type}</span></summary>
+                <summary><span className="name">{fm.name.replace(/_/g, " ")}</span><span className="ex">{fm.ex}</span><span className={`badge ${fm.type !== "invariance" ? "b-dir" : "b-inv"}`}>{fm.type}</span></summary>
                 <dl>
                   <dt>Linguistics</dt><dd>{fm.concept}</dd>
                   <dt>Label rule</dt><dd>{fm.rule}</dd>
@@ -110,21 +130,17 @@ export default function Experiments() {
         <div className="panel">
           <h3>Example: a role reversal, as the parser sees it</h3>
           <div className="arc-fig"><DepArcFigure /></div>
-          <p className="small">Same words, roles swapped. Correct answer: <i>non-entailment</i>.</p>
-          <Guide title="Key terms">
-            <dl className="terms">
-              <dt>Premise / hypothesis</dt><dd>The two sentences being compared.</dd>
-              <dt>Shortcut</dt><dd>A surface trick, like matching words.</dd>
-              <dt>Validated failure</dt><dd>A wrong answer on a checked edit.</dd>
-              <dt>Query</dt><dd>One call to the model.</dd>
-            </dl>
+          <p className="small">Same words, roles swapped. Correct answer: <i>non-entailment</i>. A model that only checks whether the words match will still say <i>entailment</i>, which exposes the shortcut.</p>
+          <Guide title="Why every edit is checked before it counts">
+            <p className="small">An automatic edit can break grammar or change the meaning in a way the label rule doesn't expect. If those broken edits were counted, the model would be blamed for our mistakes. Each edit is checked by grammar and edit rules, then by a <Term t="judge ensemble" /> of three NLI models whose votes are weighted by how accurate each judge was on held-out data. Only edits that pass become tests; a wrong answer on one is a <Term t="validated failure" />.</p>
           </Guide>
+          <Glossary only={["premise / hypothesis", "entailment", "non-entailment", "shortcut", "HANS", "MNLI", "ANLI", "query", "discovery efficiency", "bandit"]} title="Key terms" />
         </div>
       </section>
 
       <div className="panel">
-        <h3>Set up an experiment</h3>
-        <p className="muted small lead">Pick data, models and settings. Runs in the background.</p>
+        <h3 id="setup">Set up an experiment</h3>
+        <p className="muted small lead">Pick data, models and settings. Runs in the background; a small run (200 pairs, one model) takes about a minute. To reproduce the published study use <code>python -m research.cli study</code> instead.</p>
         <div className="form-grid">
           <div className="field"><label>Name</label><input value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
             </div>
@@ -143,18 +159,18 @@ export default function Experiments() {
           <div className="field"><label>Original samples</label><input type="number" value={f.n_samples} onChange={e => setF({ ...f, n_samples: e.target.value })} />
             <p className="help">Sentence pairs to test.</p></div>
           <div className="field"><label>Target-query budget</label><input type="number" value={f.budget} onChange={e => setF({ ...f, budget: e.target.value })} />
-            <p className="help">Max model calls.</p></div>
+            <p className="help">Max calls to each target model. Policies compete on this.</p></div>
           <div className="field"><label>Queries per sample</label><input type="number" value={f.per_sample_budget} onChange={e => setF({ ...f, per_sample_budget: e.target.value })} />
-            <p className="help">Edits per pair.</p></div>
+            <p className="help">How many edits the policy may try on each pair.</p></div>
           <div className="field"><label>Seed</label><input type="number" value={f.seed} onChange={e => setF({ ...f, seed: e.target.value })} />
             <p className="help">Same seed, same result.</p></div>
         </div>
         <div className="field" style={{ marginTop: 18 }}><label>Target models</label>
           <div className="checks">{models.map(m => <label key={m.name}><input type="checkbox" checked={f.models.includes(m.name)} onChange={() => toggle("models", m.name)} />{m.name} <span className="muted small">{m.params || m.family}</span></label>)}</div>
-          <p className="help">BERT models of growing size. "Synthetic" ones have a known shortcut.</p></div>
+          <p className="help">Older BERT-family models of growing size, plus modern DeBERTa-v3, RoBERTa-large and BART-large. "Synthetic" models are hand-written rules with one known shortcut, used to check the diagnosis is right.</p></div>
         <div className="field" style={{ marginTop: 14 }}><label>Intervention families</label>
           <div className="checks">{ivs.map(i => <label key={i.name} title={i.description}><input type="checkbox" checked={f.interventions.includes(i.name)} onChange={() => toggle("interventions", i.name)} />{i.name.replace(/_/g, " ")} <span className="muted small">{i.test_type}</span></label>)}</div>
-          </div>
+          <p className="help">Edit types the policy may choose from. Not every edit fits every sentence (e.g. passive voice needs a transitive verb).</p></div>
         <div className="row" style={{ marginTop: 20 }}>
           <button className="primary" disabled={busy || !f.models.length || !f.interventions.length} onClick={submit}>Start experiment</button>
           <span className="muted small">{f.models.length} model(s) · {f.interventions.length} families · up to {f.budget} queries per model</span>
@@ -164,7 +180,7 @@ export default function Experiments() {
 
       <div className="panel">
         <h3>Runs</h3>
-        <p className="muted small lead">Click a run to see its results.</p>
+        <p className="muted small lead">Click a run to see its results. "Failures" counts only <Term t="validated failure">validated failures</Term>.</p>
         <table>
           <thead><tr><th>Run</th><th>Status</th><th>Dataset</th><th>Models</th><th>Policy</th><th className="num">Budget</th><th>Progress</th></tr></thead>
           <tbody>
@@ -183,6 +199,7 @@ export default function Experiments() {
           </tbody>
         </table>
       </div>
+      <NextStep to="/compare" label="Model comparison" why="Once a run finishes, put models side by side to see which edits break which model." />
     </div>
   );
 }

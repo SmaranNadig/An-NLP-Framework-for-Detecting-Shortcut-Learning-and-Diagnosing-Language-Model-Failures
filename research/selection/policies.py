@@ -5,6 +5,13 @@
 * ucb     - non-contextual UCB1: mean_j + c * sqrt(log(t+1) / n_j)
 * linucb  - contextual disjoint LinUCB (Li et al., 2010) over linguistic features
             of the sample and the target model's original response
+* thompson - Beta-Bernoulli Thompson sampling (Thompson, 1933; Chapelle & Li, 2011);
+            success = the pull found a new validated failure
+* sw_ucb  - sliding-window UCB (Garivier & Moulines, 2011): statistics over the last W
+            pulls only, for non-stationary rewards (failures in a family "dry up" as the
+            unique ones are found)
+* oracle  - study-only upper bound: knows from the exhaustive run which arms fail on
+            each sample. Used to report regret, never as a real policy.
 
 Every `choose` returns (arm, selection_probability) so the action log supports
 off-policy analysis. Deterministic policies report probability 1.0.
@@ -114,13 +121,90 @@ class LinUCBPolicy(Policy):
         self.b[arm] += reward * x
 
 
-POLICIES = {"fixed": FixedPolicy, "random": RandomPolicy, "ucb": UCBPolicy, "linucb": LinUCBPolicy}
+class ThompsonPolicy(Policy):
+    """Beta(1 + successes, 1 + failures) per arm. The selection probability of the chosen
+    arm is estimated by Monte Carlo so the action log stays usable for off-policy analysis."""
+    name = "thompson"
+
+    def __init__(self, arms, seed=0, mc: int = 200):
+        super().__init__(arms, seed)
+        self.np_rng = np.random.default_rng(seed)
+        self.a = {a: 1.0 for a in arms}
+        self.b = {a: 1.0 for a in arms}
+        self.mc = mc
+
+    def choose(self, context, available):
+        av = sorted(available)
+        draws = {x: self.np_rng.beta(self.a[x], self.b[x]) for x in av}
+        arm = max(draws, key=draws.get)
+        sims = np.stack([self.np_rng.beta(self.a[x], self.b[x], self.mc) for x in av])
+        prob = float((sims.argmax(0) == av.index(arm)).mean())
+        return arm, max(prob, 1.0 / self.mc)
+
+    def update(self, context, arm, reward):
+        if reward > 0:
+            self.a[arm] += 1
+        else:
+            self.b[arm] += 1
+
+    def state(self):
+        return {a: {"alpha": self.a[a], "beta": self.b[a]} for a in self.arms}
+
+
+class SlidingWindowUCBPolicy(UCBPolicy):
+    name = "sw_ucb"
+
+    def __init__(self, arms, seed=0, c: float = 0.5, window: int = 200):
+        super().__init__(arms, seed, c)
+        self.window = window
+        self.hist: list[tuple[str, float]] = []
+
+    def update(self, context, arm, reward):
+        self.hist.append((arm, reward))
+        if len(self.hist) > self.window:
+            self.hist.pop(0)
+        self.t = len(self.hist)
+        self.n = {a: 0 for a in self.arms}
+        self.total = {a: 0.0 for a in self.arms}
+        for a, r in self.hist:
+            self.n[a] += 1
+            self.total[a] += r
+
+
+class OraclePolicy(Policy):
+    """Picks, for the current sample, an arm known (from the exhaustive run) to fail.
+    `lookup[(sample_id, arm)]` is 1.0 for a validated failure, 0.0 for an evaluated
+    non-failure and absent when the arm produced no valid test."""
+    name = "oracle"
+
+    def __init__(self, arms, seed=0, lookup: dict | None = None):
+        super().__init__(arms, seed)
+        self.lookup = lookup or {}
+        self.sample_id = None
+
+    def observe_sample(self, sample) -> None:
+        self.sample_id = sample.sample_id
+
+    def choose(self, context, available):
+        def value(a):
+            v = self.lookup.get((self.sample_id, a))
+            return 2.0 if v == 1.0 else (-1.0 if v is None else 0.0)  # failing > valid > not applicable
+        return max(sorted(available), key=value), 1.0
+
+
+POLICIES = {"fixed": FixedPolicy, "random": RandomPolicy, "ucb": UCBPolicy, "linucb": LinUCBPolicy,
+            "thompson": ThompsonPolicy, "sw_ucb": SlidingWindowUCBPolicy}
+STUDY_ONLY = {"oracle": OraclePolicy}
 
 
 def make_policy(name: str, arms: list[str], seed: int, **kw) -> Policy:
+    if name == "oracle":
+        return OraclePolicy(arms, seed, lookup=kw.get("oracle_lookup"))
     cls = POLICIES[name]
     if name == "ucb":
         return cls(arms, seed, c=kw.get("ucb_c", 0.5))
+    if name == "sw_ucb":
+        return cls(arms, seed, c=kw.get("ucb_c", 0.5), window=kw.get("sw_window", 200))
     if name == "linucb":
         return cls(arms, seed, alpha=kw.get("linucb_alpha", 0.5))
     return cls(arms, seed)

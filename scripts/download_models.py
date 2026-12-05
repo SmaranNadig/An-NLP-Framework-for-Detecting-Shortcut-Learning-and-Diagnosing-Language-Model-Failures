@@ -6,6 +6,7 @@ tokenizer), which matters on slow connections."""
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -19,6 +20,13 @@ ORDER = [  # small first so the pipeline can be tested early
     "prajjwal1/bert-tiny-mnli", "prajjwal1/bert-mini-mnli", "sentence-transformers/all-MiniLM-L6-v2",
     "cross-encoder/nli-distilroberta-base", "distilgpt2", "prajjwal1/bert-small-mnli",
     "prajjwal1/bert-medium-mnli", "typeform/distilbert-base-uncased-mnli",
+    # v2 targets
+    "cross-encoder/nli-deberta-v3-xsmall", "cross-encoder/nli-deberta-v3-small", "cross-encoder/nli-deberta-v3-base",
+    "MoritzLaurer/DeBERTa-v3-base-mnli", "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "FacebookAI/roberta-large-mnli", "facebook/bart-large-mnli",
+    # v2 judge ensemble
+    "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli", "Qwen/Qwen2.5-1.5B-Instruct",
 ]
 
 
@@ -30,9 +38,13 @@ def main(repos: list[str]) -> None:
         info = api.model_info(repo, files_metadata=True)
         names = {s.rfilename for s in info.siblings}
         weights = ["model.safetensors"] if "model.safetensors" in names else ["pytorch_model.bin"]
-        allow = weights + ["*.json", "*.txt", "*.model", "merges.txt", "vocab.*", "1_Pooling/*", "modules.json"]
+        allow = weights + ["*.json", "*.txt", "*.model", "merges.txt", "vocab.*", "1_Pooling/*", "modules.json",
+                           "spm.model", "tokenizer.*"]
         t0 = time.time()
-        snapshot_download(repo, revision=info.sha, allow_patterns=allow,
+        # Windows without Developer Mode cannot create symlinks; huggingface_hub then races
+        # between parallel workers and fails (WinError 1314). One worker avoids the race.
+        workers = 1 if os.name == "nt" else 8
+        snapshot_download(repo, revision=info.sha, allow_patterns=allow, max_workers=workers,
                           ignore_patterns=["training_args.bin", "onnx/*", "openvino/*", "*.h5", "*.msgpack", "*.ot"])
         lock[repo] = {"revision": info.sha, "weights": weights[0]}
         lock_path.write_text(json.dumps(lock, indent=2))

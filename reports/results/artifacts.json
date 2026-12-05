@@ -1,0 +1,395 @@
+{
+  "train": {
+    "source": "hf://datasets/nyu-mll/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/mnli/train-00000-of-00001.parquet",
+    "n": 100000
+  },
+  "hypothesis_only_baseline": {
+    "model": "TF-IDF unigrams+bigrams, logistic regression, hypothesis only",
+    "train_size": 100000,
+    "mnli_dev": {
+      "accuracy": 0.49333333333333335,
+      "ci95": [
+        0.4681,
+        0.5186
+      ],
+      "n": 1500,
+      "majority_class": 0.3333333333333333
+    },
+    "anli_r1": {
+      "accuracy": 0.313,
+      "ci95": [
+        0.285,
+        0.3424
+      ],
+      "n": 1000,
+      "majority_class": 0.334
+    },
+    "top_features": {
+      "contradiction": [
+        "no",
+        "never",
+        "nothing",
+        "any",
+        "are no",
+        "nobody",
+        "only",
+        "not",
+        "hate",
+        "none of",
+        "none",
+        "all"
+      ],
+      "entailment": [
+        "not always",
+        "no doubt",
+        "designed the",
+        "either",
+        "not every",
+        "some",
+        "these days",
+        "are included",
+        "is possible",
+        "been done",
+        "were some",
+        "no longer"
+      ],
+      "neutral": [
+        "also",
+        "because",
+        "many",
+        "said the",
+        "the",
+        "but",
+        "soon",
+        "most",
+        "other",
+        "often",
+        "include",
+        "better"
+      ]
+    }
+  },
+  "competency_test": {
+    "words_tested": 4375,
+    "tests": 13125,
+    "alpha_familywise": 0.01,
+    "z_critical": 4.808087655392193,
+    "significant_word_label_pairs": 189,
+    "share_of_words_with_any_artifact": 0.042057142857142855,
+    "label_prior": {
+      "contradiction": 0.331,
+      "entailment": 0.33528,
+      "neutral": 0.33372
+    },
+    "top": {
+      "contradiction": [
+        {
+          "word": "no",
+          "count": 4204,
+          "p_label_given_word": 0.758,
+          "z": 58.8
+        },
+        {
+          "word": "never",
+          "count": 2121,
+          "p_label_given_word": 0.785,
+          "z": 44.5
+        },
+        {
+          "word": "any",
+          "count": 1908,
+          "p_label_given_word": 0.719,
+          "z": 36.0
+        },
+        {
+          "word": "not",
+          "count": 7982,
+          "p_label_given_word": 0.513,
+          "z": 34.5
+        },
+        {
+          "word": "nothing",
+          "count": 658,
+          "p_label_given_word": 0.748,
+          "z": 22.7
+        },
+        {
+          "word": "anything",
+          "count": 836,
+          "p_label_given_word": 0.672,
+          "z": 21.0
+        },
+        {
+          "word": "all",
+          "count": 3356,
+          "p_label_given_word": 0.495,
+          "z": 20.2
+        },
+        {
+          "word": "does",
+          "count": 933,
+          "p_label_given_word": 0.564,
+          "z": 15.1
+        },
+        {
+          "word": "don't",
+          "count": 2150,
+          "p_label_given_word": 0.484,
+          "z": 15.0
+        },
+        {
+          "word": "only",
+          "count": 2155,
+          "p_label_given_word": 0.474,
+          "z": 14.1
+        },
+        {
+          "word": "completely",
+          "count": 283,
+          "p_label_given_word": 0.7,
+          "z": 13.2
+        },
+        {
+          "word": "none",
+          "count": 173,
+          "p_label_given_word": 0.792,
+          "z": 12.9
+        }
+      ],
+      "entailment": [
+        {
+          "word": "some",
+          "count": 1650,
+          "p_label_given_word": 0.49,
+          "z": 13.3
+        },
+        {
+          "word": "can",
+          "count": 3235,
+          "p_label_given_word": 0.441,
+          "z": 12.7
+        },
+        {
+          "word": "a",
+          "count": 19921,
+          "p_label_given_word": 0.375,
+          "z": 12.0
+        },
+        {
+          "word": "that",
+          "count": 9986,
+          "p_label_given_word": 0.376,
+          "z": 8.7
+        },
+        {
+          "word": "something",
+          "count": 720,
+          "p_label_given_word": 0.478,
+          "z": 8.1
+        },
+        {
+          "word": "may",
+          "count": 631,
+          "p_label_given_word": 0.483,
+          "z": 7.9
+        },
+        {
+          "word": "by",
+          "count": 3940,
+          "p_label_given_word": 0.393,
+          "z": 7.7
+        },
+        {
+          "word": "yes",
+          "count": 306,
+          "p_label_given_word": 0.539,
+          "z": 7.6
+        },
+        {
+          "word": "of",
+          "count": 20050,
+          "p_label_given_word": 0.359,
+          "z": 7.2
+        },
+        {
+          "word": "might",
+          "count": 469,
+          "p_label_given_word": 0.475,
+          "z": 6.4
+        },
+        {
+          "word": "an",
+          "count": 2934,
+          "p_label_given_word": 0.39,
+          "z": 6.3
+        },
+        {
+          "word": "you",
+          "count": 6401,
+          "p_label_given_word": 0.371,
+          "z": 6.0
+        }
+      ],
+      "neutral": [
+        {
+          "word": "because",
+          "count": 2289,
+          "p_label_given_word": 0.615,
+          "z": 28.5
+        },
+        {
+          "word": "also",
+          "count": 673,
+          "p_label_given_word": 0.682,
+          "z": 19.2
+        },
+        {
+          "word": "but",
+          "count": 2442,
+          "p_label_given_word": 0.516,
+          "z": 19.1
+        },
+        {
+          "word": "many",
+          "count": 1710,
+          "p_label_given_word": 0.55,
+          "z": 18.9
+        },
+        {
+          "word": "most",
+          "count": 1536,
+          "p_label_given_word": 0.549,
+          "z": 17.9
+        },
+        {
+          "word": "to",
+          "count": 25608,
+          "p_label_given_word": 0.38,
+          "z": 15.8
+        },
+        {
+          "word": "more",
+          "count": 2589,
+          "p_label_given_word": 0.477,
+          "z": 15.4
+        },
+        {
+          "word": "the",
+          "count": 49862,
+          "p_label_given_word": 0.366,
+          "z": 15.3
+        },
+        {
+          "word": "better",
+          "count": 735,
+          "p_label_given_word": 0.567,
+          "z": 13.4
+        },
+        {
+          "word": "people",
+          "count": 3365,
+          "p_label_given_word": 0.441,
+          "z": 13.2
+        },
+        {
+          "word": "for",
+          "count": 8666,
+          "p_label_given_word": 0.397,
+          "z": 12.5
+        },
+        {
+          "word": "than",
+          "count": 2011,
+          "p_label_given_word": 0.465,
+          "z": 12.5
+        }
+      ]
+    }
+  },
+  "model_probe": {
+    "bert-tiny-mnli": {
+      "hyp_only_accuracy": 0.395,
+      "full_accuracy": 0.595,
+      "agreement_with_full": 0.436,
+      "agreement_when_full_correct": 0.45546218487394957,
+      "n": 1000
+    },
+    "bert-mini-mnli": {
+      "hyp_only_accuracy": 0.42,
+      "full_accuracy": 0.691,
+      "agreement_with_full": 0.514,
+      "agreement_when_full_correct": 0.4992764109985528,
+      "n": 1000
+    },
+    "bert-small-mnli": {
+      "hyp_only_accuracy": 0.389,
+      "full_accuracy": 0.734,
+      "agreement_with_full": 0.44,
+      "agreement_when_full_correct": 0.42779291553133514,
+      "n": 1000
+    },
+    "bert-medium-mnli": {
+      "hyp_only_accuracy": 0.392,
+      "full_accuracy": 0.758,
+      "agreement_with_full": 0.434,
+      "agreement_when_full_correct": 0.4182058047493404,
+      "n": 1000
+    },
+    "distilbert-mnli": {
+      "hyp_only_accuracy": 0.362,
+      "full_accuracy": 0.822,
+      "agreement_with_full": 0.373,
+      "agreement_when_full_correct": 0.3564476885644769,
+      "n": 1000
+    },
+    "deberta-v3-xsmall-nli": {
+      "hyp_only_accuracy": 0.387,
+      "full_accuracy": 0.881,
+      "agreement_with_full": 0.409,
+      "agreement_when_full_correct": 0.3927355278093076,
+      "n": 1000
+    },
+    "deberta-v3-small-nli": {
+      "hyp_only_accuracy": 0.384,
+      "full_accuracy": 0.884,
+      "agreement_with_full": 0.4,
+      "agreement_when_full_correct": 0.38574660633484165,
+      "n": 1000
+    },
+    "deberta-v3-base-nli": {
+      "hyp_only_accuracy": 0.401,
+      "full_accuracy": 0.893,
+      "agreement_with_full": 0.424,
+      "agreement_when_full_correct": 0.40985442329227323,
+      "n": 1000
+    },
+    "deberta-v3-base-mnli": {
+      "hyp_only_accuracy": 0.425,
+      "full_accuracy": 0.906,
+      "agreement_with_full": 0.444,
+      "agreement_when_full_correct": 0.4337748344370861,
+      "n": 1000
+    },
+    "deberta-v3-base-anli": {
+      "hyp_only_accuracy": 0.338,
+      "full_accuracy": 0.916,
+      "agreement_with_full": 0.358,
+      "agreement_when_full_correct": 0.3384279475982533,
+      "n": 1000
+    },
+    "roberta-large-mnli": {
+      "hyp_only_accuracy": 0.383,
+      "full_accuracy": 0.925,
+      "agreement_with_full": 0.38,
+      "agreement_when_full_correct": 0.37405405405405406,
+      "n": 1000
+    },
+    "bart-large-mnli": {
+      "hyp_only_accuracy": 0.378,
+      "full_accuracy": 0.912,
+      "agreement_with_full": 0.378,
+      "agreement_when_full_correct": 0.3706140350877193,
+      "n": 1000
+    }
+  }
+}

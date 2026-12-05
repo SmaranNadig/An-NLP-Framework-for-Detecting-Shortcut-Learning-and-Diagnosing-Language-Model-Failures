@@ -61,6 +61,8 @@ def spearman_ci(x: Sequence[float], y: Sequence[float], n_boot: int = 2000, seed
     x, y = np.asarray(x, float), np.asarray(y, float)
     if len(x) < 3:
         return {"rho": None, "ci95": [None, None], "p": None, "n": int(len(x))}
+    if len(set(x)) < 2 or len(set(y)) < 2:  # constant input: rank correlation undefined
+        return {"rho": None, "ci95": [None, None], "p": None, "n": int(len(x)), "constant": True}
     rho, p = spearmanr(x, y)
     rng = np.random.default_rng(seed)
     boots = []
@@ -117,3 +119,101 @@ def partial_spearman(x: Sequence[float], y: Sequence[float], z: Sequence[float],
                 boots.append(b)
     return {"rho": float(r), "p": p, "n": int(n),
             "ci95": [float(np.quantile(boots, .025)), float(np.quantile(boots, .975))] if boots else [None, None]}
+
+
+# ------------------------------------------------------------------ v2 additions
+
+def permutation_spearman(x: Sequence[float], y: Sequence[float], n_perm: int = 20000, seed: int = 0) -> dict:
+    """Two-sided permutation p-value for Spearman's rho. With n ~ 10 models the asymptotic
+    t-approximation is unreliable; for n <= 8 every permutation is enumerated (exact test)."""
+    import itertools
+
+    from scipy.stats import rankdata
+
+    x, y = rankdata(np.asarray(x, float)), rankdata(np.asarray(y, float))
+    n = len(x)
+    if n < 3 or len(set(x)) < 2 or len(set(y)) < 2:
+        return {"rho": None, "p_perm": None, "n": int(n), "exact": False}
+
+    def rho(a, b):
+        a, b = a - a.mean(), b - b.mean()
+        return float(a @ b / math.sqrt((a @ a) * (b @ b)))
+
+    obs = rho(x, y)
+    if n <= 8:
+        perms = [np.array(p) for p in itertools.permutations(y)]
+        exact = True
+    else:
+        rng = np.random.default_rng(seed)
+        perms = [rng.permutation(y) for _ in range(n_perm)]
+        exact = False
+    null = np.array([rho(x, p) for p in perms])
+    p = float(((np.abs(null) >= abs(obs) - 1e-12).sum() + (0 if exact else 1)) / (len(null) + (0 if exact else 1)))
+    return {"rho": obs, "p_perm": p, "n": int(n), "exact": exact}
+
+
+def holm(pvals: dict[str, float | None]) -> dict[str, float | None]:
+    """Holm-Bonferroni step-down adjusted p-values (family-wise error control)."""
+    items = sorted(((k, p) for k, p in pvals.items() if p is not None), key=lambda kv: kv[1])
+    m = len(items)
+    out: dict[str, float | None] = {k: None for k in pvals}
+    running = 0.0
+    for i, (k, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[k] = running
+    return out
+
+
+def leave_one_out_spearman(x: Sequence[float], y: Sequence[float], labels: Sequence[str]) -> dict:
+    """Spearman's rho recomputed with each unit (model) left out. A correlation that one
+    model carries shows up as a large swing."""
+    from scipy.stats import spearmanr
+
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    if len(x) < 5:
+        return {"min": None, "max": None, "most_influential": None, "per_left_out": {}}
+    full = spearmanr(x, y)[0]
+    per = {}
+    for i, lab in enumerate(labels):
+        keep = np.arange(len(x)) != i
+        r = spearmanr(x[keep], y[keep])[0]
+        per[lab] = None if np.isnan(r) else float(r)
+    vals = {k: v for k, v in per.items() if v is not None}
+    infl = max(vals, key=lambda k: abs(vals[k] - full)) if vals else None
+    return {"min": min(vals.values()) if vals else None, "max": max(vals.values()) if vals else None,
+            "most_influential": infl, "per_left_out": per}
+
+
+def cohens_h(p1: float | None, p2: float | None) -> float | None:
+    """Effect size for a difference between two proportions (Cohen, 1988):
+    h = 2 asin(sqrt p1) - 2 asin(sqrt p2). |h| 0.2 small, 0.5 medium, 0.8 large."""
+    if p1 is None or p2 is None:
+        return None
+    return float(2 * math.asin(math.sqrt(p1)) - 2 * math.asin(math.sqrt(p2)))
+
+
+def cohens_d_paired(a: Sequence[float], b: Sequence[float]) -> float | None:
+    """Standardised mean of paired differences (d_z)."""
+    d = np.asarray(a, float) - np.asarray(b, float)
+    if len(d) < 2:
+        return None
+    sd = d.std(ddof=1)
+    return float(d.mean() / sd) if sd > 1e-12 else None
+
+
+def expected_calibration_error(conf: Sequence[float], correct: Sequence[bool], bins: int = 10) -> dict:
+    """ECE with equal-width confidence bins (Guo et al., 2017) plus the Brier score of the
+    top-label confidence. Returns the reliability diagram data as well."""
+    c, y = np.asarray(conf, float), np.asarray(correct, float)
+    if len(c) == 0:
+        return {"ece": None, "brier": None, "n": 0, "bins": []}
+    edges = np.linspace(0, 1, bins + 1)
+    ece, rows = 0.0, []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        m = (c > lo) & (c <= hi) if lo > 0 else (c >= lo) & (c <= hi)
+        if m.any():
+            gap = abs(c[m].mean() - y[m].mean())
+            ece += m.mean() * gap
+            rows.append({"lo": float(lo), "hi": float(hi), "n": int(m.sum()),
+                         "confidence": float(c[m].mean()), "accuracy": float(y[m].mean())})
+    return {"ece": float(ece), "brier": float(((c - y) ** 2).mean()), "n": int(len(c)), "bins": rows}

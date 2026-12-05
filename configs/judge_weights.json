@@ -1,0 +1,35 @@
+{
+  "method": "log-odds weighted majority, w = log((K-1) p / (1-p)), p clipped to [0.05, 0.95]",
+  "calibration_set": {
+    "mnli_mismatched": "hf://datasets/nyu-mll/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/mnli/validation_mismatched-00000-of-00001.parquet",
+    "n_mnli": 500,
+    "hans_outside_processed_subset": 500,
+    "seed": 7
+  },
+  "judges": {
+    "judge-deberta-v3-large": {
+      "accuracy": {
+        "mnli_3class": 0.934,
+        "hans_binary": 0.864
+      },
+      "weight_3class": 3.342968876762363,
+      "weight_binary": 1.8489178830680035
+    },
+    "judge-roberta-large-anli": {
+      "accuracy": {
+        "mnli_3class": 0.942,
+        "hans_binary": 0.752
+      },
+      "weight_3class": 3.480709444589888,
+      "weight_binary": 1.1093075777848576
+    },
+    "judge-qwen2.5-1.5b": {
+      "accuracy": {
+        "mnli_3class": 0.77,
+        "hans_binary": 0.72
+      },
+      "weight_3class": 1.9014583864844796,
+      "weight_binary": 0.9444616088408513
+    }
+  }
+}
