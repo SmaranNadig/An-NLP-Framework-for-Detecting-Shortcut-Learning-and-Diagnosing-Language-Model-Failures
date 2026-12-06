@@ -57,7 +57,7 @@ function Method({ d }: { d: any }) {
         <dl className="terms">
           <dt>original</dt><dd>The model as downloaded. The "before" picture.</dd>
           <dt>+ MNLI (control)</dt><dd>More of the usual training data. Answers "is any improvement just from extra training?"</dd>
-          <dt>+ counterfactuals</dt><dd>About a third of the examples replaced by edits the framework generated <i>and validated</i> from MNLI training sentences (counterfactual augmentation; Kaushik et al., 2020).</dd>
+          <dt>+ counterfactuals</dt><dd>About a quarter of the examples (24%) replaced by edits the framework generated <i>and validated</i> from MNLI training sentences (counterfactual augmentation; Kaushik et al., 2020).</dd>
           <dt>+ product of experts</dt><dd>MNLI only, but trained together with a frozen "shortcut-only" model, so examples the shortcut already explains teach little (Clark et al., 2019).</dd>
         </dl>
       </div>
