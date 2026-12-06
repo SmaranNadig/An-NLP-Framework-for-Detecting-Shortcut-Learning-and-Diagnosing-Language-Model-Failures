@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, pct } from "../api";
-import { Context, Curves, Fig, Guide, GroupBars, HBars, NextStep, PageHead, ScatterPlot, Term, heat } from "../components";
+import { Context, Curves, Fig, GLOSSARY, Guide, GroupBars, HBars, HeatLegend, Info, NextStep, PageHead, Plain, ScatterPlot, Term, Th, heat } from "../components";
 
 const POL = ["fixed", "random", "ucb", "linucb", "thompson", "sw_ucb", "oracle"];
 const short = (m: string) => m.replace(/-mnli$/, "").replace(/^synthetic-/, "syn·");
@@ -26,6 +26,10 @@ export default function Studies() {
         aside={<>The full controlled study: <b>1000 sentence pairs</b> per dataset, <b>10 random seeds</b>, <b>12 real models</b> (BERT-tiny to RoBERTa-large) and <b>4 synthetic models</b> with a shortcut planted by hand. Every section asks one question and answers it in one line; the charts and tables underneath are the evidence. Hover any <Term t="shortcut">underlined term</Term> for a definition.</>}>
         <nav className="jump" aria-label="Sections">{SECTIONS.filter(([k]) => has[k]).map(([k, l]) => <a key={k} href={`#${k}`}>{l}</a>)}</nav>
       </PageHead>
+      <Plain title="How to read this page">
+        <p>This is the research report. It asks three main questions (RQ1, RQ2, RQ3), then shows supporting checks. Each section starts with a <b>Question</b> and a one-line <b>Answer</b>; the green boxes like this one translate the evidence underneath into everyday language. Hover any dotted word or "i" for a definition.</p>
+        <p>"Seeds" means each experiment was repeated with 10 different random starting points, so the results are not a fluke of one run.</p>
+      </Plain>
       <div className="section-title">The headline</div>
       {s.baseline_accuracy && <Baseline b={s.baseline_accuracy} />}
       <div className="section-title">The three research questions</div>
@@ -40,12 +44,20 @@ export default function Studies() {
       {s.artifacts && <Artifacts r={s.artifacts} />}
       <Limits />
       <p className="small muted" style={{ marginTop: 18 }}>Every number here is read from <code>reports/results/*.json</code>, written by <code>python -m research.cli study</code>. The same results, with every table in full, are in <code>reports/RESULTS.md</code>; methods are in <code>docs/METHODOLOGY.md</code>.</p>
-      <NextStep to="/" label="Try it yourself" why="Run your own experiment on any model and edit type, then open its forensic explorer to read individual failures." />
+      <NextStep to="/repair" label="Fix & re-test" why="The diagnosis names the shortcuts. Can fine-tuning remove them without hurting normal accuracy? The final step closes the loop." />
     </div>
   );
 }
 
 const nice = (x: string) => x.replace(/_/g, " ");
+const GL = (k: string) => GLOSSARY[k];
+const POLICY_TIP: Record<string, string> = {
+  fixed: "Always tries edits in the same order. Simple, no learning.",
+  random: "Picks an edit at random each time. The naive baseline.",
+  ucb: GLOSSARY["UCB"], linucb: GLOSSARY["LinUCB"], thompson: GLOSSARY["Thompson sampling"],
+  sw_ucb: "UCB that forgets old results, in case what works changes over time.",
+  oracle: GLOSSARY["oracle"],
+};
 const f2 = (x: number | null | undefined) => (x == null ? "—" : x.toFixed(2));
 
 function Baseline({ b }: { b: any }) {
@@ -60,6 +72,10 @@ function Baseline({ b }: { b: any }) {
       <h3>Standard benchmark evaluation</h3>
       <Context q="Does a high score mean real understanding?"
         take="No. Older models score 60–83% on MNLI but near 0% on HANS traps. Newer models (88–92% MNLI) fix word overlap, yet still fail most subsequence and constituent traps." />
+      <Plain>
+        <p>Every model sits two exams. The first (MNLI) is the ordinary benchmark most of them were trained for. The second (HANS) is full of trick questions where the shortcut gives the wrong answer. A model that truly understood the sentences would do about as well on both.</p>
+        <p>Instead, the older models drop to almost zero on the trick questions, worse than guessing (50%). They had been answering by spotting matching words. Newer models avoid that one trap but still fall for the others.</p>
+      </Plain>
       <div className="grid g-wide">
         <div>
           <GroupBars data={data} keys={["MNLI accuracy", "HANS non-entailment (mean)", "ANLI R1"]} percent domain={[0, 1]} />
@@ -67,7 +83,7 @@ function Baseline({ b }: { b: any }) {
         </div>
         <div>
           <table className="heat">
-            <thead><tr><th>Model</th>{Object.keys(b).map(d => <th key={d} className="num">{d}</th>)}{cols.map(c => <th key={c} className="num">{c.split("_")[0]} non-ent</th>)}</tr></thead>
+            <thead><tr><Th k="target model">Model</Th>{Object.keys(b).map(d => <Th key={d} num text={d === "hans" ? GL("HANS") : d === "mnli" ? GL("MNLI") : GL("ANLI")}>{d}</Th>)}{cols.map(c => <Th key={c} num text={`Accuracy on the HANS trick questions built against the ${c.replace("_", " ")} shortcut. 50% is guessing; lower means the model falls for that shortcut.`}>{c.split("_")[0]} non-ent</Th>)}</tr></thead>
             <tbody>{models.map(m => (
               <tr key={m}><td className="mono small">{short(m)}</td>{Object.keys(b).map(d => <td key={d} className="num">{pct(b[d][m]?.accuracy)}</td>)}
                 {cols.map(c => { const v = b.hans?.[m]?.[`${c}/non_entailment`]; return <td key={c} className="cell" style={heat(v === undefined ? null : 1 - v)}>{pct(v, 0)}</td>; })}</tr>))}</tbody>
@@ -100,6 +116,10 @@ function RQ1({ r, id }: { r: any; id?: string }) {
       <h3>RQ1 · Adaptive vs fixed / random selection — {r.dataset.toUpperCase()}</h3>
       <Context q="Does a bandit find failures faster than random?"
         take={<>{r.dataset === "hans" ? "Yes" : "Modestly"}: UCB finds about <b>{avgGain(r)}</b> more failures per query than random{r.choice_sets ? <>, leaving {meanRegret(r)} of the oracle's yield unfound on average</> : ""}.{r.dataset !== "hans" && r.choice_sets ? ` ${Math.round(r.choice_sets.share_samples_with_at_most_k * 100)}% of samples offer at most ${r.choice_sets.k} valid tests, so there is little to choose between.` : ""}</>} />
+      <Plain>
+        <p>Testing costs money and time: each question to the model is a "query". So the question is <b>how to find the most mistakes with a fixed number of questions</b>. A smart strategy (a <Term t="bandit" />) learns which kinds of edit tend to trip the model up and uses them more, like a doctor who learns which tests usually reveal a problem.</p>
+        <p>The bars compare strategies: taller = more mistakes found per question. "random" is the naive approach; "oracle" is a cheat that already knows the answers and marks the best possible. A good strategy sits close to the oracle.</p>
+      </Plain>
       <Guide title="What is being compared">
         <p className="small">Testing costs model calls. Each policy gets the same budget (half of what trying every edit would cost) and picks which edit to try on each sentence pair. <b>fixed</b> always uses the same order; <b>random</b> picks uniformly; <b>UCB</b>, <b>LinUCB</b>, <b>Thompson</b> and <b>SW-UCB</b> are <Term t="bandit">bandits</Term> that learn which edits keep exposing failures; the <Term t="oracle" /> already knows the answer and marks the ceiling. The score is <Term t="discovery efficiency" />, averaged over 10 seeds.</p>
       </Guide>
@@ -107,7 +127,7 @@ function RQ1({ r, id }: { r: any; id?: string }) {
       <Fig n="5">Failures found per query, same budget for every policy. Higher is better; the oracle bar is the best possible.</Fig>
       <div className="grid g-wide" style={{ marginTop: 22 }}>
         <table>
-          <thead><tr><th>Model</th><th className="num">budget</th>{POL.map(p => <th key={p} className="num">{p}</th>)}<th className="num">UCB vs rnd</th><th className="num">p</th></tr></thead>
+          <thead><tr><Th k="target model">Model</Th><Th num k="budget">budget</Th>{POL.map(p => <Th key={p} num text={POLICY_TIP[p]}>{p}</Th>)}<Th num text="How many more mistakes per question the UCB strategy found than random picking. +50% means half as many again.">UCB vs rnd</Th><Th num k="p-value">p</Th></tr></thead>
           <tbody>{models.map(k => { const p = r.models[k].policies; return (
             <tr key={k} className={`click ${k === m ? "sel" : ""}`} onClick={() => setM(k)}><td className="mono small">{short(k)}</td><td className="num">{r.models[k].budget}</td>
               {POL.map(pp => <td key={pp} className="num">{p[pp]?.efficiency_mean?.toFixed(3) ?? "—"}</td>)}
@@ -132,6 +152,7 @@ function Ablation({ r, id }: { r: any; id?: string }) {
       <h3>Ablations — {r.dataset.toUpperCase()}</h3>
       <Context q="Do the validity checks matter?"
         take={<>Yes. Without them, <b>{pct(lo, 0)}–{pct(hi, 0)}</b> of reported failures come from broken edits, not the model. The bandit's extras (redundancy and cost penalties) change little.</>} />
+      <Plain>An <Term t="ablation" /> switches one part off to see what it was worth. Here the quality checks on edits are switched off. Many more "failures" appear, but they are fake: the edit itself was broken (bad grammar, or the expected answer was wrong). Without the checks, a large share of what looks like the model's mistakes would really be the platform's mistakes.</Plain>
       <div className="grid g-wide">
         <div>
           <GroupBars data={data} keys={["full validation", "rules only", "no validation"]} />
@@ -139,7 +160,7 @@ function Ablation({ r, id }: { r: any; id?: string }) {
         </div>
         <div>
           <table>
-            <thead><tr><th>Model</th><th className="num">inflation</th><th className="num">UCB</th><th className="num">− redund.</th><th className="num">+ cost</th></tr></thead>
+            <thead><tr><Th k="target model">Model</Th><Th num text="Share of the 'failures' found without checks that disappear once the checks are on, i.e. fake failures caused by broken edits.">inflation</Th><Th num k="discovery efficiency">UCB</Th><Th num text="Efficiency when the strategy is not penalised for finding the same kind of mistake again.">− redund.</Th><Th num text="Efficiency when expensive edits are penalised.">+ cost</Th></tr></thead>
             <tbody>{Object.entries(r.models).map(([m, v]: any) => (
               <tr key={m}><td className="mono small">{short(m)}</td><td className="num">{pct(v.validation_none.inflation_share)}</td><td className="num">{v.ucb.efficiency_mean.toFixed(3)}</td>
                 <td className="num">{v.ucb_no_redundancy_penalty.efficiency_mean.toFixed(3)}</td><td className="num">{v.ucb_query_cost_penalty.efficiency_mean.toFixed(3)}</td></tr>))}</tbody>
@@ -163,6 +184,10 @@ function RQ2({ r }: { r: any }) {
       <h3>RQ2 · Failure attribution on synthetic models with known shortcuts</h3>
       <Context q="Can we tell which shortcut caused a failure?"
         take={<>Largely. Best method scores <b>{best.value.toFixed(2)}</b> <Term t="macro-F1" /> ({best.name}), vs <b>{r.flip_only?.macro_f1.toFixed(2)}</b> for the simple baseline. Adding <Term t="occlusion" /> evidence lifts logistic regression from {r.logreg?.macro_f1.toFixed(2)}. Hand-written rules alone do poorly.</>} />
+      <Plain>
+        <p>Finding a mistake is not enough; we want to know <b>why</b> the model made it. To check whether the platform's explanations are right, we need cases where the true cause is known. So we wrote four fake "models" by hand, each with one shortcut built in on purpose, and asked the platform to name the cause of each of their mistakes.</p>
+        <p>The score (<Term t="macro-F1" />) runs from 0 to 1: 1 means it always named the right shortcut. Longer bars are better. Using <Term t="word reliance">which words the model relied on</Term> (occlusion) is what pushes the best method highest.</p>
+      </Plain>
       <Guide title="How this is tested">
         <p className="small">For a real model we can't know which shortcut caused a failure. So we built four <b>synthetic models</b>: simple rule-based classifiers with one shortcut planted on purpose (e.g. "say entailment whenever the words overlap"). Every failure they make has a known cause. Each attribution method guesses the cause, and macro-F1 scores the guesses. <b>Rules</b> are linguistic if-then checks; <b>logreg</b> is a classifier trained on features of the edit and the confidence change (5-fold, grouped by sentence pair so siblings never leak); <b>occlusion</b> adds which words the model relied on.</p>
       </Guide>
@@ -173,7 +198,7 @@ function RQ2({ r }: { r: any }) {
         </div>
         <div>
           <table>
-            <thead><tr><th>Synthetic model</th><th>planted</th><th className="num">from planted</th><th>rules say</th></tr></thead>
+            <thead><tr><Th k="synthetic model">Synthetic model</Th><Th text="The shortcut deliberately built into this model: the right answer the diagnosis should find.">planted</Th><Th num text="Share of this model's mistakes that really came from its planted shortcut (the rest come from its fallback rule).">from planted</Th><Th text="What the simple rule-based diagnosis most often said. Red means it named the wrong shortcut.">rules say</Th></tr></thead>
             <tbody>{Object.entries(r.model_level).map(([m, v]: any) => (
               <tr key={m}><td className="mono small">{short(m)}</td><td className="small">{nice(v.true)}</td><td className="num">{pct(v.planted_branch_share, 0)}</td>
                 <td className={`small ${v.true === v.top_rule_category ? "" : "err"}`}>{v.top_rule_category ? nice(v.top_rule_category) : "—"}</td></tr>))}</tbody>
@@ -195,6 +220,10 @@ function RQ3({ r }: { r: any }) {
       <h3>RQ3 · Predictive validity: {r.source.toUpperCase()} diagnostics → independent held-out error</h3>
       <Context q="Do our test scores predict errors on other datasets?"
         take={real ? "Partly. Across the 12 real models, constituent failures still predict HANS constituent errors once MNLI accuracy is held fixed (partial ρ 0.84, Holm p = 0.01). Most other links mostly restate accuracy." : "Weakly. Most links weaken once plain accuracy is held fixed (partial ρ)."} />
+      <Plain>
+        <p>A test is only worth running if it tells you something beyond itself. Here: if a model fails a lot of our "constituent" edits, does it also make more mistakes on a completely separate dataset? Each dot is one model. Dots rising from left to right mean "yes, our test predicts real-world errors".</p>
+        <p><b>ρ</b> (rho) measures how well the dots line up, from −1 to 1. But better models are better at everything, so the "partial ρ" checks whether the test still predicts errors <i>after</i> allowing for overall skill. A high partial ρ means the test adds real information.</p>
+      </Plain>
       <Guide title="How to read these plots">
         <p className="small">A diagnostic is only useful if it tells you something about the real world. For each edit type we take every model's failure rate on MNLI-derived tests (x-axis) and compare it with the same model's error on a dataset we never edited: HANS or ANLI (y-axis). <Term t="Spearman ρ" /> measures how well the ranking matches. Because better models tend to do better on everything, the <Term t="partial ρ" /> removes what MNLI accuracy already explains. p-values use exact permutation tests with <Term t="Holm correction" />. Models trained on the held-out set (e.g. ANLI) are excluded from that test.</p>
       </Guide>
@@ -230,9 +259,11 @@ function Judges({ r, id }: { r: any; id?: string }) {
       <h3>Judge reliability — {r.dataset.toUpperCase()}</h3>
       <Context q="Can we trust the models that double-check each edit?"
         take={<>Mostly. The weighted <Term t="judge ensemble" /> is right on {pct(ens?.original_accuracy, 0)} of original items{old ? <> vs {pct(old.original_accuracy, 0)} for the single v1 judge</> : ""}. Judges still miss many constituent edits, because they are NLI models with the same blind spot, so they flag but never veto in the default mode.</>} />
+      <Plain>Judges are three strong, separate AI models that double-check each edited sentence's expected answer before it is used as a test. This table checks the checkers: how often each judge is right on its own, and how often it agrees with the edit rules. More reliable judges get a bigger vote (the weight). Darker cells = more disagreement.</Plain>
+      <div style={{ marginBottom: 8 }}><HeatLegend what="disagreement" /></div>
       <div style={{ overflowX: "auto" }}>
         <table className="heat">
-          <thead><tr><th>Judge</th><th className="num">original acc.</th><th className="num">agrees with rule</th>{ivs.map(iv => <th key={iv} className="num">{nice(iv)}</th>)}<th className="num">weight</th></tr></thead>
+          <thead><tr><th>Judge</th><Th num text="How often the judge is right on the original, unedited pairs.">original acc.</Th><Th num text="How often the judge agrees with the expected answer the edit rule produced.">agrees with rule</Th>{ivs.map(iv => <th key={iv} className="num">{nice(iv)}</th>)}<Th num text="How much this judge's vote counts, based on its accuracy on a separate set. Higher = louder vote.">weight</Th></tr></thead>
           <tbody>{rows.filter(([k]) => k !== "ensemble_plain_majority").map(([k, v]) => (
             <tr key={k}><td className="mono small">{k.replace(/^judge-/, "")}</td><td className="num">{pct(v.original_accuracy)}</td><td className="num">{pct(v.agrees_with_rule_label)}</td>
               {ivs.map(iv => { const x = v.by_intervention?.[iv]?.agreement; return <td key={iv} className="cell" style={heat(x == null ? null : 1 - x)}>{pct(x, 0)}</td>; })}
@@ -253,8 +284,12 @@ function Consistency({ r, id }: { r: any; id?: string }) {
       <h3>Contrast consistency and calibration — {r.dataset.toUpperCase()}</h3>
       <Context q="Is the model right for a whole cluster of related sentences, and does it know when it's wrong?"
         take={<>Rarely. The best real model, {best[0]}, is right on an original and all its edits only <b>{pct(best[1].contrast_consistency.consistency, 0)}</b> of the time. Confidence gets less trustworthy after edits (higher <Term t="ECE" />).</>} />
+      <Plain>
+        <p><b>Consistency</b> asks a tougher question than accuracy: take one sentence pair and all its edited versions; did the model get <i>every one</i> right? A student who understood the topic gets the whole set right; one who guessed gets some right by luck. Low consistency means right answers are often accidental.</p>
+        <p><b>ECE</b> measures over-confidence: the gap between how sure the model claims to be and how often it is right. 0 is perfect. When it grows after edits, the model stays confident while being wrong, which is dangerous in practice.</p>
+      </Plain>
       <table>
-        <thead><tr><th>Model</th><th className="num">original acc.</th><th className="num">consistency</th><th className="num">given original right</th><th className="num">ECE original</th><th className="num">ECE edited</th></tr></thead>
+        <thead><tr><th>Model</th><th className="num">original acc.</th><Th num k="contrast consistency">consistency</Th><Th num text="Consistency counting only pairs the model got right before editing: of those, how many survive every edit.">given original right</Th><Th num text="Over-confidence on the original pairs. 0 is perfect.">ECE original</Th><Th num text="Over-confidence on the edited pairs. Higher than the original means the model is confidently wrong more often after edits.">ECE edited</Th></tr></thead>
         <tbody>{rows.map(([m, v]) => (
           <tr key={m}><td className="mono small">{short(m)}</td><td className="num">{pct(v.original_accuracy)}</td>
             <td className="num"><b>{pct(v.contrast_consistency?.consistency)}</b></td><td className="num">{pct(v.contrast_consistency?.consistency_given_original_correct)}</td>
@@ -280,10 +315,11 @@ function Saliency({ r }: { r: any }) {
       <h3>Inside the model · <Term t="Integrated Gradients" /> — {r.dataset.toUpperCase()}</h3>
       <Context q="When a model fails, is it actually looking at the overlapping words?"
         take={<>Often, yes. In <b>{sig.length}</b> of {rows.length} model × edit cells, the model put significantly more weight on words shared with the premise when it failed than when it passed. That is white-box support for the word-overlap shortcut.</>} />
+      <Plain>This looks <b>inside</b> the neural network, using a method that credits each word with part of the decision. The question: when the model gets an edit wrong, is it leaning on the words the two sentences share? Each row compares failed and passed tests. A positive red difference means the model leaned more on shared words when it failed: direct evidence of the word-overlap shortcut.</Plain>
       <label className="row small" style={{ fontWeight: 400 }}><input type="checkbox" style={{ width: "auto" }} checked={onlySig} onChange={e => setOnlySig(e.target.checked)} /> only cells where the difference is clearly above zero</label>
       <div style={{ overflowX: "auto", maxHeight: 420 }}>
         <table>
-          <thead><tr><th>Model</th><th>Edit</th><th className="num">overlap share · failed</th><th className="num">· passed</th><th className="num">difference [95% CI]</th></tr></thead>
+          <thead><tr><Th k="target model">Model</Th><Th k="edit">Edit</Th><Th num text="When the model failed: the share of its attention-like credit given to words shared by both sentences.">overlap share · failed</Th><Th num text="The same share when the model passed.">· passed</Th><Th num text="Failed minus passed, with its 95% range. Red: clearly above zero, so failures lean more on shared words.">difference [95% CI]</Th></tr></thead>
           <tbody>{list.map(({ m, iv, c }) => { const d = c.overlap_diff_failed_minus_passed; return (
             <tr key={m + iv}><td className="mono small">{short(m)}</td><td className="small">{nice(iv)}</td><td className="num">{pct(c.failed.overlap, 0)}</td><td className="num">{pct(c.passed.overlap, 0)}</td>
               <td className="num" style={{ color: d.ci95[0] > 0 ? "var(--bad)" : undefined }}>{d.diff >= 0 ? "+" : ""}{f2(d.diff)} [{f2(d.ci95[0])}, {f2(d.ci95[1])}]</td></tr>); })}</tbody>
@@ -302,6 +338,10 @@ function Artifacts({ r }: { r: any }) {
       <h3>Annotation artifacts in the training data</h3>
       <Context q="Does MNLI itself leak the answer through the hypothesis alone?"
         take={<>Yes, partly. A classifier that never sees the premise gets <b>{pct(ho.mnli_dev.accuracy, 0)}</b> on MNLI (chance {pct(ho.mnli_dev.majority_class, 0)}) but only {pct(ho.anli_r1.accuracy, 0)} on ANLI, which was written to remove such cues. Words like <i>no</i>, <i>never</i>, <i>nothing</i> signal contradiction.</>} />
+      <Plain>
+        <p>Sometimes the training data itself contains giveaways. MNLI was written by people, and when asked to write a false statement they often used words like "no" or "never". A model can learn "'never' means contradiction" without reading the first sentence at all.</p>
+        <p>The test: hide the first sentence entirely and see how well a model still does. Anything above chance (33%) means the answer leaks through the second sentence alone.</p>
+      </Plain>
       <div className="grid g2">
         <div>
           <h4>Words that give the label away</h4>
@@ -315,7 +355,7 @@ function Artifacts({ r }: { r: any }) {
         <div>
           <h4>Do the trained models use it?</h4>
           <table>
-            <thead><tr><th>Model</th><th className="num">full input</th><th className="num">premise blanked</th><th className="num">same answer</th></tr></thead>
+            <thead><tr><Th k="target model">Model</Th><Th num text="Accuracy with both sentences, as normal.">full input</Th><Th num text="Accuracy when the first sentence is deleted. Above 33% means the second sentence alone gives the answer away.">premise blanked</Th><Th num text="How often the model gives the same answer with and without the first sentence. High means it barely uses the first sentence.">same answer</Th></tr></thead>
             <tbody>{probe.map(([m, v]) => (
               <tr key={m}><td className="mono small">{short(m)}</td><td className="num">{pct(v.full_accuracy)}</td><td className="num">{pct(v.hyp_only_accuracy)}</td><td className="num">{pct(v.agreement_with_full)}</td></tr>))}</tbody>
           </table>
@@ -330,6 +370,7 @@ function Limits() {
   return (
     <div className="panel" id="limits">
       <h3>Limitations: what these results do not show</h3>
+      <Plain>Every study has limits. Honest research lists them so readers know how far to trust each claim.</Plain>
       <ul className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7 }}>
         <li><b>Behaviour, not mechanism.</b> A failure shows what a model does, not why. Diagnoses and saliency are evidence, not proof of internal reasoning.</li>
         <li><b>Few models.</b> RQ3 correlations rest on 11–12 real models, so confidence intervals are wide.</li>

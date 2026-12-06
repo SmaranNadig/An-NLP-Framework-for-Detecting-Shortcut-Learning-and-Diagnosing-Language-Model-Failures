@@ -130,8 +130,120 @@ async def import_dataset(file: UploadFile = File(...), name: str = Form(...), ta
 
 @app.get("/api/models")
 def list_models(task: str | None = None):
+    from research.models.registry import refresh_finetuned
+
+    refresh_finetuned()   # pick up checkpoints trained since the server started
     return [{"name": k, **v} for k, v in MODELS.items() if v.get("role") != "validator"
             and (task is None or v["task"] == task)]
+
+
+TRAINING_DATA = {  # what each checkpoint saw in training, for the model catalogue
+    "prajjwal1": "MNLI", "typeform": "MNLI", "cross-encoder/nli-deberta": "SNLI + MNLI",
+    "MoritzLaurer/DeBERTa-v3-base-mnli": "MNLI", "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli": "MNLI + FEVER + ANLI",
+    "MoritzLaurer/DeBERTa-v3-large": "MNLI + FEVER + ANLI + LingNLI + WANLI", "FacebookAI/roberta-large-mnli": "MNLI",
+    "facebook/bart-large-mnli": "MNLI", "ynie/roberta-large": "SNLI + MNLI + FEVER + ANLI R1-R3",
+    "Qwen/": "none for NLI (instruction-tuned LLM, used zero-shot)", "cross-encoder/nli-distilroberta": "SNLI + MNLI",
+}
+
+
+def _training_data(spec: dict) -> str:
+    if spec.get("finetuned"):
+        f = spec["finetuned"]
+        return f"base model, then {f['n_examples']:,} examples: {f['arm_label']}"
+    if spec.get("kind") == "synthetic":
+        return "none (hand-written rule)"
+    hub = spec.get("hub_id", "")
+    hits = [k for k in TRAINING_DATA if hub.startswith(k)]   # longest prefix wins (base-mnli vs base-mnli-fever-anli)
+    return TRAINING_DATA[max(hits, key=len)] if hits else "see model card"
+
+
+@app.get("/api/models/catalog")
+def model_catalog():
+    """Every model (targets, judges, synthetic, fine-tuned) with role, training data and the
+    study's headline results for it, so the dashboard can explain what each one is."""
+    from research.models.registry import refresh_finetuned
+
+    refresh_finetuned()
+    res = REPORTS / "results"
+    load = lambda n: json.loads((res / f"{n}.json").read_text()) if (res / f"{n}.json").exists() else {}
+    base, judges_h, judges_m, debias = load("baseline_accuracy"), load("judges_hans"), load("judges_mnli"), load("debias")
+    weights = judges_h.get("weights", {})
+    ft_results = {n: m for b in debias.get("bases", {}).values() for n, m in b.get("models", {}).items()}
+    out = []
+    for name, spec in MODELS.items():
+        row = {"name": name, "role": "fine-tuned" if spec.get("finetuned") else spec.get("role"),
+               "family": spec.get("family"), "params": spec.get("params"), "hub_id": spec.get("hub_id"),
+               "kind": spec.get("kind"), "training_data": _training_data(spec), "shortcut": spec.get("shortcut"),
+               "finetuned": spec.get("finetuned"), "results": {}}
+        if name in ft_results:
+            b = ft_results[name]["benchmarks"]
+            row["results"] = {"hans": b["hans"]["accuracy"], "mnli": b["mnli"]["accuracy"],
+                              "anli_r1": b["anli_r1"]["accuracy"], "hans_full": True,
+                              **{f"hans_{h}": b["hans"].get(f"{h}/non_entailment")
+                                 for h in ("lexical_overlap", "subsequence", "constituent")}}
+        elif any(name in base.get(d, {}) for d in base):
+            row["results"] = {d: base[d][name]["accuracy"] for d in base if name in base[d]}
+            row["results"].update({f"hans_{h}": base.get("hans", {}).get(name, {}).get(f"{h}/non_entailment")
+                                   for h in ("lexical_overlap", "subsequence", "constituent")})
+        if name in weights:
+            row["judge"] = {"weight_binary": weights[name]["nli2"], "weight_3class": weights[name]["nli3"],
+                            "hans_accuracy": judges_h.get("judges", {}).get(name, {}).get("original_accuracy"),
+                            "mnli_accuracy": judges_m.get("judges", {}).get(name, {}).get("original_accuracy"),
+                            "hans_rule_agreement": judges_h.get("judges", {}).get(name, {}).get("agrees_with_rule_label")}
+        out.append(row)
+    return out
+
+
+class PlaygroundIn(BaseModel):
+    premise: str = Field(min_length=1, max_length=1000)
+    hypothesis: str = Field(min_length=1, max_length=1000)
+    gold: str = "entailment"
+    models: list[str] = Field(default_factory=lambda: ["bert-small-mnli"], min_length=1, max_length=3)
+    validation: str = "full"
+
+
+@app.post("/api/playground")
+def playground(body: PlaygroundIn):
+    from research.playground import analyze
+
+    try:
+        return analyze(body.premise, body.hypothesis, body.gold, body.models, body.validation)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+class ExplainIn(BaseModel):
+    premise: str = Field(min_length=1, max_length=1000)
+    hypothesis: str = Field(min_length=1, max_length=1000)
+    model: str
+    label: str | None = None   # explain this native label instead of the model's own answer
+
+
+@app.post("/api/explain")
+def explain(body: ExplainIn):
+    """Word reliance (leave-one-word-out) for one model on one pair, plus the shortcut check:
+    the dashboard's on-demand "why did it answer that?" for any test case."""
+    from research.explain import explain_prediction, shortcut_check
+    from research.models.registry import MODELS, get_model
+    from research.playground import _LOCK
+
+    if body.model not in MODELS:
+        raise HTTPException(404, f"unknown model {body.model}")
+    with _LOCK:
+        m = get_model(body.model)
+        pred = m.predict_one((body.premise, body.hypothesis))
+        exp = explain_prediction(m, body.premise, body.hypothesis, body.label or pred.label)
+    return {"label": pred.label, "probs": pred.probs, "explanation": exp,
+            "shortcut_check": shortcut_check(body.premise, body.hypothesis)}
+
+
+@app.get("/api/playground/example")
+def playground_example(dataset: str = "hans", seed: int | None = None):
+    from research.playground import random_example
+
+    if dataset not in ("hans", "mnli", "anli_r1"):
+        raise HTTPException(422, "dataset must be hans, mnli or anli_r1")
+    return random_example(dataset, seed)
 
 
 @app.get("/api/interventions")
@@ -406,6 +518,15 @@ def robustness(validation: str = "full", failure_def: str = "checklist"):
 def studies():
     d = REPORTS / "results"
     return {p.stem: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))} if d.exists() else {}
+
+
+@app.get("/api/studies/{name}")
+def study(name: str):
+    """One study result file (lighter than /api/studies for pages that need a single one)."""
+    f = REPORTS / "results" / f"{name}.json"
+    if not name.replace("_", "").isalnum() or not f.exists():
+        raise HTTPException(404, "no such study result")
+    return json.loads(f.read_text())
 
 
 # Serve the built dashboard if present (npm run build in frontend/), with a

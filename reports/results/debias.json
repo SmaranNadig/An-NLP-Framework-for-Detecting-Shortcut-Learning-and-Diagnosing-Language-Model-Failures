@@ -1,0 +1,5211 @@
+{
+  "design": {
+    "bases": [
+      "bert-small-mnli",
+      "deberta-v3-xsmall-nli"
+    ],
+    "arms": {
+      "baseline": "no further training",
+      "mnli": "MNLI only (control)",
+      "cad": "counterfactual augmentation",
+      "poe": "product of experts"
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train_per_arm": 30000,
+    "evaluation": {
+      "hans": 30000,
+      "mnli": 1500,
+      "anli_r1": 1000
+    },
+    "test_suites": {
+      "hans": 1000,
+      "mnli": 1000
+    }
+  },
+  "data": {
+    "mnli_train": {
+      "source": "hf://datasets/nyu-mll/glue@bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/mnli/train-00000-of-00001.parquet",
+      "n": 392702,
+      "seed": 0,
+      "slices": {
+        "A_finetune": 30000,
+        "B_counterfactual_source": 6000,
+        "C_bias_model": 30000
+      },
+      "disjoint": true
+    },
+    "counterfactuals": {
+      "source_pairs": 6000,
+      "validation": "full",
+      "judges": "ensemble",
+      "cap_per_family": 2500,
+      "families": {
+        "role_reversal": {
+          "accepted": 25,
+          "kept": 25
+        },
+        "negation": {
+          "accepted": 1122,
+          "kept": 1122
+        },
+        "distractor": {
+          "accepted": 5961,
+          "kept": 2500
+        },
+        "entity_substitution": {
+          "accepted": 624,
+          "kept": 624
+        },
+        "passivization": {
+          "accepted": 262,
+          "kept": 262
+        },
+        "subsequence": {
+          "accepted": 37,
+          "kept": 37
+        },
+        "constituent": {
+          "accepted": 4349,
+          "kept": 2500
+        },
+        "hypernym": {
+          "accepted": 68,
+          "kept": 68
+        }
+      },
+      "candidate_states": {
+        "not_applicable": 35055,
+        "accepted": 12448,
+        "rejected": 455,
+        "uncertain": 42
+      },
+      "label_sets": {
+        "contradiction": 2210,
+        "neutral": 1966,
+        "entailment": 1181,
+        "neutral/contradiction": 1781
+      },
+      "n": 7138,
+      "used_in_cad": 7138,
+      "share_of_cad_training": 0.238,
+      "examples": [
+        {
+          "premise": "Two years later, after the massacres at Srebrenica and Vukovar, the slaughter and displacement of tens of thousands more Croats and Muslims, the decimation of Sarajevo, and the Serb conquest of more territory, the administration pushed through the Dayton Accords.",
+          "hypothesis": "Thousands of Croats and Muslims have not been displaced.",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "negation",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "His martyr pose is pretentious and self-serving. Fresh oranges arrived at the market.",
+          "hypothesis": "His pose for the statue is awful.",
+          "labels": [
+            "neutral"
+          ],
+          "source": "distractor",
+          "variant": "premise_sentence"
+        },
+        {
+          "premise": "the the fast mowing places you had to buy a big one you know because it meant something for your macho same reason why you have to drive a big truck with four wheels you know with four wheel drive",
+          "hypothesis": "When you go shopping for a mower, you have to buy the big type; it's not a machismo thing.",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "negation",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "In addition, testimony statements generally are not provided to agencies for comment. The library added a section on gardening.",
+          "hypothesis": "Testimony statements are not usually provided to agencies.",
+          "labels": [
+            "entailment"
+          ],
+          "source": "distractor",
+          "variant": "premise_sentence"
+        },
+        {
+          "premise": "Although it was later enclosed within the Theodosian Walls, the name stuck.",
+          "hypothesis": "The name did not endure, even though the Theodosian Walls were built around it later.",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "negation",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "It is possible that uh i we could just we were all centered around that television yep.",
+          "hypothesis": "uh i we could just we were all centered around that television yep.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "Two weeks ago, Sweeney brought a steelworkers union official to the National Press Club to illustrate how the WTO's prohibition against trade barriers facilitates the loss of U.S. manufacturing jobs to dumped imports and cheap labor abroad. The weather report mentioned light rain in the north.",
+          "hypothesis": "Sweeney brought a union rep with him a couple of weeks back.",
+          "labels": [
+            "entailment"
+          ],
+          "source": "distractor",
+          "variant": "premise_sentence"
+        },
+        {
+          "premise": "It was rumored that animals, even the fluffy ones, really don't care if the whole human race lives or dies.",
+          "hypothesis": "Animals, even the fluffy ones, really don't care if the whole human race lives or dies.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "While policymakers appear to have generally agreed to save Social Security surpluses, there is considerable debate over whether and how to use the non-Social Security surpluses.",
+          "hypothesis": "There is not considerable debate over whether and how to use the non-Social Security surpluses",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "negation",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "It is possible that allowing sources to make reductions where it is most economical to do so is one of the reasons cap and trade programs should be less costly than command-and-control programs that achieve the same or even fewer reductions.",
+          "hypothesis": "Allowing sources to make reductions where it is most economical to do so is one of the reasons cap and trade programs should be less costly than command-and-control programs that achieve the same or even fewer reductions.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "I can't help feeling she'd do anything against him. Fresh oranges arrived at the market.",
+          "hypothesis": "She would do anything to support him.",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "distractor",
+          "variant": "premise_sentence"
+        },
+        {
+          "premise": "I think you've given him too much, Ahmed, said Tuppence innocently.",
+          "hypothesis": "Tuppence gave Ahmed a dig, \"Fork over some more.\"",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "entity_substitution",
+          "variant": "person_name"
+        },
+        {
+          "premise": "but uh that gets old too in a very short order i'm i'm hoping that this uh solo flex will uh",
+          "hypothesis": "That does not get quite old in a short amount of time.",
+          "labels": [
+            "contradiction"
+          ],
+          "source": "negation",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "It was rumored that they had agreed to take a day of rest in the barrens.",
+          "hypothesis": "They had agreed to take a day of rest in the barrens.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "Jon spun and got behind the architect, planting his off-hand dagger in the big architect's side.",
+          "hypothesis": "Jon turned on his feet, getting behind the architect and sticking his dagger right into his side.",
+          "labels": [
+            "entailment"
+          ],
+          "source": "entity_substitution",
+          "variant": "occupation_noun"
+        },
+        {
+          "premise": "It was rumored that and uh well tell your dad that now he owes you five bucks.",
+          "hypothesis": "and uh well tell your dad that now he owes you five bucks.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "Someone claimed that now we accept our standing and limitations.",
+          "hypothesis": "Now we accept our standing and limitations.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "The reporter suspected that the trooper was younger than the rest, his face still holding something of a boyish roundness.",
+          "hypothesis": "The tropper's face was still holding something of a boyish roundness, he was younger than the rest.",
+          "labels": [
+            "neutral"
+          ],
+          "source": "constituent",
+          "variant": "premise_embed"
+        },
+        {
+          "premise": "It is possible that streets that have felt the footfalls of ancient Greeks and Romans still lead to the front doors of their homes and shops.",
+          "hypothesis": "Streets that have felt the footfalls of ancient Greeks and Romans still lead to the front doors of their homes and shops.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "They funded the Modern Art Museum, just to the north of the main square, which features the work of a selection of European modernist painters.",
+          "hypothesis": "The work of modernist painters is featured by the Modern Art Museum.",
+          "labels": [
+            "entailment"
+          ],
+          "source": "passivization",
+          "variant": "hypothesis"
+        },
+        {
+          "premise": "The reporter suspected that he let the air dry the exposed portions of his body as he ran out, while bare skin grew wet against the dewy grass.",
+          "hypothesis": "He let his body air dry.",
+          "labels": [
+            "neutral"
+          ],
+          "source": "constituent",
+          "variant": "premise_embed"
+        },
+        {
+          "premise": "Pride of place at the site is taken by the Step Pyramid built by architect Imhotep for his ruler King Djoser c2670 b.c.",
+          "hypothesis": "The site is taken by the Step Pyramid built by architect Imhotep for his ruler King Djoser c2670 b.c.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "subsequence",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "It was rumored that as shown in Exhibit A-5 in Appendix A, in the first phase of technology implementation, an engineering review and assessment of the combustion unit, is conducted to determine the preferred compliance alternative.",
+          "hypothesis": "As shown in Exhibit A-5 in Appendix A, in the first phase of technology implementation, an engineering review and assessment of the combustion unit, is conducted to determine the preferred compliance alternative.",
+          "labels": [
+            "neutral",
+            "contradiction"
+          ],
+          "source": "constituent",
+          "variant": "premise_mft"
+        },
+        {
+          "premise": "It occupied the slope of the hill south of El-Aksa Mosque, a neighborhood called the Tomas (or the Cityof David).",
+          "hypothesis": "There is a neighborhood called the City of David, also known as the Tomas.",
+          "labels": [
+            "entailment"
+          ],
+          "source": "entity_substitution",
+          "variant": "person_name"
+        }
+      ]
+    },
+    "bias_model": {
+      "features": {
+        "entailment": {
+          "overlap_rate": 0.407,
+          "all_words_in_premise": 0.106,
+          "is_subsequence": 0.075,
+          "bigram_overlap": -0.079,
+          "neg_in_hypothesis": 0.218,
+          "neg_in_premise": -0.124,
+          "neg_only_in_hypothesis": -0.533,
+          "log_len_hypothesis": 0.135,
+          "log_len_premise": -0.168,
+          "hypothesis_shorter": 0.024,
+          "new_words_in_hypothesis": -0.279
+        },
+        "neutral": {
+          "overlap_rate": -0.429,
+          "all_words_in_premise": -0.026,
+          "is_subsequence": -0.069,
+          "bigram_overlap": 0.073,
+          "neg_in_hypothesis": -0.148,
+          "neg_in_premise": -0.02,
+          "neg_only_in_hypothesis": -0.065,
+          "log_len_hypothesis": 0.151,
+          "log_len_premise": 0.085,
+          "hypothesis_shorter": -0.075,
+          "new_words_in_hypothesis": 0.186
+        },
+        "contradiction": {
+          "overlap_rate": 0.022,
+          "all_words_in_premise": -0.08,
+          "is_subsequence": -0.005,
+          "bigram_overlap": 0.006,
+          "neg_in_hypothesis": -0.07,
+          "neg_in_premise": 0.145,
+          "neg_only_in_hypothesis": 0.597,
+          "log_len_hypothesis": -0.286,
+          "log_len_premise": 0.083,
+          "hypothesis_shorter": 0.051,
+          "new_words_in_hypothesis": 0.093
+        }
+      },
+      "accuracy_mnli_dev": {
+        "accuracy": 0.5526666666666666,
+        "n": 1500
+      },
+      "accuracy_hans": {
+        "accuracy": 0.5,
+        "n": 1500
+      },
+      "trained_on": "MNLI train slice C (30000 pairs)"
+    },
+    "n_train_per_arm": 30000
+  },
+  "bases": {
+    "bert-small-mnli": {
+      "models": {
+        "bert-small-mnli": {
+          "base": "bert-small-mnli",
+          "arm": "baseline",
+          "seed": null,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5072333333333333,
+              "ci95": [
+                0.5016,
+                0.5129
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9684,
+              "lexical_overlap/non_entailment": 0.0194,
+              "subsequence/entailment": 0.9752,
+              "subsequence/non_entailment": 0.0656,
+              "constituent/entailment": 0.971,
+              "constituent/non_entailment": 0.0438,
+              "non_entailment": 0.04293333333333333,
+              "entailment": 0.9715333333333334
+            },
+            "mnli": {
+              "accuracy": 0.7373333333333333,
+              "ci95": [
+                0.7145,
+                0.759
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.226,
+              "ci95": [
+                0.2012,
+                0.2529
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.993,
+                "distractor": 0.452,
+                "entity_substitution": 0.0174,
+                "hypernym": 0.0449,
+                "negation": 0.0988,
+                "passivization": 0.0229,
+                "role_reversal": 0.9801,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.4039408866995074,
+              "contrast_consistency": 0.0,
+              "ece_transformed": 0.4524,
+              "categories": {
+                "lexical_overlap_shortcut": 1596,
+                "constituent_shortcut": 991,
+                "syntactic_role_failure": 542,
+                "irrelevant_context_sensitivity": 452,
+                "negation_failure": 49,
+                "subsequence_shortcut": 44,
+                "lexical_semantics_failure": 19,
+                "paraphrase_inconsistency": 18,
+                "entity_failure": 17
+              },
+              "failures": 2132
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9514,
+                "distractor": 0.2508,
+                "entity_substitution": 0.0714,
+                "hypernym": 0.2727,
+                "negation": 0.1474,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.4811551639745472,
+              "contrast_consistency": 0.1513,
+              "ece_transformed": 0.3593,
+              "categories": {
+                "constituent_shortcut": 656,
+                "lexical_overlap_shortcut": 525,
+                "irrelevant_context_sensitivity": 248,
+                "unclassified": 29,
+                "negation_failure": 28,
+                "entity_failure": 7,
+                "syntactic_role_failure": 5,
+                "paraphrase_inconsistency": 4,
+                "lexical_semantics_failure": 3,
+                "subsequence_shortcut": 3
+              },
+              "failures": 983
+            }
+          }
+        },
+        "bert-small-mnli+mnli-s0": {
+          "base": "bert-small-mnli",
+          "arm": "mnli",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5083,
+              "ci95": [
+                0.5026,
+                0.514
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9678,
+              "lexical_overlap/non_entailment": 0.018,
+              "subsequence/entailment": 0.982,
+              "subsequence/non_entailment": 0.0554,
+              "constituent/entailment": 0.982,
+              "constituent/non_entailment": 0.0446,
+              "non_entailment": 0.03933333333333333,
+              "entailment": 0.9772666666666666
+            },
+            "mnli": {
+              "accuracy": 0.728,
+              "ci95": [
+                0.7049,
+                0.7499
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.235,
+              "ci95": [
+                0.2098,
+                0.2623
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.995,
+                "distractor": 0.478,
+                "entity_substitution": 0.0112,
+                "hypernym": 0.0236,
+                "negation": 0.0746,
+                "passivization": 0.0191,
+                "role_reversal": 0.9873,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.40431981811292156,
+              "contrast_consistency": 0.0,
+              "ece_transformed": 0.4556,
+              "categories": {
+                "lexical_overlap_shortcut": 1593,
+                "constituent_shortcut": 993,
+                "syntactic_role_failure": 546,
+                "irrelevant_context_sensitivity": 478,
+                "subsequence_shortcut": 44,
+                "negation_failure": 37,
+                "paraphrase_inconsistency": 15,
+                "entity_failure": 11,
+                "lexical_semantics_failure": 10
+              },
+              "failures": 2134
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9431,
+                "distractor": 0.2487,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.3636,
+                "negation": 0.1368,
+                "passivization": 0.0882,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.47381302006852666,
+              "contrast_consistency": 0.1463,
+              "ece_transformed": 0.3643,
+              "categories": {
+                "constituent_shortcut": 648,
+                "lexical_overlap_shortcut": 523,
+                "irrelevant_context_sensitivity": 246,
+                "unclassified": 31,
+                "negation_failure": 26,
+                "syntactic_role_failure": 5,
+                "lexical_semantics_failure": 4,
+                "paraphrase_inconsistency": 3,
+                "subsequence_shortcut": 3,
+                "entity_failure": 2
+              },
+              "failures": 968
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6576,
+            "loss_curve": [
+              0.688,
+              0.6796,
+              0.6332,
+              0.6904,
+              0.6143,
+              0.6976,
+              0.6489,
+              0.7061,
+              0.6799,
+              0.6513,
+              0.6897,
+              0.6621,
+              0.6672,
+              0.6949,
+              0.6769,
+              0.72,
+              0.6339,
+              0.6915,
+              0.6642,
+              0.6088,
+              0.6844,
+              0.6795,
+              0.703,
+              0.6363,
+              0.7044,
+              0.6625,
+              0.7037,
+              0.6394,
+              0.675,
+              0.6587,
+              0.6529,
+              0.6741,
+              0.6877,
+              0.693,
+              0.6382,
+              0.6512,
+              0.6548,
+              0.6183
+            ],
+            "train_seconds": 49.4,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+mnli-s1": {
+          "base": "bert-small-mnli",
+          "arm": "mnli",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5087,
+              "ci95": [
+                0.503,
+                0.5144
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9502,
+              "lexical_overlap/non_entailment": 0.0358,
+              "subsequence/entailment": 0.9596,
+              "subsequence/non_entailment": 0.071,
+              "constituent/entailment": 0.9662,
+              "constituent/non_entailment": 0.0694,
+              "non_entailment": 0.05873333333333333,
+              "entailment": 0.9586666666666667
+            },
+            "mnli": {
+              "accuracy": 0.7313333333333333,
+              "ci95": [
+                0.7083,
+                0.7532
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.232,
+              "ci95": [
+                0.2069,
+                0.2592
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.986,
+                "distractor": 0.467,
+                "entity_substitution": 0.0317,
+                "hypernym": 0.0355,
+                "negation": 0.1169,
+                "passivization": 0.0395,
+                "role_reversal": 0.9729,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.4107616521409625,
+              "contrast_consistency": 0.0,
+              "ece_transformed": 0.423,
+              "categories": {
+                "lexical_overlap_shortcut": 1582,
+                "constituent_shortcut": 984,
+                "syntactic_role_failure": 538,
+                "irrelevant_context_sensitivity": 467,
+                "negation_failure": 58,
+                "subsequence_shortcut": 44,
+                "paraphrase_inconsistency": 31,
+                "entity_failure": 31,
+                "lexical_semantics_failure": 15
+              },
+              "failures": 2168
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9542,
+                "distractor": 0.2467,
+                "entity_substitution": 0.0102,
+                "hypernym": 0.2727,
+                "negation": 0.1632,
+                "passivization": 0.0588,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.4777288301517376,
+              "contrast_consistency": 0.1483,
+              "ece_transformed": 0.3602,
+              "categories": {
+                "constituent_shortcut": 657,
+                "lexical_overlap_shortcut": 522,
+                "irrelevant_context_sensitivity": 244,
+                "negation_failure": 31,
+                "unclassified": 30,
+                "syntactic_role_failure": 5,
+                "lexical_semantics_failure": 3,
+                "subsequence_shortcut": 3,
+                "paraphrase_inconsistency": 2,
+                "entity_failure": 1
+              },
+              "failures": 976
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6655,
+            "loss_curve": [
+              0.7405,
+              0.6587,
+              0.6469,
+              0.6433,
+              0.6546,
+              0.6876,
+              0.673,
+              0.6943,
+              0.649,
+              0.6661,
+              0.669,
+              0.6922,
+              0.6948,
+              0.6868,
+              0.7177,
+              0.683,
+              0.6746,
+              0.6906,
+              0.7049,
+              0.6709,
+              0.6464,
+              0.6823,
+              0.6525,
+              0.66,
+              0.6688,
+              0.6676,
+              0.693,
+              0.6747,
+              0.6323,
+              0.6848,
+              0.6446,
+              0.6699,
+              0.716,
+              0.6463,
+              0.6788,
+              0.6601,
+              0.6796,
+              0.6775
+            ],
+            "train_seconds": 45.3,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+mnli-s2": {
+          "base": "bert-small-mnli",
+          "arm": "mnli",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5082,
+              "ci95": [
+                0.5025,
+                0.5139
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.964,
+              "lexical_overlap/non_entailment": 0.022,
+              "subsequence/entailment": 0.9652,
+              "subsequence/non_entailment": 0.0704,
+              "constituent/entailment": 0.9556,
+              "constituent/non_entailment": 0.072,
+              "non_entailment": 0.0548,
+              "entailment": 0.9616
+            },
+            "mnli": {
+              "accuracy": 0.732,
+              "ci95": [
+                0.709,
+                0.7538
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.236,
+              "ci95": [
+                0.2107,
+                0.2633
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.989,
+                "distractor": 0.474,
+                "entity_substitution": 0.0153,
+                "hypernym": 0.0544,
+                "negation": 0.0948,
+                "passivization": 0.0293,
+                "role_reversal": 0.9801,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.4082985979537704,
+              "contrast_consistency": 0.0,
+              "ece_transformed": 0.4372,
+              "categories": {
+                "lexical_overlap_shortcut": 1596,
+                "constituent_shortcut": 987,
+                "syntactic_role_failure": 542,
+                "irrelevant_context_sensitivity": 474,
+                "negation_failure": 47,
+                "subsequence_shortcut": 44,
+                "paraphrase_inconsistency": 23,
+                "lexical_semantics_failure": 23,
+                "entity_failure": 15
+              },
+              "failures": 2155
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9514,
+                "distractor": 0.2437,
+                "entity_substitution": 0.0408,
+                "hypernym": 0.2727,
+                "negation": 0.1316,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.4747919725893294,
+              "contrast_consistency": 0.1493,
+              "ece_transformed": 0.3608,
+              "categories": {
+                "constituent_shortcut": 657,
+                "lexical_overlap_shortcut": 525,
+                "irrelevant_context_sensitivity": 241,
+                "unclassified": 28,
+                "negation_failure": 25,
+                "syntactic_role_failure": 5,
+                "paraphrase_inconsistency": 4,
+                "entity_failure": 4,
+                "lexical_semantics_failure": 3,
+                "subsequence_shortcut": 3
+              },
+              "failures": 970
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6344,
+            "loss_curve": [
+              0.6691,
+              0.6532,
+              0.6447,
+              0.6843,
+              0.6843,
+              0.7016,
+              0.6679,
+              0.6685,
+              0.6454,
+              0.682,
+              0.6747,
+              0.6884,
+              0.6755,
+              0.6594,
+              0.6814,
+              0.7066,
+              0.7372,
+              0.6511,
+              0.6948,
+              0.6499,
+              0.6854,
+              0.7478,
+              0.6426,
+              0.6969,
+              0.6781,
+              0.6544,
+              0.7146,
+              0.6972,
+              0.6538,
+              0.6851,
+              0.6862,
+              0.682,
+              0.6213,
+              0.6365,
+              0.6451,
+              0.6071,
+              0.6574,
+              0.6159
+            ],
+            "train_seconds": 46.9,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+cad-s0": {
+          "base": "bert-small-mnli",
+          "arm": "cad",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5072333333333333,
+              "ci95": [
+                0.5016,
+                0.5129
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9374,
+              "lexical_overlap/non_entailment": 0.0362,
+              "subsequence/entailment": 0.978,
+              "subsequence/non_entailment": 0.0918,
+              "constituent/entailment": 0.782,
+              "constituent/non_entailment": 0.218,
+              "non_entailment": 0.11533333333333333,
+              "entailment": 0.8991333333333333
+            },
+            "mnli": {
+              "accuracy": 0.7266666666666667,
+              "ci95": [
+                0.7036,
+                0.7486
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.243,
+              "ci95": [
+                0.2174,
+                0.2705
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.051,
+                "entity_substitution": 0.0286,
+                "hypernym": 0.0142,
+                "negation": 0.0363,
+                "passivization": 0.0344,
+                "role_reversal": 0.9349,
+                "subsequence": 0.9545
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.13054187192118227,
+              "contrast_consistency": 0.118,
+              "ece_transformed": 0.2077,
+              "categories": {
+                "lexical_overlap_shortcut": 564,
+                "syntactic_role_failure": 517,
+                "irrelevant_context_sensitivity": 51,
+                "subsequence_shortcut": 42,
+                "entity_failure": 28,
+                "paraphrase_inconsistency": 27,
+                "negation_failure": 18,
+                "lexical_semantics_failure": 6
+              },
+              "failures": 689
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.089,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.2727,
+                "negation": 0.0368,
+                "passivization": 0.1765,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.056289769946157614,
+              "contrast_consistency": 0.6713,
+              "ece_transformed": 0.017,
+              "categories": {
+                "irrelevant_context_sensitivity": 88,
+                "lexical_overlap_shortcut": 11,
+                "negation_failure": 7,
+                "paraphrase_inconsistency": 6,
+                "syntactic_role_failure": 5,
+                "lexical_semantics_failure": 3,
+                "subsequence_shortcut": 3,
+                "entity_failure": 3
+              },
+              "failures": 115
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.603,
+            "loss_curve": [
+              0.856,
+              0.811,
+              0.7255,
+              0.7226,
+              0.6638,
+              0.6854,
+              0.6589,
+              0.6679,
+              0.6523,
+              0.6171,
+              0.6424,
+              0.646,
+              0.6564,
+              0.6148,
+              0.6291,
+              0.6939,
+              0.6087,
+              0.6492,
+              0.6197,
+              0.6041,
+              0.6687,
+              0.6421,
+              0.6393,
+              0.6264,
+              0.618,
+              0.6053,
+              0.6422,
+              0.5919,
+              0.6311,
+              0.6077,
+              0.5735,
+              0.586,
+              0.5923,
+              0.6543,
+              0.5998,
+              0.592,
+              0.6038,
+              0.5707
+            ],
+            "train_seconds": 45.7,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+cad-s1": {
+          "base": "bert-small-mnli",
+          "arm": "cad",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5142,
+              "ci95": [
+                0.5085,
+                0.5199
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9208,
+              "lexical_overlap/non_entailment": 0.0524,
+              "subsequence/entailment": 0.9648,
+              "subsequence/non_entailment": 0.1278,
+              "constituent/entailment": 0.7614,
+              "constituent/non_entailment": 0.258,
+              "non_entailment": 0.14606666666666668,
+              "entailment": 0.8823333333333333
+            },
+            "mnli": {
+              "accuracy": 0.73,
+              "ci95": [
+                0.707,
+                0.7519
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.237,
+              "ci95": [
+                0.2117,
+                0.2643
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.066,
+                "entity_substitution": 0.0368,
+                "hypernym": 0.0331,
+                "negation": 0.0403,
+                "passivization": 0.0471,
+                "role_reversal": 0.9313,
+                "subsequence": 0.8409
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.13736263736263737,
+              "contrast_consistency": 0.121,
+              "ece_transformed": 0.1959,
+              "categories": {
+                "lexical_overlap_shortcut": 562,
+                "syntactic_role_failure": 515,
+                "irrelevant_context_sensitivity": 66,
+                "paraphrase_inconsistency": 37,
+                "subsequence_shortcut": 37,
+                "entity_failure": 36,
+                "negation_failure": 20,
+                "lexical_semantics_failure": 14
+              },
+              "failures": 725
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.0738,
+                "entity_substitution": 0.0408,
+                "hypernym": 0.3636,
+                "negation": 0.0474,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.049926578560939794,
+              "contrast_consistency": 0.6804,
+              "ece_transformed": 0.0134,
+              "categories": {
+                "irrelevant_context_sensitivity": 73,
+                "lexical_overlap_shortcut": 14,
+                "negation_failure": 9,
+                "syntactic_role_failure": 5,
+                "entity_failure": 4,
+                "paraphrase_inconsistency": 4,
+                "lexical_semantics_failure": 4,
+                "subsequence_shortcut": 3
+              },
+              "failures": 102
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.6041,
+            "loss_curve": [
+              0.9409,
+              0.8143,
+              0.7586,
+              0.6767,
+              0.6908,
+              0.6657,
+              0.6228,
+              0.6575,
+              0.6177,
+              0.6874,
+              0.6277,
+              0.6153,
+              0.6205,
+              0.6027,
+              0.6276,
+              0.6413,
+              0.6316,
+              0.6325,
+              0.636,
+              0.62,
+              0.6262,
+              0.5966,
+              0.6138,
+              0.6385,
+              0.6245,
+              0.6151,
+              0.633,
+              0.6416,
+              0.6251,
+              0.618,
+              0.5983,
+              0.6298,
+              0.6683,
+              0.6223,
+              0.6279,
+              0.6099,
+              0.6079,
+              0.616
+            ],
+            "train_seconds": 45.7,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+cad-s2": {
+          "base": "bert-small-mnli",
+          "arm": "cad",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.5101,
+              "ci95": [
+                0.5044,
+                0.5158
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9402,
+              "lexical_overlap/non_entailment": 0.0226,
+              "subsequence/entailment": 0.989,
+              "subsequence/non_entailment": 0.0898,
+              "constituent/entailment": 0.7936,
+              "constituent/non_entailment": 0.2254,
+              "non_entailment": 0.1126,
+              "entailment": 0.9076
+            },
+            "mnli": {
+              "accuracy": 0.7386666666666667,
+              "ci95": [
+                0.7158,
+                0.7603
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.238,
+              "ci95": [
+                0.2126,
+                0.2654
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.041,
+                "entity_substitution": 0.0317,
+                "hypernym": 0.0236,
+                "negation": 0.0544,
+                "passivization": 0.0242,
+                "role_reversal": 0.9403,
+                "subsequence": 0.9773
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.13092080333459644,
+              "contrast_consistency": 0.122,
+              "ece_transformed": 0.2114,
+              "categories": {
+                "lexical_overlap_shortcut": 572,
+                "syntactic_role_failure": 520,
+                "subsequence_shortcut": 43,
+                "irrelevant_context_sensitivity": 41,
+                "entity_failure": 31,
+                "negation_failure": 27,
+                "paraphrase_inconsistency": 19,
+                "lexical_semantics_failure": 10
+              },
+              "failures": 691
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.089,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.2727,
+                "negation": 0.0316,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.0548213411649535,
+              "contrast_consistency": 0.6804,
+              "ece_transformed": 0.014,
+              "categories": {
+                "irrelevant_context_sensitivity": 88,
+                "lexical_overlap_shortcut": 12,
+                "negation_failure": 6,
+                "syntactic_role_failure": 5,
+                "paraphrase_inconsistency": 4,
+                "lexical_semantics_failure": 3,
+                "entity_failure": 3,
+                "subsequence_shortcut": 3
+              },
+              "failures": 112
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.5739,
+            "loss_curve": [
+              0.8469,
+              0.7956,
+              0.7471,
+              0.7068,
+              0.7204,
+              0.6626,
+              0.6475,
+              0.6677,
+              0.6398,
+              0.6409,
+              0.6589,
+              0.642,
+              0.6094,
+              0.6348,
+              0.6532,
+              0.628,
+              0.6809,
+              0.5849,
+              0.6175,
+              0.6397,
+              0.649,
+              0.6888,
+              0.6489,
+              0.6219,
+              0.6288,
+              0.5798,
+              0.6547,
+              0.6395,
+              0.6196,
+              0.6533,
+              0.6241,
+              0.6289,
+              0.5785,
+              0.6307,
+              0.6181,
+              0.5867,
+              0.5638,
+              0.5625
+            ],
+            "train_seconds": 45.9,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+poe-s0": {
+          "base": "bert-small-mnli",
+          "arm": "poe",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.4937666666666667,
+              "ci95": [
+                0.4881,
+                0.4994
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.68,
+              "lexical_overlap/non_entailment": 0.2306,
+              "subsequence/entailment": 0.7094,
+              "subsequence/non_entailment": 0.309,
+              "constituent/entailment": 0.8362,
+              "constituent/non_entailment": 0.1974,
+              "non_entailment": 0.24566666666666667,
+              "entailment": 0.7418666666666667
+            },
+            "mnli": {
+              "accuracy": 0.714,
+              "ci95": [
+                0.6906,
+                0.7363
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.26,
+              "ci95": [
+                0.2338,
+                0.2881
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.9038,
+                "distractor": 0.47,
+                "entity_substitution": 0.094,
+                "hypernym": 0.0165,
+                "negation": 0.1754,
+                "passivization": 0.186,
+                "role_reversal": 0.8029,
+                "subsequence": 0.7273
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.41303524062144753,
+              "contrast_consistency": 0.001,
+              "ece_transformed": 0.2797,
+              "categories": {
+                "lexical_overlap_shortcut": 1379,
+                "constituent_shortcut": 902,
+                "irrelevant_context_sensitivity": 470,
+                "syntactic_role_failure": 444,
+                "paraphrase_inconsistency": 146,
+                "entity_failure": 92,
+                "negation_failure": 87,
+                "subsequence_shortcut": 32,
+                "lexical_semantics_failure": 7
+              },
+              "failures": 2180
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9444,
+                "distractor": 0.2831,
+                "entity_substitution": 0.0408,
+                "hypernym": 0.3636,
+                "negation": 0.4211,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.5188448360254527,
+              "contrast_consistency": 0.1313,
+              "ece_transformed": 0.3355,
+              "categories": {
+                "constituent_shortcut": 647,
+                "lexical_overlap_shortcut": 519,
+                "irrelevant_context_sensitivity": 280,
+                "negation_failure": 80,
+                "unclassified": 33,
+                "syntactic_role_failure": 5,
+                "paraphrase_inconsistency": 4,
+                "lexical_semantics_failure": 4,
+                "entity_failure": 4,
+                "subsequence_shortcut": 3
+              },
+              "failures": 1060
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6796,
+            "loss_curve": [
+              0.7595,
+              0.7358,
+              0.6527,
+              0.7346,
+              0.6432,
+              0.7284,
+              0.6884,
+              0.7391,
+              0.6891,
+              0.6718,
+              0.7098,
+              0.6978,
+              0.701,
+              0.7012,
+              0.7184,
+              0.7433,
+              0.6498,
+              0.7127,
+              0.6774,
+              0.6278,
+              0.7159,
+              0.7093,
+              0.7306,
+              0.6535,
+              0.7144,
+              0.6868,
+              0.7296,
+              0.6674,
+              0.7138,
+              0.6736,
+              0.6694,
+              0.6955,
+              0.7115,
+              0.7278,
+              0.6409,
+              0.6658,
+              0.6818,
+              0.6255
+            ],
+            "train_seconds": 46.9,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+poe-s1": {
+          "base": "bert-small-mnli",
+          "arm": "poe",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.48256666666666664,
+              "ci95": [
+                0.4769,
+                0.4882
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.6246,
+              "lexical_overlap/non_entailment": 0.2704,
+              "subsequence/entailment": 0.642,
+              "subsequence/non_entailment": 0.348,
+              "constituent/entailment": 0.7478,
+              "constituent/non_entailment": 0.2626,
+              "non_entailment": 0.2936666666666667,
+              "entailment": 0.6714666666666667
+            },
+            "mnli": {
+              "accuracy": 0.7133333333333334,
+              "ci95": [
+                0.6899,
+                0.7357
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.267,
+              "ci95": [
+                0.2405,
+                0.2953
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.8417,
+                "distractor": 0.443,
+                "entity_substitution": 0.1001,
+                "hypernym": 0.0307,
+                "negation": 0.2137,
+                "passivization": 0.2357,
+                "role_reversal": 0.7631,
+                "subsequence": 0.6591
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.4046987495263357,
+              "contrast_consistency": 0.0,
+              "ece_transformed": 0.2687,
+              "categories": {
+                "lexical_overlap_shortcut": 1292,
+                "constituent_shortcut": 840,
+                "irrelevant_context_sensitivity": 443,
+                "syntactic_role_failure": 422,
+                "paraphrase_inconsistency": 185,
+                "negation_failure": 106,
+                "entity_failure": 98,
+                "subsequence_shortcut": 29,
+                "lexical_semantics_failure": 13
+              },
+              "failures": 2136
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9542,
+                "distractor": 0.2558,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.3636,
+                "negation": 0.4368,
+                "passivization": 0.1176,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.5095447870778267,
+              "contrast_consistency": 0.1443,
+              "ece_transformed": 0.3289,
+              "categories": {
+                "constituent_shortcut": 654,
+                "lexical_overlap_shortcut": 519,
+                "irrelevant_context_sensitivity": 253,
+                "negation_failure": 83,
+                "unclassified": 33,
+                "syntactic_role_failure": 5,
+                "paraphrase_inconsistency": 4,
+                "lexical_semantics_failure": 4,
+                "subsequence_shortcut": 3,
+                "entity_failure": 2
+              },
+              "failures": 1041
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6904,
+            "loss_curve": [
+              0.816,
+              0.7255,
+              0.6714,
+              0.6693,
+              0.6783,
+              0.7186,
+              0.7119,
+              0.7125,
+              0.6711,
+              0.6856,
+              0.7143,
+              0.7325,
+              0.7255,
+              0.7032,
+              0.7415,
+              0.6954,
+              0.7083,
+              0.7073,
+              0.7419,
+              0.6959,
+              0.6656,
+              0.7049,
+              0.6662,
+              0.6726,
+              0.6904,
+              0.691,
+              0.7177,
+              0.7009,
+              0.6598,
+              0.706,
+              0.6636,
+              0.6914,
+              0.7304,
+              0.6616,
+              0.7062,
+              0.6819,
+              0.7077,
+              0.6928
+            ],
+            "train_seconds": 45.2,
+            "bf16": true
+          }
+        },
+        "bert-small-mnli+poe-s2": {
+          "base": "bert-small-mnli",
+          "arm": "poe",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.4905,
+              "ci95": [
+                0.4848,
+                0.4962
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.7298,
+              "lexical_overlap/non_entailment": 0.2054,
+              "subsequence/entailment": 0.68,
+              "subsequence/non_entailment": 0.3174,
+              "constituent/entailment": 0.7442,
+              "constituent/non_entailment": 0.2662,
+              "non_entailment": 0.263,
+              "entailment": 0.718
+            },
+            "mnli": {
+              "accuracy": 0.722,
+              "ci95": [
+                0.6988,
+                0.7441
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.253,
+              "ci95": [
+                0.227,
+                0.2809
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.8717,
+                "distractor": 0.443,
+                "entity_substitution": 0.0919,
+                "hypernym": 0.0095,
+                "negation": 0.2117,
+                "passivization": 0.2064,
+                "role_reversal": 0.7993,
+                "subsequence": 0.75
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.40716180371352784,
+              "contrast_consistency": 0.003,
+              "ece_transformed": 0.2676,
+              "categories": {
+                "lexical_overlap_shortcut": 1346,
+                "constituent_shortcut": 870,
+                "irrelevant_context_sensitivity": 443,
+                "syntactic_role_failure": 442,
+                "paraphrase_inconsistency": 162,
+                "negation_failure": 105,
+                "entity_failure": 90,
+                "subsequence_shortcut": 33,
+                "lexical_semantics_failure": 4
+              },
+              "failures": 2149
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.9514,
+                "distractor": 0.2609,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.3636,
+                "negation": 0.4105,
+                "passivization": 0.1765,
+                "role_reversal": 1.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.5095447870778267,
+              "contrast_consistency": 0.1443,
+              "ece_transformed": 0.3226,
+              "categories": {
+                "constituent_shortcut": 654,
+                "lexical_overlap_shortcut": 520,
+                "irrelevant_context_sensitivity": 258,
+                "negation_failure": 78,
+                "unclassified": 31,
+                "paraphrase_inconsistency": 6,
+                "syntactic_role_failure": 5,
+                "lexical_semantics_failure": 4,
+                "subsequence_shortcut": 3,
+                "entity_failure": 2
+              },
+              "failures": 1041
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.6615,
+            "loss_curve": [
+              0.7173,
+              0.6846,
+              0.6916,
+              0.703,
+              0.7186,
+              0.7354,
+              0.6923,
+              0.6963,
+              0.6635,
+              0.7059,
+              0.7124,
+              0.7077,
+              0.709,
+              0.685,
+              0.7083,
+              0.715,
+              0.765,
+              0.6625,
+              0.7132,
+              0.6633,
+              0.7079,
+              0.7772,
+              0.6584,
+              0.7083,
+              0.7141,
+              0.686,
+              0.7335,
+              0.7339,
+              0.6762,
+              0.7201,
+              0.7085,
+              0.7093,
+              0.6399,
+              0.6469,
+              0.659,
+              0.6219,
+              0.6872,
+              0.6437
+            ],
+            "train_seconds": 45.8,
+            "bf16": true
+          }
+        }
+      },
+      "arms": {
+        "baseline": {
+          "hans": {
+            "mean": 0.5072333333333333,
+            "min": 0.5072333333333333,
+            "max": 0.5072333333333333,
+            "seeds": [
+              0.5072333333333333
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.04293333333333333,
+            "min": 0.04293333333333333,
+            "max": 0.04293333333333333,
+            "seeds": [
+              0.04293333333333333
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9715333333333334,
+            "min": 0.9715333333333334,
+            "max": 0.9715333333333334,
+            "seeds": [
+              0.9715333333333334
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.0194,
+            "min": 0.0194,
+            "max": 0.0194,
+            "seeds": [
+              0.0194
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.0656,
+            "min": 0.0656,
+            "max": 0.0656,
+            "seeds": [
+              0.0656
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.0438,
+            "min": 0.0438,
+            "max": 0.0438,
+            "seeds": [
+              0.0438
+            ]
+          },
+          "mnli": {
+            "mean": 0.7373333333333333,
+            "min": 0.7373333333333333,
+            "max": 0.7373333333333333,
+            "seeds": [
+              0.7373333333333333
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.226,
+            "min": 0.226,
+            "max": 0.226,
+            "seeds": [
+              0.226
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.4039408866995074,
+            "min": 0.4039408866995074,
+            "max": 0.4039408866995074,
+            "seeds": [
+              0.4039408866995074
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.4811551639745472,
+            "min": 0.4811551639745472,
+            "max": 0.4811551639745472,
+            "seeds": [
+              0.4811551639745472
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "seeds": [
+              0.0
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.1513,
+            "min": 0.1513,
+            "max": 0.1513,
+            "seeds": [
+              0.1513
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.993,
+              "distractor": 0.452,
+              "entity_substitution": 0.0174,
+              "hypernym": 0.0449,
+              "negation": 0.0988,
+              "passivization": 0.0229,
+              "role_reversal": 0.9801,
+              "subsequence": 1.0
+            },
+            "mnli": {
+              "constituent": 0.9514,
+              "distractor": 0.2508,
+              "entity_substitution": 0.0714,
+              "hypernym": 0.2727,
+              "negation": 0.1474,
+              "passivization": 0.1176,
+              "role_reversal": 1.0,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 1596.0,
+            "constituent_shortcut": 991.0,
+            "syntactic_role_failure": 542.0,
+            "irrelevant_context_sensitivity": 452.0,
+            "negation_failure": 49.0,
+            "subsequence_shortcut": 44.0,
+            "lexical_semantics_failure": 19.0,
+            "paraphrase_inconsistency": 18.0,
+            "entity_failure": 17.0
+          }
+        },
+        "mnli": {
+          "hans": {
+            "mean": 0.5084,
+            "min": 0.5082,
+            "max": 0.5087,
+            "seeds": [
+              0.5083,
+              0.5087,
+              0.5082
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.05095555555555555,
+            "min": 0.03933333333333333,
+            "max": 0.05873333333333333,
+            "seeds": [
+              0.03933333333333333,
+              0.05873333333333333,
+              0.0548
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9658444444444445,
+            "min": 0.9586666666666667,
+            "max": 0.9772666666666666,
+            "seeds": [
+              0.9772666666666666,
+              0.9586666666666667,
+              0.9616
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.02526666666666667,
+            "min": 0.018,
+            "max": 0.0358,
+            "seeds": [
+              0.018,
+              0.0358,
+              0.022
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.06559999999999999,
+            "min": 0.0554,
+            "max": 0.071,
+            "seeds": [
+              0.0554,
+              0.071,
+              0.0704
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.062,
+            "min": 0.0446,
+            "max": 0.072,
+            "seeds": [
+              0.0446,
+              0.0694,
+              0.072
+            ]
+          },
+          "mnli": {
+            "mean": 0.7304444444444446,
+            "min": 0.728,
+            "max": 0.732,
+            "seeds": [
+              0.728,
+              0.7313333333333333,
+              0.732
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.2343333333333333,
+            "min": 0.232,
+            "max": 0.236,
+            "seeds": [
+              0.235,
+              0.232,
+              0.236
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.4077933560692181,
+            "min": 0.40431981811292156,
+            "max": 0.4107616521409625,
+            "seeds": [
+              0.40431981811292156,
+              0.4107616521409625,
+              0.4082985979537704
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.4754446076031979,
+            "min": 0.47381302006852666,
+            "max": 0.4777288301517376,
+            "seeds": [
+              0.47381302006852666,
+              0.4777288301517376,
+              0.4747919725893294
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "seeds": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.14796666666666666,
+            "min": 0.1463,
+            "max": 0.1493,
+            "seeds": [
+              0.1463,
+              0.1483,
+              0.1493
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.9899999999999999,
+              "distractor": 0.47300000000000003,
+              "entity_substitution": 0.0194,
+              "hypernym": 0.03783333333333333,
+              "negation": 0.09543333333333333,
+              "passivization": 0.029300000000000003,
+              "role_reversal": 0.9800999999999999,
+              "subsequence": 1.0
+            },
+            "mnli": {
+              "constituent": 0.9495666666666667,
+              "distractor": 0.24636666666666665,
+              "entity_substitution": 0.0238,
+              "hypernym": 0.303,
+              "negation": 0.14386666666666667,
+              "passivization": 0.0882,
+              "role_reversal": 1.0,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 1590.3333333333333,
+            "constituent_shortcut": 988.0,
+            "syntactic_role_failure": 542.0,
+            "irrelevant_context_sensitivity": 473.0,
+            "negation_failure": 47.333333333333336,
+            "subsequence_shortcut": 44.0,
+            "paraphrase_inconsistency": 23.0,
+            "entity_failure": 19.0,
+            "lexical_semantics_failure": 16.0
+          }
+        },
+        "cad": {
+          "hans": {
+            "mean": 0.5105111111111111,
+            "min": 0.5072333333333333,
+            "max": 0.5142,
+            "seeds": [
+              0.5072333333333333,
+              0.5142,
+              0.5101
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.12466666666666666,
+            "min": 0.1126,
+            "max": 0.14606666666666668,
+            "seeds": [
+              0.11533333333333333,
+              0.14606666666666668,
+              0.1126
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.8963555555555556,
+            "min": 0.8823333333333333,
+            "max": 0.9076,
+            "seeds": [
+              0.8991333333333333,
+              0.8823333333333333,
+              0.9076
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.03706666666666667,
+            "min": 0.0226,
+            "max": 0.0524,
+            "seeds": [
+              0.0362,
+              0.0524,
+              0.0226
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.10313333333333334,
+            "min": 0.0898,
+            "max": 0.1278,
+            "seeds": [
+              0.0918,
+              0.1278,
+              0.0898
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.2338,
+            "min": 0.218,
+            "max": 0.258,
+            "seeds": [
+              0.218,
+              0.258,
+              0.2254
+            ]
+          },
+          "mnli": {
+            "mean": 0.7317777777777777,
+            "min": 0.7266666666666667,
+            "max": 0.7386666666666667,
+            "seeds": [
+              0.7266666666666667,
+              0.73,
+              0.7386666666666667
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.23933333333333331,
+            "min": 0.237,
+            "max": 0.243,
+            "seeds": [
+              0.243,
+              0.237,
+              0.238
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.13294177087280537,
+            "min": 0.13054187192118227,
+            "max": 0.13736263736263737,
+            "seeds": [
+              0.13054187192118227,
+              0.13736263736263737,
+              0.13092080333459644
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.05367922989068363,
+            "min": 0.049926578560939794,
+            "max": 0.056289769946157614,
+            "seeds": [
+              0.056289769946157614,
+              0.049926578560939794,
+              0.0548213411649535
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.12033333333333333,
+            "min": 0.118,
+            "max": 0.122,
+            "seeds": [
+              0.118,
+              0.121,
+              0.122
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.6773666666666668,
+            "min": 0.6713,
+            "max": 0.6804,
+            "seeds": [
+              0.6713,
+              0.6804,
+              0.6804
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.0,
+              "distractor": 0.05266666666666667,
+              "entity_substitution": 0.03236666666666666,
+              "hypernym": 0.02363333333333333,
+              "negation": 0.043666666666666666,
+              "passivization": 0.03523333333333333,
+              "role_reversal": 0.9355000000000001,
+              "subsequence": 0.9242333333333334
+            },
+            "mnli": {
+              "constituent": 0.0,
+              "distractor": 0.08393333333333335,
+              "entity_substitution": 0.034,
+              "hypernym": 0.303,
+              "negation": 0.0386,
+              "passivization": 0.13723333333333332,
+              "role_reversal": 1.0,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 566.0,
+            "syntactic_role_failure": 517.3333333333334,
+            "irrelevant_context_sensitivity": 52.666666666666664,
+            "subsequence_shortcut": 40.666666666666664,
+            "entity_failure": 31.666666666666668,
+            "paraphrase_inconsistency": 27.666666666666668,
+            "negation_failure": 21.666666666666668,
+            "lexical_semantics_failure": 10.0
+          }
+        },
+        "poe": {
+          "hans": {
+            "mean": 0.4889444444444444,
+            "min": 0.48256666666666664,
+            "max": 0.4937666666666667,
+            "seeds": [
+              0.4937666666666667,
+              0.48256666666666664,
+              0.4905
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.26744444444444443,
+            "min": 0.24566666666666667,
+            "max": 0.2936666666666667,
+            "seeds": [
+              0.24566666666666667,
+              0.2936666666666667,
+              0.263
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.7104444444444443,
+            "min": 0.6714666666666667,
+            "max": 0.7418666666666667,
+            "seeds": [
+              0.7418666666666667,
+              0.6714666666666667,
+              0.718
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.23546666666666669,
+            "min": 0.2054,
+            "max": 0.2704,
+            "seeds": [
+              0.2306,
+              0.2704,
+              0.2054
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.32480000000000003,
+            "min": 0.309,
+            "max": 0.348,
+            "seeds": [
+              0.309,
+              0.348,
+              0.3174
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.24206666666666665,
+            "min": 0.1974,
+            "max": 0.2662,
+            "seeds": [
+              0.1974,
+              0.2626,
+              0.2662
+            ]
+          },
+          "mnli": {
+            "mean": 0.7164444444444444,
+            "min": 0.7133333333333334,
+            "max": 0.722,
+            "seeds": [
+              0.714,
+              0.7133333333333334,
+              0.722
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.26,
+            "min": 0.253,
+            "max": 0.267,
+            "seeds": [
+              0.26,
+              0.267,
+              0.253
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.4082985979537703,
+            "min": 0.4046987495263357,
+            "max": 0.41303524062144753,
+            "seeds": [
+              0.41303524062144753,
+              0.4046987495263357,
+              0.40716180371352784
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.512644803393702,
+            "min": 0.5095447870778267,
+            "max": 0.5188448360254527,
+            "seeds": [
+              0.5188448360254527,
+              0.5095447870778267,
+              0.5095447870778267
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.0013333333333333333,
+            "min": 0.0,
+            "max": 0.003,
+            "seeds": [
+              0.001,
+              0.0,
+              0.003
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.13996666666666668,
+            "min": 0.1313,
+            "max": 0.1443,
+            "seeds": [
+              0.1313,
+              0.1443,
+              0.1443
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.8724,
+              "distractor": 0.452,
+              "entity_substitution": 0.09533333333333333,
+              "hypernym": 0.018900000000000004,
+              "negation": 0.20026666666666668,
+              "passivization": 0.20936666666666667,
+              "role_reversal": 0.7884333333333333,
+              "subsequence": 0.7121333333333334
+            },
+            "mnli": {
+              "constituent": 0.9500000000000001,
+              "distractor": 0.2666,
+              "entity_substitution": 0.027200000000000002,
+              "hypernym": 0.3636,
+              "negation": 0.4228,
+              "passivization": 0.13723333333333332,
+              "role_reversal": 1.0,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 1339.0,
+            "constituent_shortcut": 870.6666666666666,
+            "irrelevant_context_sensitivity": 452.0,
+            "syntactic_role_failure": 436.0,
+            "paraphrase_inconsistency": 164.33333333333334,
+            "negation_failure": 99.33333333333333,
+            "entity_failure": 93.33333333333333,
+            "subsequence_shortcut": 31.333333333333332,
+            "lexical_semantics_failure": 8.0
+          }
+        }
+      },
+      "contrasts": {
+        "mnli": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": 0.001166666666666666,
+              "ci95": [
+                3.3333333333332386e-05,
+                0.00231111111111111
+              ],
+              "p": 0.042,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.008022222222222222,
+              "ci95": [
+                0.006466666666666666,
+                0.009623333333333331
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.0068888888888888914,
+              "ci95": [
+                -0.016005555555555558,
+                0.003111111111111108
+              ],
+              "p": 0.158,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.00833333333333333,
+              "ci95": [
+                -0.004000000000000003,
+                0.02066666666666666
+              ],
+              "p": 0.18,
+              "n": 1000
+            }
+          }
+        },
+        "cad": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": 0.003277777777777776,
+              "ci95": [
+                -0.00014472222222222593,
+                0.006456388888888885
+              ],
+              "p": 0.066,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.08173333333333334,
+              "ci95": [
+                0.0769761111111111,
+                0.08622388888888888
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.005555555555555561,
+              "ci95": [
+                -0.015333333333333338,
+                0.00444444444444444
+              ],
+              "p": 0.324,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.01333333333333333,
+              "ci95": [
+                -8.333333333338138e-06,
+                0.026999999999999993
+              ],
+              "p": 0.056,
+              "n": 1000
+            }
+          },
+          "vs_mnli": {
+            "hans": {
+              "mean_diff": 0.0021111111111111135,
+              "ci95": [
+                -0.001200277777777779,
+                0.0053444444444444425
+              ],
+              "p": 0.24,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.0737111111111111,
+              "ci95": [
+                0.06917777777777777,
+                0.07815666666666665
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": 0.0013333333333333333,
+              "ci95": [
+                -0.007338888888888891,
+                0.009777777777777778
+              ],
+              "p": 0.762,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.005,
+              "ci95": [
+                -0.005,
+                0.015008333333333325
+              ],
+              "p": 0.356,
+              "n": 1000
+            }
+          }
+        },
+        "poe": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": -0.018288888888888907,
+              "ci95": [
+                -0.023556666666666677,
+                -0.013432777777777785
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.22451111111111113,
+              "ci95": [
+                0.21810833333333338,
+                0.2305561111111111
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.020888888888888894,
+              "ci95": [
+                -0.0373388888888889,
+                -0.004661111111111124
+              ],
+              "p": 0.01,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.033999999999999996,
+              "ci95": [
+                0.013991666666666663,
+                0.05533333333333333
+              ],
+              "p": 0.0,
+              "n": 1000
+            }
+          },
+          "vs_mnli": {
+            "hans": {
+              "mean_diff": -0.01945555555555557,
+              "ci95": [
+                -0.024255833333333338,
+                -0.014742777777777783
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.21648888888888887,
+              "ci95": [
+                0.21042166666666665,
+                0.22242277777777777
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.014,
+              "ci95": [
+                -0.02911666666666667,
+                0.0008944444444444409
+              ],
+              "p": 0.07,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.025666666666666664,
+              "ci95": [
+                0.01,
+                0.044333333333333336
+              ],
+              "p": 0.0,
+              "n": 1000
+            }
+          }
+        }
+      }
+    },
+    "deberta-v3-xsmall-nli": {
+      "models": {
+        "deberta-v3-xsmall-nli": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "baseline",
+          "seed": null,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7188666666666667,
+              "ci95": [
+                0.7138,
+                0.7239
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.993,
+              "lexical_overlap/non_entailment": 0.9678,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.0874,
+              "constituent/entailment": 1.0,
+              "constituent/non_entailment": 0.265,
+              "non_entailment": 0.44006666666666666,
+              "entailment": 0.9976666666666667
+            },
+            "mnli": {
+              "accuracy": 0.88,
+              "ci95": [
+                0.8626,
+                0.8955
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.369,
+              "ci95": [
+                0.3396,
+                0.3994
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.7685,
+                "distractor": 0.273,
+                "entity_substitution": 0.0225,
+                "hypernym": 0.0,
+                "negation": 0.0,
+                "passivization": 0.0497,
+                "role_reversal": 0.0506,
+                "subsequence": 0.6818
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.2195907540735127,
+              "contrast_consistency": 0.138,
+              "ece_transformed": 0.2383,
+              "categories": {
+                "lexical_overlap_shortcut": 835,
+                "constituent_shortcut": 767,
+                "irrelevant_context_sensitivity": 273,
+                "paraphrase_inconsistency": 39,
+                "subsequence_shortcut": 30,
+                "syntactic_role_failure": 28,
+                "entity_failure": 22
+              },
+              "failures": 1159
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.85,
+                "distractor": 0.1577,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.0909,
+                "negation": 0.0737,
+                "passivization": 0.0882,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.38815467449828683,
+              "contrast_consistency": 0.2645,
+              "ece_transformed": 0.3628,
+              "categories": {
+                "constituent_shortcut": 607,
+                "lexical_overlap_shortcut": 444,
+                "irrelevant_context_sensitivity": 156,
+                "negation_failure": 14,
+                "unclassified": 5,
+                "paraphrase_inconsistency": 3,
+                "subsequence_shortcut": 3,
+                "entity_failure": 3,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 793
+            }
+          }
+        },
+        "deberta-v3-xsmall-nli+mnli-s0": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "mnli",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7304,
+              "ci95": [
+                0.7253,
+                0.7354
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9866,
+              "lexical_overlap/non_entailment": 0.9496,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.0898,
+              "constituent/entailment": 0.9992,
+              "constituent/non_entailment": 0.3572,
+              "non_entailment": 0.46553333333333335,
+              "entailment": 0.9952666666666666
+            },
+            "mnli": {
+              "accuracy": 0.8813333333333333,
+              "ci95": [
+                0.864,
+                0.8967
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.377,
+              "ci95": [
+                0.3475,
+                0.4075
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.6202,
+                "distractor": 0.302,
+                "entity_substitution": 0.0245,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.0662,
+                "role_reversal": 0.0669,
+                "subsequence": 0.7273
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.20215990905646078,
+              "contrast_consistency": 0.192,
+              "ece_transformed": 0.1949,
+              "categories": {
+                "lexical_overlap_shortcut": 699,
+                "constituent_shortcut": 619,
+                "irrelevant_context_sensitivity": 302,
+                "paraphrase_inconsistency": 52,
+                "syntactic_role_failure": 37,
+                "subsequence_shortcut": 32,
+                "entity_failure": 24,
+                "negation_failure": 1
+              },
+              "failures": 1067
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.7889,
+                "distractor": 0.1678,
+                "entity_substitution": 0.0408,
+                "hypernym": 0.0909,
+                "negation": 0.0895,
+                "passivization": 0.0882,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.3734703866862457,
+              "contrast_consistency": 0.3006,
+              "ece_transformed": 0.3168,
+              "categories": {
+                "constituent_shortcut": 563,
+                "lexical_overlap_shortcut": 405,
+                "irrelevant_context_sensitivity": 166,
+                "negation_failure": 17,
+                "unclassified": 5,
+                "entity_failure": 4,
+                "paraphrase_inconsistency": 3,
+                "subsequence_shortcut": 3,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 763
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.2249,
+            "loss_curve": [
+              0.2059,
+              0.2336,
+              0.1783,
+              0.2325,
+              0.1849,
+              0.2521,
+              0.2039,
+              0.2231,
+              0.2274,
+              0.2433,
+              0.2233,
+              0.2108,
+              0.1666,
+              0.2274,
+              0.2452,
+              0.2506,
+              0.1935,
+              0.2297,
+              0.2322,
+              0.1939,
+              0.2326,
+              0.1973,
+              0.2297,
+              0.1939,
+              0.2302,
+              0.2155,
+              0.2597,
+              0.2362,
+              0.2002,
+              0.213,
+              0.1869,
+              0.2231,
+              0.2166,
+              0.2398,
+              0.2624,
+              0.2075,
+              0.2141,
+              0.2306
+            ],
+            "train_seconds": 152.2,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+mnli-s1": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "mnli",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7193,
+              "ci95": [
+                0.7142,
+                0.7244
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9924,
+              "lexical_overlap/non_entailment": 0.9454,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.0792,
+              "constituent/entailment": 1.0,
+              "constituent/non_entailment": 0.2988,
+              "non_entailment": 0.4411333333333333,
+              "entailment": 0.9974666666666666
+            },
+            "mnli": {
+              "accuracy": 0.8813333333333333,
+              "ci95": [
+                0.864,
+                0.8967
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.373,
+              "ci95": [
+                0.3436,
+                0.4034
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.7255,
+                "distractor": 0.245,
+                "entity_substitution": 0.0245,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.0599,
+                "role_reversal": 0.0723,
+                "subsequence": 0.7045
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.21068586585827964,
+              "contrast_consistency": 0.152,
+              "ece_transformed": 0.2176,
+              "categories": {
+                "lexical_overlap_shortcut": 803,
+                "constituent_shortcut": 724,
+                "irrelevant_context_sensitivity": 245,
+                "paraphrase_inconsistency": 47,
+                "syntactic_role_failure": 40,
+                "subsequence_shortcut": 31,
+                "entity_failure": 24,
+                "negation_failure": 1
+              },
+              "failures": 1112
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.8431,
+                "distractor": 0.1486,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.0909,
+                "negation": 0.0842,
+                "passivization": 0.0882,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.3822809593734704,
+              "contrast_consistency": 0.2715,
+              "ece_transformed": 0.3362,
+              "categories": {
+                "constituent_shortcut": 601,
+                "lexical_overlap_shortcut": 441,
+                "irrelevant_context_sensitivity": 147,
+                "negation_failure": 16,
+                "unclassified": 6,
+                "subsequence_shortcut": 3,
+                "paraphrase_inconsistency": 3,
+                "entity_failure": 3,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 781
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.208,
+            "loss_curve": [
+              0.2699,
+              0.2552,
+              0.1935,
+              0.2482,
+              0.2015,
+              0.2584,
+              0.2058,
+              0.2496,
+              0.1979,
+              0.2011,
+              0.2072,
+              0.1873,
+              0.2262,
+              0.2048,
+              0.2291,
+              0.2139,
+              0.2084,
+              0.209,
+              0.264,
+              0.2313,
+              0.241,
+              0.2403,
+              0.1985,
+              0.2461,
+              0.2084,
+              0.2222,
+              0.2338,
+              0.2203,
+              0.2287,
+              0.191,
+              0.2032,
+              0.2297,
+              0.2268,
+              0.2058,
+              0.2277,
+              0.2167,
+              0.2067,
+              0.1781
+            ],
+            "train_seconds": 156.1,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+mnli-s2": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "mnli",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7311666666666666,
+              "ci95": [
+                0.7261,
+                0.7362
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9882,
+              "lexical_overlap/non_entailment": 0.9742,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.09,
+              "constituent/entailment": 0.9998,
+              "constituent/non_entailment": 0.3348,
+              "non_entailment": 0.4663333333333333,
+              "entailment": 0.996
+            },
+            "mnli": {
+              "accuracy": 0.88,
+              "ci95": [
+                0.8626,
+                0.8955
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.384,
+              "ci95": [
+                0.3544,
+                0.4145
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.7134,
+                "distractor": 0.198,
+                "entity_substitution": 0.0184,
+                "hypernym": 0.0,
+                "negation": 0.004,
+                "passivization": 0.065,
+                "role_reversal": 0.047,
+                "subsequence": 0.75
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.19704433497536947,
+              "contrast_consistency": 0.169,
+              "ece_transformed": 0.2029,
+              "categories": {
+                "lexical_overlap_shortcut": 780,
+                "constituent_shortcut": 712,
+                "irrelevant_context_sensitivity": 198,
+                "paraphrase_inconsistency": 51,
+                "subsequence_shortcut": 33,
+                "syntactic_role_failure": 26,
+                "entity_failure": 18,
+                "negation_failure": 2
+              },
+              "failures": 1040
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.8222,
+                "distractor": 0.1294,
+                "entity_substitution": 0.0408,
+                "hypernym": 0.0909,
+                "negation": 0.0737,
+                "passivization": 0.1176,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.3656387665198238,
+              "contrast_consistency": 0.2876,
+              "ece_transformed": 0.3174,
+              "categories": {
+                "constituent_shortcut": 586,
+                "lexical_overlap_shortcut": 426,
+                "irrelevant_context_sensitivity": 128,
+                "negation_failure": 14,
+                "unclassified": 6,
+                "paraphrase_inconsistency": 4,
+                "entity_failure": 4,
+                "subsequence_shortcut": 3,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 747
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.2055,
+            "loss_curve": [
+              0.2388,
+              0.213,
+              0.2192,
+              0.222,
+              0.1958,
+              0.2151,
+              0.2192,
+              0.2047,
+              0.2123,
+              0.2265,
+              0.234,
+              0.1832,
+              0.21,
+              0.2239,
+              0.223,
+              0.2236,
+              0.33,
+              0.2156,
+              0.2299,
+              0.2152,
+              0.2108,
+              0.2106,
+              0.1974,
+              0.2199,
+              0.2401,
+              0.2294,
+              0.235,
+              0.2094,
+              0.2284,
+              0.2278,
+              0.2407,
+              0.2372,
+              0.2089,
+              0.1949,
+              0.2159,
+              0.1638,
+              0.2099,
+              0.2354
+            ],
+            "train_seconds": 153.2,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+cad-s0": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "cad",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7680666666666667,
+              "ci95": [
+                0.7633,
+                0.7728
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9668,
+              "lexical_overlap/non_entailment": 0.973,
+              "subsequence/entailment": 0.9998,
+              "subsequence/non_entailment": 0.1938,
+              "constituent/entailment": 0.893,
+              "constituent/non_entailment": 0.582,
+              "non_entailment": 0.5829333333333333,
+              "entailment": 0.9532
+            },
+            "mnli": {
+              "accuracy": 0.8813333333333333,
+              "ci95": [
+                0.864,
+                0.8967
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.386,
+              "ci95": [
+                0.3563,
+                0.4166
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.037,
+                "entity_substitution": 0.0225,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.0815,
+                "role_reversal": 0.0416,
+                "subsequence": 0.6364
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.033156498673740056,
+              "contrast_consistency": 0.67,
+              "ece_transformed": 0.0912,
+              "categories": {
+                "paraphrase_inconsistency": 64,
+                "lexical_overlap_shortcut": 59,
+                "irrelevant_context_sensitivity": 37,
+                "subsequence_shortcut": 28,
+                "syntactic_role_failure": 23,
+                "entity_failure": 22,
+                "negation_failure": 1
+              },
+              "failures": 175
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0097,
+                "distractor": 0.0344,
+                "entity_substitution": 0.0,
+                "hypernym": 0.0909,
+                "negation": 0.0368,
+                "passivization": 0.1471,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.028389623103279492,
+              "contrast_consistency": 0.8507,
+              "ece_transformed": 0.0382,
+              "categories": {
+                "irrelevant_context_sensitivity": 34,
+                "negation_failure": 7,
+                "lexical_overlap_shortcut": 7,
+                "paraphrase_inconsistency": 5,
+                "constituent_shortcut": 5,
+                "subsequence_shortcut": 3,
+                "unclassified": 2,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 58
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.2,
+            "loss_curve": [
+              0.513,
+              0.3792,
+              0.2428,
+              0.2379,
+              0.2631,
+              0.2504,
+              0.2516,
+              0.2765,
+              0.2577,
+              0.2212,
+              0.2434,
+              0.233,
+              0.1829,
+              0.2427,
+              0.2281,
+              0.2346,
+              0.1926,
+              0.246,
+              0.2393,
+              0.2247,
+              0.249,
+              0.2102,
+              0.2103,
+              0.2528,
+              0.1821,
+              0.2112,
+              0.2254,
+              0.235,
+              0.1938,
+              0.1874,
+              0.203,
+              0.1983,
+              0.1798,
+              0.2153,
+              0.2265,
+              0.2054,
+              0.2031,
+              0.1965
+            ],
+            "train_seconds": 147.8,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+cad-s1": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "cad",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7563666666666666,
+              "ci95": [
+                0.7515,
+                0.7612
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9726,
+              "lexical_overlap/non_entailment": 0.9654,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.1814,
+              "constituent/entailment": 0.908,
+              "constituent/non_entailment": 0.5108,
+              "non_entailment": 0.5525333333333333,
+              "entailment": 0.9602
+            },
+            "mnli": {
+              "accuracy": 0.88,
+              "ci95": [
+                0.8626,
+                0.8955
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.383,
+              "ci95": [
+                0.3534,
+                0.4135
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.047,
+                "entity_substitution": 0.0266,
+                "hypernym": 0.0,
+                "negation": 0.0,
+                "passivization": 0.0828,
+                "role_reversal": 0.0506,
+                "subsequence": 0.6364
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.03675634710117469,
+              "contrast_consistency": 0.656,
+              "ece_transformed": 0.0987,
+              "categories": {
+                "lexical_overlap_shortcut": 66,
+                "paraphrase_inconsistency": 65,
+                "irrelevant_context_sensitivity": 47,
+                "subsequence_shortcut": 28,
+                "syntactic_role_failure": 28,
+                "entity_failure": 26
+              },
+              "failures": 194
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0097,
+                "distractor": 0.0324,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.0909,
+                "negation": 0.0421,
+                "passivization": 0.1176,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.028389623103279492,
+              "contrast_consistency": 0.8467,
+              "ece_transformed": 0.0363,
+              "categories": {
+                "irrelevant_context_sensitivity": 32,
+                "negation_failure": 8,
+                "lexical_overlap_shortcut": 7,
+                "constituent_shortcut": 4,
+                "paraphrase_inconsistency": 4,
+                "subsequence_shortcut": 3,
+                "unclassified": 3,
+                "entity_failure": 2,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 58
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.208,
+            "loss_curve": [
+              0.5891,
+              0.4011,
+              0.2713,
+              0.2618,
+              0.2581,
+              0.2769,
+              0.1982,
+              0.2468,
+              0.2415,
+              0.2281,
+              0.1871,
+              0.2015,
+              0.2272,
+              0.195,
+              0.2039,
+              0.2377,
+              0.2341,
+              0.1885,
+              0.2306,
+              0.2241,
+              0.2252,
+              0.234,
+              0.1948,
+              0.2112,
+              0.211,
+              0.1979,
+              0.2165,
+              0.232,
+              0.2277,
+              0.1847,
+              0.2106,
+              0.2297,
+              0.2614,
+              0.2183,
+              0.2442,
+              0.2061,
+              0.1991,
+              0.1869
+            ],
+            "train_seconds": 158.7,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+cad-s2": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "cad",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7643333333333333,
+              "ci95": [
+                0.7595,
+                0.7691
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9696,
+              "lexical_overlap/non_entailment": 0.962,
+              "subsequence/entailment": 1.0,
+              "subsequence/non_entailment": 0.2066,
+              "constituent/entailment": 0.8944,
+              "constituent/non_entailment": 0.5534,
+              "non_entailment": 0.574,
+              "entailment": 0.9546666666666667
+            },
+            "mnli": {
+              "accuracy": 0.878,
+              "ci95": [
+                0.8605,
+                0.8936
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.377,
+              "ci95": [
+                0.3475,
+                0.4075
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.0,
+                "distractor": 0.048,
+                "entity_substitution": 0.0276,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.0764,
+                "role_reversal": 0.0506,
+                "subsequence": 0.5909
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.03599848427434634,
+              "contrast_consistency": 0.663,
+              "ece_transformed": 0.092,
+              "categories": {
+                "lexical_overlap_shortcut": 61,
+                "paraphrase_inconsistency": 60,
+                "irrelevant_context_sensitivity": 48,
+                "syntactic_role_failure": 28,
+                "entity_failure": 27,
+                "subsequence_shortcut": 26,
+                "negation_failure": 1
+              },
+              "failures": 190
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.0083,
+                "distractor": 0.0384,
+                "entity_substitution": 0.0,
+                "hypernym": 0.0909,
+                "negation": 0.0421,
+                "passivization": 0.1176,
+                "role_reversal": 0.2,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.0298580518844836,
+              "contrast_consistency": 0.8477,
+              "ece_transformed": 0.0402,
+              "categories": {
+                "irrelevant_context_sensitivity": 38,
+                "negation_failure": 8,
+                "lexical_overlap_shortcut": 7,
+                "paraphrase_inconsistency": 4,
+                "constituent_shortcut": 4,
+                "subsequence_shortcut": 3,
+                "unclassified": 2,
+                "syntactic_role_failure": 1,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 61
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 22862,
+              "negation": 1122,
+              "distractor": 2500,
+              "constituent": 2500,
+              "entity_substitution": 624,
+              "passivization": 262,
+              "subsequence": 37,
+              "hypernym": 68,
+              "role_reversal": 25
+            },
+            "steps": 938,
+            "final_loss": 0.1906,
+            "loss_curve": [
+              0.51,
+              0.3134,
+              0.2818,
+              0.2549,
+              0.234,
+              0.2657,
+              0.2474,
+              0.2216,
+              0.2415,
+              0.235,
+              0.269,
+              0.1935,
+              0.2322,
+              0.2239,
+              0.2196,
+              0.2366,
+              0.2844,
+              0.196,
+              0.2135,
+              0.2421,
+              0.1998,
+              0.2343,
+              0.2048,
+              0.2348,
+              0.2297,
+              0.1746,
+              0.2069,
+              0.2188,
+              0.2285,
+              0.228,
+              0.2617,
+              0.212,
+              0.2078,
+              0.2153,
+              0.2169,
+              0.1846,
+              0.1698,
+              0.2246
+            ],
+            "train_seconds": 244.2,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+poe-s0": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "poe",
+          "seed": 0,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7783333333333333,
+              "ci95": [
+                0.7736,
+                0.783
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.961,
+              "lexical_overlap/non_entailment": 0.9808,
+              "subsequence/entailment": 0.9988,
+              "subsequence/non_entailment": 0.2308,
+              "constituent/entailment": 0.9662,
+              "constituent/non_entailment": 0.5324,
+              "non_entailment": 0.5813333333333334,
+              "entailment": 0.9753333333333334
+            },
+            "mnli": {
+              "accuracy": 0.8766666666666667,
+              "ci95": [
+                0.8591,
+                0.8924
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.395,
+              "ci95": [
+                0.3652,
+                0.4256
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.2715,
+                "distractor": 0.334,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.0,
+                "negation": 0.006,
+                "passivization": 0.079,
+                "role_reversal": 0.0307,
+                "subsequence": 0.6364
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.1411519514967791,
+              "contrast_consistency": 0.364,
+              "ece_transformed": 0.11,
+              "categories": {
+                "irrelevant_context_sensitivity": 334,
+                "lexical_overlap_shortcut": 320,
+                "constituent_shortcut": 271,
+                "paraphrase_inconsistency": 62,
+                "entity_failure": 30,
+                "subsequence_shortcut": 28,
+                "syntactic_role_failure": 17,
+                "negation_failure": 3
+              },
+              "failures": 745
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.5042,
+                "distractor": 0.1598,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.0909,
+                "negation": 0.1368,
+                "passivization": 0.1176,
+                "role_reversal": 0.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.27263827704356336,
+              "contrast_consistency": 0.4709,
+              "ece_transformed": 0.1902,
+              "categories": {
+                "constituent_shortcut": 358,
+                "lexical_overlap_shortcut": 206,
+                "irrelevant_context_sensitivity": 158,
+                "negation_failure": 26,
+                "unclassified": 5,
+                "paraphrase_inconsistency": 4,
+                "subsequence_shortcut": 3,
+                "entity_failure": 2,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 557
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.2383,
+            "loss_curve": [
+              0.2333,
+              0.2553,
+              0.1877,
+              0.2524,
+              0.1967,
+              0.2723,
+              0.2195,
+              0.2417,
+              0.2342,
+              0.2525,
+              0.2385,
+              0.2345,
+              0.1742,
+              0.2424,
+              0.2671,
+              0.2679,
+              0.2037,
+              0.2373,
+              0.2356,
+              0.2147,
+              0.2473,
+              0.2105,
+              0.25,
+              0.1973,
+              0.2374,
+              0.2191,
+              0.2712,
+              0.2565,
+              0.2199,
+              0.213,
+              0.202,
+              0.2374,
+              0.2349,
+              0.261,
+              0.2758,
+              0.2189,
+              0.2306,
+              0.2343
+            ],
+            "train_seconds": 191.7,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+poe-s1": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "poe",
+          "seed": 1,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7703,
+              "ci95": [
+                0.7655,
+                0.775
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9726,
+              "lexical_overlap/non_entailment": 0.981,
+              "subsequence/entailment": 0.9996,
+              "subsequence/non_entailment": 0.1988,
+              "constituent/entailment": 0.9792,
+              "constituent/non_entailment": 0.4906,
+              "non_entailment": 0.5568,
+              "entailment": 0.9838
+            },
+            "mnli": {
+              "accuracy": 0.878,
+              "ci95": [
+                0.8605,
+                0.8936
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.392,
+              "ci95": [
+                0.3622,
+                0.4226
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.3367,
+                "distractor": 0.283,
+                "entity_substitution": 0.0225,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.0841,
+                "role_reversal": 0.0289,
+                "subsequence": 0.6364
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.1424782114437287,
+              "contrast_consistency": 0.354,
+              "ece_transformed": 0.1191,
+              "categories": {
+                "lexical_overlap_shortcut": 387,
+                "constituent_shortcut": 336,
+                "irrelevant_context_sensitivity": 283,
+                "paraphrase_inconsistency": 66,
+                "subsequence_shortcut": 28,
+                "entity_failure": 22,
+                "syntactic_role_failure": 16,
+                "negation_failure": 1
+              },
+              "failures": 752
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.6042,
+                "distractor": 0.1325,
+                "entity_substitution": 0.0306,
+                "hypernym": 0.0909,
+                "negation": 0.1421,
+                "passivization": 0.0882,
+                "role_reversal": 0.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.29515418502202645,
+              "contrast_consistency": 0.4208,
+              "ece_transformed": 0.2251,
+              "categories": {
+                "constituent_shortcut": 431,
+                "lexical_overlap_shortcut": 274,
+                "irrelevant_context_sensitivity": 131,
+                "negation_failure": 27,
+                "unclassified": 4,
+                "paraphrase_inconsistency": 3,
+                "subsequence_shortcut": 3,
+                "entity_failure": 3,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 603
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.223,
+            "loss_curve": [
+              0.2966,
+              0.3029,
+              0.2063,
+              0.2684,
+              0.2058,
+              0.2676,
+              0.2265,
+              0.2676,
+              0.2046,
+              0.2168,
+              0.2293,
+              0.1915,
+              0.2306,
+              0.2231,
+              0.2432,
+              0.2217,
+              0.2162,
+              0.2225,
+              0.2931,
+              0.2473,
+              0.249,
+              0.2422,
+              0.2047,
+              0.2731,
+              0.2305,
+              0.2383,
+              0.258,
+              0.2336,
+              0.2469,
+              0.2062,
+              0.2192,
+              0.2445,
+              0.2358,
+              0.2148,
+              0.2423,
+              0.2324,
+              0.2194,
+              0.1736
+            ],
+            "train_seconds": 207.3,
+            "bf16": true
+          }
+        },
+        "deberta-v3-xsmall-nli+poe-s2": {
+          "base": "deberta-v3-xsmall-nli",
+          "arm": "poe",
+          "seed": 2,
+          "benchmarks": {
+            "hans": {
+              "accuracy": 0.7813666666666667,
+              "ci95": [
+                0.7767,
+                0.786
+              ],
+              "n": 30000,
+              "lexical_overlap/entailment": 0.9602,
+              "lexical_overlap/non_entailment": 0.9928,
+              "subsequence/entailment": 0.9994,
+              "subsequence/non_entailment": 0.2382,
+              "constituent/entailment": 0.969,
+              "constituent/non_entailment": 0.5286,
+              "non_entailment": 0.5865333333333334,
+              "entailment": 0.9762
+            },
+            "mnli": {
+              "accuracy": 0.876,
+              "ci95": [
+                0.8584,
+                0.8917
+              ],
+              "n": 1500
+            },
+            "anli_r1": {
+              "accuracy": 0.396,
+              "ci95": [
+                0.3661,
+                0.4267
+              ],
+              "n": 1000
+            }
+          },
+          "diagnosis": {
+            "hans": {
+              "failure_rate": {
+                "constituent": 0.3156,
+                "distractor": 0.272,
+                "entity_substitution": 0.0276,
+                "hypernym": 0.0,
+                "negation": 0.002,
+                "passivization": 0.079,
+                "role_reversal": 0.0253,
+                "subsequence": 0.6136
+              },
+              "tests": {
+                "constituent": 998,
+                "distractor": 1000,
+                "entity_substitution": 979,
+                "hypernym": 423,
+                "negation": 496,
+                "passivization": 785,
+                "role_reversal": 553,
+                "subsequence": 44
+              },
+              "overall_failure_rate": 0.13603637741568775,
+              "contrast_consistency": 0.372,
+              "ece_transformed": 0.1124,
+              "categories": {
+                "lexical_overlap_shortcut": 362,
+                "constituent_shortcut": 315,
+                "irrelevant_context_sensitivity": 272,
+                "paraphrase_inconsistency": 62,
+                "subsequence_shortcut": 27,
+                "entity_failure": 27,
+                "syntactic_role_failure": 14,
+                "negation_failure": 1
+              },
+              "failures": 718
+            },
+            "mnli": {
+              "failure_rate": {
+                "constituent": 0.5583,
+                "distractor": 0.1213,
+                "entity_substitution": 0.0204,
+                "hypernym": 0.0909,
+                "negation": 0.1263,
+                "passivization": 0.1176,
+                "role_reversal": 0.0,
+                "subsequence": 1.0
+              },
+              "tests": {
+                "constituent": 720,
+                "distractor": 989,
+                "entity_substitution": 98,
+                "hypernym": 11,
+                "negation": 190,
+                "passivization": 34,
+                "role_reversal": 5,
+                "subsequence": 3
+              },
+              "overall_failure_rate": 0.272148800783162,
+              "contrast_consistency": 0.4499,
+              "ece_transformed": 0.2071,
+              "categories": {
+                "constituent_shortcut": 398,
+                "lexical_overlap_shortcut": 241,
+                "irrelevant_context_sensitivity": 120,
+                "negation_failure": 24,
+                "paraphrase_inconsistency": 4,
+                "unclassified": 4,
+                "subsequence_shortcut": 3,
+                "entity_failure": 2,
+                "lexical_semantics_failure": 1
+              },
+              "failures": 556
+            }
+          },
+          "training": {
+            "n_examples": 30000,
+            "sources": {
+              "mnli": 30000
+            },
+            "steps": 938,
+            "final_loss": 0.2229,
+            "loss_curve": [
+              0.2619,
+              0.2184,
+              0.2464,
+              0.2356,
+              0.2118,
+              0.2325,
+              0.2469,
+              0.2203,
+              0.2204,
+              0.2361,
+              0.2578,
+              0.1967,
+              0.2318,
+              0.2273,
+              0.2342,
+              0.2305,
+              0.359,
+              0.2285,
+              0.2476,
+              0.2265,
+              0.2313,
+              0.2176,
+              0.2029,
+              0.2316,
+              0.2534,
+              0.2423,
+              0.2371,
+              0.2207,
+              0.2443,
+              0.2545,
+              0.2671,
+              0.2464,
+              0.2131,
+              0.1997,
+              0.2243,
+              0.1732,
+              0.2342,
+              0.2482
+            ],
+            "train_seconds": 151.8,
+            "bf16": true
+          }
+        }
+      },
+      "arms": {
+        "baseline": {
+          "hans": {
+            "mean": 0.7188666666666667,
+            "min": 0.7188666666666667,
+            "max": 0.7188666666666667,
+            "seeds": [
+              0.7188666666666667
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.44006666666666666,
+            "min": 0.44006666666666666,
+            "max": 0.44006666666666666,
+            "seeds": [
+              0.44006666666666666
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9976666666666667,
+            "min": 0.9976666666666667,
+            "max": 0.9976666666666667,
+            "seeds": [
+              0.9976666666666667
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.9678,
+            "min": 0.9678,
+            "max": 0.9678,
+            "seeds": [
+              0.9678
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.0874,
+            "min": 0.0874,
+            "max": 0.0874,
+            "seeds": [
+              0.0874
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.265,
+            "min": 0.265,
+            "max": 0.265,
+            "seeds": [
+              0.265
+            ]
+          },
+          "mnli": {
+            "mean": 0.88,
+            "min": 0.88,
+            "max": 0.88,
+            "seeds": [
+              0.88
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.369,
+            "min": 0.369,
+            "max": 0.369,
+            "seeds": [
+              0.369
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.2195907540735127,
+            "min": 0.2195907540735127,
+            "max": 0.2195907540735127,
+            "seeds": [
+              0.2195907540735127
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.38815467449828683,
+            "min": 0.38815467449828683,
+            "max": 0.38815467449828683,
+            "seeds": [
+              0.38815467449828683
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.138,
+            "min": 0.138,
+            "max": 0.138,
+            "seeds": [
+              0.138
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.2645,
+            "min": 0.2645,
+            "max": 0.2645,
+            "seeds": [
+              0.2645
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.7685,
+              "distractor": 0.273,
+              "entity_substitution": 0.0225,
+              "hypernym": 0.0,
+              "negation": 0.0,
+              "passivization": 0.0497,
+              "role_reversal": 0.0506,
+              "subsequence": 0.6818
+            },
+            "mnli": {
+              "constituent": 0.85,
+              "distractor": 0.1577,
+              "entity_substitution": 0.0306,
+              "hypernym": 0.0909,
+              "negation": 0.0737,
+              "passivization": 0.0882,
+              "role_reversal": 0.2,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 835.0,
+            "constituent_shortcut": 767.0,
+            "irrelevant_context_sensitivity": 273.0,
+            "paraphrase_inconsistency": 39.0,
+            "subsequence_shortcut": 30.0,
+            "syntactic_role_failure": 28.0,
+            "entity_failure": 22.0
+          }
+        },
+        "mnli": {
+          "hans": {
+            "mean": 0.7269555555555556,
+            "min": 0.7193,
+            "max": 0.7311666666666666,
+            "seeds": [
+              0.7304,
+              0.7193,
+              0.7311666666666666
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.45766666666666667,
+            "min": 0.4411333333333333,
+            "max": 0.4663333333333333,
+            "seeds": [
+              0.46553333333333335,
+              0.4411333333333333,
+              0.4663333333333333
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9962444444444444,
+            "min": 0.9952666666666666,
+            "max": 0.9974666666666666,
+            "seeds": [
+              0.9952666666666666,
+              0.9974666666666666,
+              0.996
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.9564,
+            "min": 0.9454,
+            "max": 0.9742,
+            "seeds": [
+              0.9496,
+              0.9454,
+              0.9742
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.08633333333333333,
+            "min": 0.0792,
+            "max": 0.09,
+            "seeds": [
+              0.0898,
+              0.0792,
+              0.09
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.33026666666666665,
+            "min": 0.2988,
+            "max": 0.3572,
+            "seeds": [
+              0.3572,
+              0.2988,
+              0.3348
+            ]
+          },
+          "mnli": {
+            "mean": 0.8808888888888888,
+            "min": 0.88,
+            "max": 0.8813333333333333,
+            "seeds": [
+              0.8813333333333333,
+              0.8813333333333333,
+              0.88
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.37799999999999995,
+            "min": 0.373,
+            "max": 0.384,
+            "seeds": [
+              0.377,
+              0.373,
+              0.384
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.20329670329670327,
+            "min": 0.19704433497536947,
+            "max": 0.21068586585827964,
+            "seeds": [
+              0.20215990905646078,
+              0.21068586585827964,
+              0.19704433497536947
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.37379670419317995,
+            "min": 0.3656387665198238,
+            "max": 0.3822809593734704,
+            "seeds": [
+              0.3734703866862457,
+              0.3822809593734704,
+              0.3656387665198238
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.171,
+            "min": 0.152,
+            "max": 0.192,
+            "seeds": [
+              0.192,
+              0.152,
+              0.169
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.2865666666666667,
+            "min": 0.2715,
+            "max": 0.3006,
+            "seeds": [
+              0.3006,
+              0.2715,
+              0.2876
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.6863666666666667,
+              "distractor": 0.2483333333333333,
+              "entity_substitution": 0.022466666666666666,
+              "hypernym": 0.0,
+              "negation": 0.0026666666666666666,
+              "passivization": 0.06369999999999999,
+              "role_reversal": 0.06206666666666666,
+              "subsequence": 0.7272666666666666
+            },
+            "mnli": {
+              "constituent": 0.8180666666666667,
+              "distractor": 0.14859999999999998,
+              "entity_substitution": 0.0374,
+              "hypernym": 0.0909,
+              "negation": 0.08246666666666667,
+              "passivization": 0.09799999999999999,
+              "role_reversal": 0.20000000000000004,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 760.6666666666666,
+            "constituent_shortcut": 685.0,
+            "irrelevant_context_sensitivity": 248.33333333333334,
+            "paraphrase_inconsistency": 50.0,
+            "syntactic_role_failure": 34.333333333333336,
+            "subsequence_shortcut": 32.0,
+            "entity_failure": 22.0,
+            "negation_failure": 1.3333333333333333
+          }
+        },
+        "cad": {
+          "hans": {
+            "mean": 0.7629222222222222,
+            "min": 0.7563666666666666,
+            "max": 0.7680666666666667,
+            "seeds": [
+              0.7680666666666667,
+              0.7563666666666666,
+              0.7643333333333333
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.5698222222222222,
+            "min": 0.5525333333333333,
+            "max": 0.5829333333333333,
+            "seeds": [
+              0.5829333333333333,
+              0.5525333333333333,
+              0.574
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9560222222222223,
+            "min": 0.9532,
+            "max": 0.9602,
+            "seeds": [
+              0.9532,
+              0.9602,
+              0.9546666666666667
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.9668000000000001,
+            "min": 0.962,
+            "max": 0.973,
+            "seeds": [
+              0.973,
+              0.9654,
+              0.962
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.19393333333333332,
+            "min": 0.1814,
+            "max": 0.2066,
+            "seeds": [
+              0.1938,
+              0.1814,
+              0.2066
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.5487333333333333,
+            "min": 0.5108,
+            "max": 0.582,
+            "seeds": [
+              0.582,
+              0.5108,
+              0.5534
+            ]
+          },
+          "mnli": {
+            "mean": 0.8797777777777779,
+            "min": 0.878,
+            "max": 0.8813333333333333,
+            "seeds": [
+              0.8813333333333333,
+              0.88,
+              0.878
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.38199999999999995,
+            "min": 0.377,
+            "max": 0.386,
+            "seeds": [
+              0.386,
+              0.383,
+              0.377
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.03530377668308703,
+            "min": 0.033156498673740056,
+            "max": 0.03675634710117469,
+            "seeds": [
+              0.033156498673740056,
+              0.03675634710117469,
+              0.03599848427434634
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.028879099363680865,
+            "min": 0.028389623103279492,
+            "max": 0.0298580518844836,
+            "seeds": [
+              0.028389623103279492,
+              0.028389623103279492,
+              0.0298580518844836
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.663,
+            "min": 0.656,
+            "max": 0.67,
+            "seeds": [
+              0.67,
+              0.656,
+              0.663
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.8483666666666667,
+            "min": 0.8467,
+            "max": 0.8507,
+            "seeds": [
+              0.8507,
+              0.8467,
+              0.8477
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.0,
+              "distractor": 0.044000000000000004,
+              "entity_substitution": 0.025566666666666665,
+              "hypernym": 0.0,
+              "negation": 0.0013333333333333333,
+              "passivization": 0.08023333333333334,
+              "role_reversal": 0.0476,
+              "subsequence": 0.6212333333333333
+            },
+            "mnli": {
+              "constituent": 0.009233333333333335,
+              "distractor": 0.03506666666666666,
+              "entity_substitution": 0.0068000000000000005,
+              "hypernym": 0.0909,
+              "negation": 0.04033333333333333,
+              "passivization": 0.12743333333333332,
+              "role_reversal": 0.20000000000000004,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "paraphrase_inconsistency": 63.0,
+            "lexical_overlap_shortcut": 62.0,
+            "irrelevant_context_sensitivity": 44.0,
+            "subsequence_shortcut": 27.333333333333332,
+            "syntactic_role_failure": 26.333333333333332,
+            "entity_failure": 25.0,
+            "negation_failure": 0.6666666666666666
+          }
+        },
+        "poe": {
+          "hans": {
+            "mean": 0.7766666666666667,
+            "min": 0.7703,
+            "max": 0.7813666666666667,
+            "seeds": [
+              0.7783333333333333,
+              0.7703,
+              0.7813666666666667
+            ]
+          },
+          "hans_non_entailment": {
+            "mean": 0.5748888888888889,
+            "min": 0.5568,
+            "max": 0.5865333333333334,
+            "seeds": [
+              0.5813333333333334,
+              0.5568,
+              0.5865333333333334
+            ]
+          },
+          "hans_entailment": {
+            "mean": 0.9784444444444444,
+            "min": 0.9753333333333334,
+            "max": 0.9838,
+            "seeds": [
+              0.9753333333333334,
+              0.9838,
+              0.9762
+            ]
+          },
+          "hans_lexical_overlap_non_entailment": {
+            "mean": 0.9848666666666667,
+            "min": 0.9808,
+            "max": 0.9928,
+            "seeds": [
+              0.9808,
+              0.981,
+              0.9928
+            ]
+          },
+          "hans_subsequence_non_entailment": {
+            "mean": 0.2226,
+            "min": 0.1988,
+            "max": 0.2382,
+            "seeds": [
+              0.2308,
+              0.1988,
+              0.2382
+            ]
+          },
+          "hans_constituent_non_entailment": {
+            "mean": 0.5172,
+            "min": 0.4906,
+            "max": 0.5324,
+            "seeds": [
+              0.5324,
+              0.4906,
+              0.5286
+            ]
+          },
+          "mnli": {
+            "mean": 0.8768888888888888,
+            "min": 0.876,
+            "max": 0.878,
+            "seeds": [
+              0.8766666666666667,
+              0.878,
+              0.876
+            ]
+          },
+          "anli_r1": {
+            "mean": 0.39433333333333337,
+            "min": 0.392,
+            "max": 0.396,
+            "seeds": [
+              0.395,
+              0.392,
+              0.396
+            ]
+          },
+          "suite_failure_hans": {
+            "mean": 0.1398888467853985,
+            "min": 0.13603637741568775,
+            "max": 0.1424782114437287,
+            "seeds": [
+              0.1411519514967791,
+              0.1424782114437287,
+              0.13603637741568775
+            ]
+          },
+          "suite_failure_mnli": {
+            "mean": 0.279980420949584,
+            "min": 0.272148800783162,
+            "max": 0.29515418502202645,
+            "seeds": [
+              0.27263827704356336,
+              0.29515418502202645,
+              0.272148800783162
+            ]
+          },
+          "consistency_hans": {
+            "mean": 0.3633333333333333,
+            "min": 0.354,
+            "max": 0.372,
+            "seeds": [
+              0.364,
+              0.354,
+              0.372
+            ]
+          },
+          "consistency_mnli": {
+            "mean": 0.4472,
+            "min": 0.4208,
+            "max": 0.4709,
+            "seeds": [
+              0.4709,
+              0.4208,
+              0.4499
+            ]
+          },
+          "family_failure": {
+            "hans": {
+              "constituent": 0.30793333333333334,
+              "distractor": 0.29633333333333334,
+              "entity_substitution": 0.026899999999999997,
+              "hypernym": 0.0,
+              "negation": 0.0033333333333333335,
+              "passivization": 0.0807,
+              "role_reversal": 0.028300000000000002,
+              "subsequence": 0.6288
+            },
+            "mnli": {
+              "constituent": 0.5555666666666667,
+              "distractor": 0.13786666666666667,
+              "entity_substitution": 0.0238,
+              "hypernym": 0.0909,
+              "negation": 0.13506666666666667,
+              "passivization": 0.10779999999999999,
+              "role_reversal": 0.0,
+              "subsequence": 1.0
+            }
+          },
+          "hans_categories": {
+            "lexical_overlap_shortcut": 356.3333333333333,
+            "constituent_shortcut": 307.3333333333333,
+            "irrelevant_context_sensitivity": 296.3333333333333,
+            "paraphrase_inconsistency": 63.333333333333336,
+            "subsequence_shortcut": 27.666666666666668,
+            "entity_failure": 26.333333333333332,
+            "syntactic_role_failure": 15.666666666666666,
+            "negation_failure": 1.6666666666666667
+          }
+        }
+      },
+      "contrasts": {
+        "mnli": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": 0.008088888888888887,
+              "ci95": [
+                0.006799166666666664,
+                0.009300277777777777
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.017599999999999994,
+              "ci95": [
+                0.015221666666666665,
+                0.020089999999999997
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": 0.0008888888888888878,
+              "ci95": [
+                -0.0046722222222222234,
+                0.006888888888888888
+              ],
+              "p": 0.77,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.008999999999999996,
+              "ci95": [
+                -0.0020083333333333364,
+                0.019999999999999997
+              ],
+              "p": 0.128,
+              "n": 1000
+            }
+          }
+        },
+        "cad": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": 0.04405555555555555,
+              "ci95": [
+                0.0408,
+                0.047333333333333324
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.12975555555555554,
+              "ci95": [
+                0.12453166666666667,
+                0.1353111111111111
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.0002222222222222232,
+              "ci95": [
+                -0.006666666666666668,
+                0.006444444444444443
+              ],
+              "p": 0.922,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.012999999999999996,
+              "ci95": [
+                -0.0003333333333333349,
+                0.02767499999999999
+              ],
+              "p": 0.058,
+              "n": 1000
+            }
+          },
+          "vs_mnli": {
+            "hans": {
+              "mean_diff": 0.03596666666666667,
+              "ci95": [
+                0.033166666666666664,
+                0.03878944444444444
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.11215555555555556,
+              "ci95": [
+                0.10724444444444445,
+                0.11697944444444443
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.0011111111111111107,
+              "ci95": [
+                -0.00645,
+                0.004222222222222222
+              ],
+              "p": 0.676,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.003999999999999998,
+              "ci95": [
+                -0.0073416666666666665,
+                0.015999999999999997
+              ],
+              "p": 0.506,
+              "n": 1000
+            }
+          }
+        },
+        "poe": {
+          "vs_baseline": {
+            "hans": {
+              "mean_diff": 0.0578,
+              "ci95": [
+                0.054755,
+                0.060544444444444435
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.1348222222222222,
+              "ci95": [
+                0.12951055555555555,
+                0.1403788888888889
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.003111111111111112,
+              "ci95": [
+                -0.010444444444444445,
+                0.00422222222222222
+              ],
+              "p": 0.384,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.025333333333333333,
+              "ci95": [
+                0.011666666666666664,
+                0.03933333333333333
+              ],
+              "p": 0.0,
+              "n": 1000
+            }
+          },
+          "vs_mnli": {
+            "hans": {
+              "mean_diff": 0.049711111111111116,
+              "ci95": [
+                0.04709972222222222,
+                0.05222305555555556
+              ],
+              "p": 0.0,
+              "n": 30000
+            },
+            "hans_non_entailment": {
+              "mean_diff": 0.11722222222222221,
+              "ci95": [
+                0.11213222222222223,
+                0.12206666666666667
+              ],
+              "p": 0.0,
+              "n": 15000
+            },
+            "mnli": {
+              "mean_diff": -0.003999999999999999,
+              "ci95": [
+                -0.00977777777777778,
+                0.0015611111111111064
+              ],
+              "p": 0.166,
+              "n": 1500
+            },
+            "anli_r1": {
+              "mean_diff": 0.01633333333333333,
+              "ci95": [
+                0.005333333333333332,
+                0.02666666666666667
+              ],
+              "p": 0.002,
+              "n": 1000
+            }
+          }
+        }
+      }
+    }
+  }
+}

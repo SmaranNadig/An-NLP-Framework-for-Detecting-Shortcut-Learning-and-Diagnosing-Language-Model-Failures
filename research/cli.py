@@ -132,6 +132,19 @@ def cmd_review(a):
     print(export_batch(cands, per_cell=a.per_cell, name=f"review_{a.run_id}"))
 
 
+def cmd_debias(a):
+    from .debias import study
+    from .evaluation.report import write_report
+
+    if a.quick:
+        study.run(bases=("bert-small-mnli",), seeds=(0,), n_train=3_000, n_cf_source=300, n_bias=3_000,
+                  cap=500, retrain=a.retrain, study_n=200)
+    else:
+        study.run(bases=tuple(a.bases.split(",")), seeds=tuple(range(a.seeds)), n_train=a.n_train,
+                  n_cf_source=a.n_cf_source, retrain=a.retrain)
+    print(write_report())
+
+
 def main():
     ap = argparse.ArgumentParser(prog="benchmark-forensics")
     sub = ap.add_subparsers(required=True)
@@ -160,6 +173,14 @@ def main():
     p.set_defaults(fn=lambda a: print(json.dumps(__import__("research.validation.calibration", fromlist=["x"])
                                                  .calibrate(__import__("research.models.registry", fromlist=["x"])
                                                             .JUDGE_SETS["ensemble"], a.n), indent=2)))
+    p = sub.add_parser("debias", help="Tier 3: fine-tune to remove diagnosed shortcuts, then re-run the diagnosis")
+    p.add_argument("--quick", action="store_true", help="small smoke run: 1 base, 1 seed, 3k examples")
+    p.add_argument("--bases", default="bert-small-mnli,deberta-v3-xsmall-nli")
+    p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--n-train", type=int, default=30_000)
+    p.add_argument("--n-cf-source", type=int, default=6_000)
+    p.add_argument("--retrain", action="store_true")
+    p.set_defaults(fn=cmd_debias)
     p = sub.add_parser("review")
     p.add_argument("run_id")
     p.add_argument("--per-cell", type=int, default=10)

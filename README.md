@@ -16,6 +16,13 @@ and leave-one-model-out checks for RQ3; occlusion and Integrated-Gradients evide
 hypothesis-only and competency-problem artifact tests. v1 results are archived in
 [reports/RESULTS_v1.md](reports/RESULTS_v1.md).
 
+**Fix & re-test (RQ4)**: the framework also acts on its diagnosis. It fine-tunes target models on
+counterfactuals its own interventions generated and validated from MNLI *training* pairs
+(counterfactual augmentation), or with a product-of-experts loss against a shortcut-only model
+(Clark et al., 2019), against an equal-steps MNLI control, over several seeds. It then re-runs the
+diagnosis on held-out data (full HANS, MNLI dev, ANLI R1, and the study's test suites) to show
+whether the shortcut went away and what it cost.
+
 * Methodology and NLP concepts: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
 * Results: [reports/RESULTS.md](reports/RESULTS.md)
 * Build checklist and decisions: [docs/CHECKLIST.md](docs/CHECKLIST.md)
@@ -33,6 +40,8 @@ research/                 research engine (no web dependencies)
   selection/              fixed, random, UCB1, LinUCB policies
   diagnosis/              features, rule / flip-only / logistic-regression attribution
   evaluation/             metrics, statistics, studies (RQ1-RQ3, ablations), report
+  debias/                 RQ4: counterfactual data, shortcut-only model, fine-tuning, re-diagnosis study
+  playground.py           single-pair analysis behind the dashboard's Playground tab
   pipeline.py             end-to-end experiment with budget accounting
 backend/app/              FastAPI + SQLAlchemy (SQLite default, PostgreSQL optional) + job queue
 frontend/                 React + TypeScript + Vite + Recharts dashboard
@@ -74,6 +83,9 @@ Windows; the download script already works around the related download race.
 # full research protocol (baselines, RQ1 policy comparison, ablations, RQ2, RQ3) -> reports/
 .\.venv\Scripts\python -m research.cli study            # add --quick for a smaller run
 
+# RQ4: fine-tune with counterfactuals / product of experts and re-diagnose (~1 h on a 6 GB GPU)
+.\.venv\Scripts\python -m research.cli debias        # add --quick for a ~6 min smoke run
+
 # human review CSV for a run
 .\.venv\Scripts\python -m research.cli review <run_id>
 
@@ -96,7 +108,21 @@ API (all under `/api`): `GET datasets`, `POST datasets/import`, `GET models`, `G
 `POST experiments`, `GET experiments`, `GET experiments/{id}`, `GET experiments/{id}/metrics`,
 `GET experiments/{id}/failures`, `GET experiments/{id}/examples`, `GET experiments/{id}/report`,
 `GET experiments/{id}/export/{file}`, `POST experiments/{id}/cancel`, `GET compare?ids=`,
-`POST/GET annotations`, `GET studies`.
+`POST/GET annotations`, `GET studies`, `GET studies/{name}`, `GET models/catalog`, `POST playground`,
+`GET playground/example?dataset=`, `POST explain` (word reliance + shortcut check for one model on one pair).
+
+Dashboard tabs (a **Plain English** switch in the top bar shows or hides a no-jargon explanation on every panel; every column header, metric and technical word explains itself on hover or tap):
+
+| Tab | What it is for |
+|---|---|
+| Overview | The problem in one example, the four research questions with their current answers, and where to go next |
+| Learn | The basics for non-specialists: seven steps, a warm-up quiz, how to read every chart type, and a searchable dictionary of every term |
+| Playground | Write one premise/hypothesis pair; see each model's answer and **why** (every word shaded by how much the answer relied on it, leave-one-word-out), a shortcut check, every edit with its validation, and a plain-English diagnosis of each failure |
+| Experiments | Launch and inspect budgeted runs |
+| Compare / Robustness | Several runs side by side; one pooled failure matrix |
+| Models | Every target, judge, synthetic and fine-tuned model: what it is, what it was trained on, how it scored |
+| Findings | The controlled study (RQ1-RQ3, judges, consistency, saliency, artifacts, limits) |
+| Fix & re-test | RQ4: debiasing arms vs control, before/after on held-out data, re-diagnosis, training data |
 
 ## Reproducibility
 

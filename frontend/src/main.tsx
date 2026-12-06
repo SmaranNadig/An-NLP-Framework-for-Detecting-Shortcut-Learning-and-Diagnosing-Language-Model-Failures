@@ -7,6 +7,13 @@ import ExperimentView from "./pages/ExperimentView";
 import Compare from "./pages/Compare";
 import Studies from "./pages/Studies";
 import Robustness from "./pages/Robustness";
+import Overview from "./pages/Overview";
+import Playground from "./pages/Playground";
+import Models from "./pages/Models";
+import Repair from "./pages/Repair";
+import { NAV } from "./nav";
+import Learn from "./pages/Learn";
+import { PlainProvider, PlainToggle } from "./components";
 
 function ThemeToggle() {
   // starts from the saved choice, else the OS setting; the button flips light <-> dark
@@ -33,17 +40,20 @@ function App() {
         <div className="topbar-inner">
           <NavLink to="/" end className="brand">Benchmark Forensics</NavLink>
           <nav className="navs">
-            <NavLink to="/" end>Experiments</NavLink>
-            <NavLink to="/compare">Model comparison</NavLink>
-            <NavLink to="/robustness">Robustness matrix</NavLink>
-            <NavLink to="/studies">Research findings</NavLink>
+            {NAV.map(([to, label, tip]) => <NavLink key={to} to={to} end={to === "/"} title={tip}>{label}</NavLink>)}
           </nav>
+          <PlainToggle />
           <ThemeToggle />
         </div>
       </header>
       <main key={loc.pathname}>
         <Routes>
-          <Route path="/" element={<Experiments />} />
+          <Route path="/" element={<Overview />} />
+          <Route path="/learn" element={<Learn />} />
+          <Route path="/playground" element={<Playground />} />
+          <Route path="/experiments" element={<Experiments />} />
+          <Route path="/models" element={<Models />} />
+          <Route path="/repair" element={<Repair />} />
           <Route path="/experiments/:id" element={<ExperimentView />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/robustness" element={<Robustness />} />
@@ -56,6 +66,6 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter><App /></BrowserRouter>
+    <BrowserRouter><PlainProvider><App /></PlainProvider></BrowserRouter>
   </React.StrictMode>,
 );

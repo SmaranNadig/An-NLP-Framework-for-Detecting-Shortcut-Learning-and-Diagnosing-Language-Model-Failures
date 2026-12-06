@@ -83,6 +83,7 @@ JUDGE_SETS = {"ensemble": ["judge-deberta-v3-large", "judge-roberta-large-anli",
               "legacy": [VALIDATOR]}
 
 _INSTANCES: dict[str, ModelAdapter] = {}
+# Fine-tuned checkpoints (Tier 3) register themselves at import; see refresh_finetuned().
 _CACHE: PredictionCache | None = None
 
 
@@ -100,17 +101,38 @@ def shared_cache() -> PredictionCache:
     return _CACHE
 
 
+def refresh_finetuned() -> list[str]:
+    """Register (or re-register) every fine-tuned checkpoint under data/finetuned/."""
+    from ..debias.train import finetuned_specs
+
+    specs = finetuned_specs()
+    for name, spec in specs.items():
+        if MODELS.get(name, {}).get("cache_tag") != spec["cache_tag"]:
+            _INSTANCES.pop(name, None)       # retrained: drop the stale adapter
+        MODELS[name] = spec
+    return list(specs)
+
+
 def get_model(name: str, cache: bool = True) -> ModelAdapter:
     if name in _INSTANCES:
         return _INSTANCES[name]
+    if name not in MODELS:
+        refresh_finetuned()
     spec = MODELS[name]
     c = shared_cache() if cache else None
     if spec["kind"] == "hf":
         rev = spec.get("revision") or locked_revision(spec["hub_id"])
-        m: ModelAdapter = HFNLIModel(name, spec["hub_id"], rev, cache=c, label_map=spec.get("label_map"))
+        m: ModelAdapter = HFNLIModel(name, spec["hub_id"], rev, cache=c, label_map=spec.get("label_map"),
+                                     cache_tag=spec.get("cache_tag"))
     elif spec["kind"] == "llm":
         m = LLMNLIJudge(name, spec["hub_id"], spec.get("revision") or locked_revision(spec["hub_id"]), cache=c)
     else:
         m = SyntheticNLIModel(spec["shortcut"], cache=c)
     _INSTANCES[name] = m
     return m
+
+
+try:  # pragma: no cover - only fails on a corrupt checkpoint folder
+    refresh_finetuned()
+except Exception:
+    pass

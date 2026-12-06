@@ -149,10 +149,20 @@ while keeping the dashboard as it is. The v1 study is archived in `reports/resul
 | UCB ≈ fixed on MNLI, unexplained | Thompson sampling, sliding-window UCB, oracle regret, and a "room for selection" measure (valid tests per sample vs per-sample budget) | Chapelle & Li 2011; Garivier & Moulines 2011 |
 | Windows setup friction | Download script avoids the huggingface_hub symlink race (`max_workers=1` on Windows); `protobuf`/`sentencepiece` added; CUDA install documented | — |
 
+### Tier 3: act on the diagnosis (done)
+
+| Before | Now | Source |
+|---|---|---|
+| The framework stopped at a diagnosis | `research/debias/`: fine-tune each base model with (a) MNLI only, the equal-steps control, (b) counterfactual augmentation, a third of the data replaced by counterfactuals the framework's own interventions generated from MNLI *training* pairs and accepted by the full validator, with set-valued labels for non-entailment, (c) product of experts against a shortcut-only logistic regression on 11 overlap / negation / length features | Kaushik et al. 2020; Clark et al. 2019; He et al. 2019 |
+| No evidence a diagnosis is actionable | Re-diagnosis on held-out data: full HANS (30k) by heuristic and label, MNLI dev, ANLI R1, and the study's own test suites (failure rate per family, contrast consistency, diagnosed categories); 3 seeds; item-level paired bootstrap against both the original model and the control | McCoy et al. 2019; Utama et al. 2020 |
+| Leakage risk | Three disjoint MNLI-train slices (fine-tune / counterfactual source / bias model); nothing from the evaluation sets is trained on. Caveat: the counterfactual arm shares intervention *types* with the test suites, so full HANS is the fair test | — |
+
+Dashboard: new Overview, Playground, Models and Fix & re-test tabs; fine-tuned checkpoints register as
+target models and can be used in experiments and the Playground.
+
 ### Not done (next round)
 
-* Act on the diagnosis: fine-tune on validated counterfactuals or debias with a product of experts
-  (Clark et al. 2019; DISCO, Chen et al. 2023), then re-run the diagnosis.
+* DISCO-style LLM-distilled counterfactuals as a further arm, and longer training budgets.
 * A human annotation round (Cohen's κ) to estimate the precision of the judge ensemble.
 * LLM-generated counterfactuals as an extra family, validated by the ensemble. The literature reports
   they are often not minimal, which is why the rule-based families were kept.

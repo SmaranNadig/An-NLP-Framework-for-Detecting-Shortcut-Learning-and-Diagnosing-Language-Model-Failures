@@ -31,11 +31,12 @@ class HFNLIModel(ModelAdapter):
 
     def __init__(self, name: str, hub_id: str, revision: str | None = None, max_length: int = 256,
                  cache: PredictionCache | None = None, device: str | None = None,
-                 fp16: bool = True, label_map: list[str] | None = None):
+                 fp16: bool = True, label_map: list[str] | None = None, cache_tag: str | None = None):
         super().__init__(cache)
         self.name, self.hub_id, self.revision, self.max_length = name, hub_id, revision, max_length
         self.explicit_map = dict(enumerate(label_map)) if label_map else None
         self._device, self.fp16 = device, fp16
+        self.cache_tag = cache_tag  # identifies a local fine-tuned checkpoint (no hub revision)
         self.probe_report: dict | None = None
         self._state = None
 
@@ -121,7 +122,7 @@ class HFNLIModel(ModelAdapter):
         # loading resolves the exact hub commit; remembered so an evicted model is not reloaded
         resolved = getattr(self, "_resolved", None) or self._loaded[3]
         return {"id": self.hub_id, "name": self.name, "kind": self.kind, "task": self.task,
-                "revision": resolved, "tokenizer": self.hub_id, "max_length": self.max_length,
+                "revision": self.cache_tag or resolved, "tokenizer": self.hub_id, "max_length": self.max_length,
                 "labels": list(self.labels), "fp16": self.fp16,
                 "label_map": {str(k): v for k, v in self.idx2label.items()},
                 "probe": self.probe_report}

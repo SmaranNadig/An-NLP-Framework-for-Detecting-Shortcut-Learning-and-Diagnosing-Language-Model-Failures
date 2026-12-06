@@ -55,6 +55,13 @@ export const api = {
   annotate: (body: any) => j("/api/annotations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
   annotations: (id?: string) => j<any>(`/api/annotations${id ? `?experiment_id=${id}` : ""}`),
   studies: () => j<Record<string, any>>("/api/studies"),
+  study: (name: string) => j<any>(`/api/studies/${name}`),
+  catalog: () => j<any[]>("/api/models/catalog"),
+  playground: (body: { premise: string; hypothesis: string; gold: string; models: string[]; validation: string }) =>
+    j<any>("/api/playground", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+  explain: (body: { premise: string; hypothesis: string; model: string; label?: string }) =>
+    j<any>("/api/explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+  example: (dataset: string) => j<any>(`/api/playground/example?dataset=${dataset}`),
   robustness: (validation = "full", failureDef = "checklist") =>
     j<any>(`/api/robustness?validation=${encodeURIComponent(validation)}&failure_def=${encodeURIComponent(failureDef)}`),
 };

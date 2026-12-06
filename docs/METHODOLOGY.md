@@ -199,6 +199,31 @@ sentences almost never qualify (600-pair sample: 79% no such root clause, 11% in
 rather than relax the animacy constraint, which would produce swaps that violate selectional
 restrictions ("a hot air balloon is flying this fellow").
 
+## 7b. Acting on the diagnosis (RQ4)
+
+RQ4 asks whether a shortcut the framework diagnoses can be trained away, and at what cost. MNLI
+training data is split into three disjoint slices: A (fine-tuning data), B (sources for
+counterfactuals) and C (the shortcut-only model).
+
+* **Counterfactuals.** Every intervention is applied to slice B. Only candidates the full validator
+  accepts are kept (rules, fluency, meaning, weighted judge ensemble), up to a cap per family. A
+  HANS-style "non-entailment" label is a *set*, {neutral, contradiction}, and the loss is
+  −log Σ p(allowed labels), so the model is never forced to pick one of the two.
+* **Shortcut-only model.** A logistic regression on overlap rate, full overlap, contiguity, bigram
+  overlap, negation (premise / hypothesis / hypothesis only), lengths and new-word count. The
+  product-of-experts loss is cross-entropy on log_softmax(log p_model + log p_bias). Gradients then
+  shrink on examples the shortcut already explains; at test time the model is used alone.
+* **Arms.** baseline (no training), MNLI (control), CAD (a third of slice A replaced by
+  counterfactuals) and PoE. Every trained arm uses the same number of examples, steps and
+  hyper-parameters, for one epoch, with three seeds.
+* **Evaluation.** Accuracy on full HANS (by heuristic and label), MNLI dev and ANLI R1. The
+  diagnosis is re-run on the main study's test suites with the exhaustive policy. Each arm is
+  compared with the control and with the original model by item-level paired bootstrap on
+  seed-averaged correctness.
+* **Reading the result.** A fix should raise HANS non-entailment accuracy *without* collapsing HANS
+  entailment accuracy. A model that only learned to say "not entailed" more often would do the first
+  and fail the second, so both are reported.
+
 ## 8. Metrics
 
 Original accuracy; accuracy on accepted transformed tests; **matched accuracy drop** (paired

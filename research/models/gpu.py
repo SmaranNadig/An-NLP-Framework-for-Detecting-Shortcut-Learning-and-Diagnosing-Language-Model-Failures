@@ -59,3 +59,18 @@ def _evict(keep) -> None:
             torch.cuda.empty_cache()
     except ImportError:  # pragma: no cover
         pass
+
+
+def release_all() -> None:
+    """Unload every resident model, e.g. to free the GPU for fine-tuning."""
+    for adapter, _ in list(_RESIDENT.values()):
+        adapter.unload()
+    _RESIDENT.clear()
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:  # pragma: no cover
+        pass
